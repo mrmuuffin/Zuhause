@@ -322,7 +322,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '8.0';
+const APP_VERSION = '8.1';
 // =============================
 
 const app = document.getElementById('app');
@@ -750,21 +750,24 @@ const LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorrat
 const locIcon = l => (LOCS.find(x => x[0] === l) || [0, 'package'])[1];
 const CATEGORIES = [
   ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', ' tk ', ' eis', 'eiscreme', 'gefroren']],
-  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', 'eier', 'creme fraiche', 'crème fraîche', 'pudding']],
+  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'creme fraiche', 'crème fraîche', 'pudding']],
   ['Fleisch & Fisch', 'Kühlschrank', ['hack', 'hähnchen', 'huhn', 'pute', 'rind', 'schwein', 'wurst', 'salami', 'schinken', 'speck', 'lachs', 'fisch', 'thunfisch', 'garnele', 'aufschnitt', 'fleisch', 'steak']],
   ['Obst & Gemüse', null, ['apfel', 'äpfel', 'banane', 'birne', 'tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'beere', 'zitrone', 'limette', 'avocado', 'pilz', 'champignon', 'obst', 'gemüse', 'rucola', 'lauch', 'ingwer', 'orange', 'traube', 'mango', 'aubergine']],
   ['Brot & Backwaren', null, ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel']],
-  ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'haferflocken', 'müsli', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagneplatten', 'cornflakes', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli']],
+  ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'haferflocken', 'müsli', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagneplatten', 'cornflakes', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche']],
   ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'marmelade', 'konfitüre', 'honig', 'nutella']],
   ['Gewürze & Öle', 'Vorratsschrank', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'öl', 'essig', 'sojasauce', 'zimt']],
   ['Snacks & Süßes', 'Vorratsschrank', ['schokolade', 'schoko', 'chips', 'keks', 'gummibär', 'süßigkeit', 'snack', 'nüsse', 'popcorn', 'riegel', 'kuchen']],
   ['Getränke', 'Vorratsschrank', ['wasser', 'saft', 'cola', 'limo', 'bier', 'wein', 'sekt', 'kaffee', ' tee', 'smoothie', 'sprudel', 'mate', 'eistee']],
   ['Drogerie & Haushalt', 'Bad', ['klopapier', 'toilettenpapier', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'deo', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'zewa', 'zahnbürste', 'rasier']]
 ];
+const kwText = v => ' ' + String(v || '').toLowerCase().replace(/[-,.;:/()]+/g, ' ').replace(/\s+/g, ' ') + ' ';
 function categoryOf(name, extra){
-  const t = ' ' + String(name || '').toLowerCase() + ' ' + String(extra || '').toLowerCase() + ' ';
-  const c = CATEGORIES.find(x => x[2].some(k => t.includes(k)));
-  return c ? c[0] : 'Sonstiges';
+  for (const t of [kwText(name), kwText(extra)]){
+    const c = CATEGORIES.find(x => x[2].some(k => t.includes(k)));
+    if (c) return c[0];
+  }
+  return 'Sonstiges';
 }
 const catDefaultLoc = c => (CATEGORIES.find(x => x[0] === c) || [])[1] || null;
 const SHELF = [
@@ -798,16 +801,19 @@ const SHELF = [
   { k: ['saft', 'smoothie'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
   { k: ['wein', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
   { k: ['bier'], open: 1 },
-  { k: ['eier'], open: null, tip: 'Eier im Kühlschrank lagern. Nach dem MHD nur noch durchgegart essen.' },
+  { k: [' eier ', ' ei '], open: null, tip: 'Eier im Kühlschrank lagern. Nach dem MHD nur noch durchgegart essen.' },
   { k: ['toast'], open: 5 },
   { k: ['brot', 'brötchen', 'baguette'], open: 3, tip: 'Im Brotkasten lagern, nicht im Kühlschrank.' },
   { k: ['salat', 'rucola', 'spinat'], open: 2, tip: 'Geöffnete Salatbeutel schnell verbrauchen.' },
   { k: ['erdbeer', 'himbeer', 'heidelbeer', 'beeren'], open: 2 },
   { k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen'], open: 2, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
-  { k: ['nudeln', 'pasta', 'spaghetti', 'reis', 'linsen', 'haferflocken', 'müsli', 'mehl', 'zucker', 'cornflakes'], open: 180, tip: 'Trocken und gut verschlossen lagern.' },
+  { k: ['nudeln', 'pasta', 'spaghetti', 'spätzle', 'teigwaren', 'reis', 'linsen', 'haferflocken', 'müsli', 'mehl', 'zucker', 'cornflakes'], open: 180, tip: 'Trocken und gut verschlossen lagern.' },
   { k: ['öl', 'essig'], open: 180, tip: 'Dunkel und kühl lagern.' }
 ];
-function shelfFor(text){ const t = ' ' + String(text || '').toLowerCase() + ' '; return SHELF.find(x => x.k.some(k => t.includes(k))) || null; }
+function shelfFor(text, extra){
+  for (const t of [kwText(text), kwText(extra)]){ const f = SHELF.find(x => x.k.some(k => t.includes(k))); if (f) return f; }
+  return null;
+}
 function effExpiry(p){
   let e = p.best_before || null;
   if (p.opened_at && p.keep_days){ const o = ymd(addDays(parseD(p.opened_at), Number(p.keep_days))); if (!e || o < e) e = o; }
@@ -2164,7 +2170,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const advice = h('div', { class: 'advice' });
   const effLine = h('div', { class: 'effline' });
   const upd = () => {
-    const sh = shelfFor(name.value + ' ' + (p._cats || ''));
+    const sh = shelfFor(name.value, p._cats);
     const cat = categoryOf(name.value, p._cats);
     catLine.replaceChildren(icon('tag', 13), ' Kategorie: ' + cat + ' (automatisch)');
     if (!locTouched) loc.set(catDefaultLoc(cat));

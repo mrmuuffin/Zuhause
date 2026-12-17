@@ -1,73 +1,69 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wir zwei</title>
-<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf6ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Wir zwei">
-<link rel="apple-touch-icon" id="touchicon">
-<link rel="icon" id="favicon">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --bg:#fbf6ef; --card:#ffffff; --ink:#2b2420; --muted:#8a7d73; --line:#eee4d8;
-  --accent:#e85d3f; --accent-ink:#fff; --soft:#fde9e2; --ok:#3f9b6b; --late:#d23c2a;
-  --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);
-  --r:18px;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#1c1917; --card:#28231f; --ink:#f5efe8; --muted:#a8998c; --line:#3a332d;
-    --accent:#ff7a5c; --accent-ink:#1c1917; --soft:#3d2a24; --ok:#62c08d; --late:#ff6b5a;
-    --shadow:none; }
-}
+:root{--bg:#fbf6ef;--card:#fff;--ink:#2b2420;--muted:#8a7d73;--line:#eee4d8;--accent:#e85d3f;--accent-ink:#fff;
+  --ok:#2f9e44;--warn:#e8590c;--late:#d23c2a;--shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);--r:18px;
+  --soft:color-mix(in srgb,var(--accent) 14%,var(--card))}
+:root[data-theme=dark]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--shadow:none}
+@media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body.noscroll{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none;min-width:0}
 input:focus,textarea:focus{border-color:var(--accent)}
+input[type=search]{-webkit-appearance:none}
 textarea{resize:vertical}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;
-  padding:calc(env(safe-area-inset-top) + 14px) 18px 10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 10px}
 header h1{font-size:26px;margin:0;letter-spacing:-.02em}
-.me{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.me{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center}
 main{padding:4px 16px calc(110px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:11px;color:var(--muted);position:relative}
-nav button .i{font-size:23px;filter:grayscale(1);opacity:.6}
-nav button.on{color:var(--accent);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:10.5px;color:var(--muted);position:relative}
+nav button .i{font-size:22px;filter:grayscale(1);opacity:.6}
+nav button.on{color:var(--accent);font-weight:650}
 nav button.on .i{filter:none;opacity:1}
-.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
-.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:50%;
-  background:var(--accent);color:var(--accent-ink);font-size:32px;line-height:1;box-shadow:0 6px 20px rgba(232,93,63,.4)}
+.badge{position:absolute;top:2px;left:calc(50% + 5px);background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:32px;line-height:1;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
 .card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
 .row{display:flex;gap:12px;align-items:center}
 .grow{flex:1;min-width:0}
 .emoji{font-size:30px;width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
 .title{font-weight:650;font-size:17px;overflow-wrap:anywhere}
-.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
-.note{margin-top:10px;padding:9px 12px;background:var(--bg);border-radius:12px;font-size:15px;white-space:pre-wrap}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:2px}
+.who{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.note{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:15px;white-space:pre-wrap}
 .steps{display:flex;margin:14px 0 4px;gap:4px}
 .step{flex:1;text-align:center;opacity:.35;font-size:20px}
 .step small{display:block;font-size:10.5px;color:var(--muted)}
 .step::after{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-top:5px}
 .step.on{opacity:1}
 .step.on::after{background:var(--accent)}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions .btn{white-space:nowrap}
 .btn{padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px}
 .btn.primary{background:var(--accent);color:var(--accent-ink);flex:1}
 .btn.ghost{background:var(--bg)}
 .btn.danger{color:var(--late);background:var(--bg)}
-.btn.block{width:100%;padding:14px;margin-top:8px;font-size:16px}
+.btn.block{width:100%;padding:14px;margin-top:10px;font-size:16px;display:block}
 .btn:disabled{opacity:.5}
-.section{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 4px 10px;font-weight:700}
-.hearts{display:flex;gap:0}
+.section{display:flex;align-items:center;gap:8px;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 4px 10px;font-weight:700}
+.section .btn{margin-left:auto;text-transform:none;letter-spacing:0;font-size:13px;padding:6px 10px;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.hearts{display:flex}
 .heart{font-size:19px;padding:2px}
 .mini{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
 .mini .e{font-size:24px}
@@ -77,48 +73,87 @@ nav button.on .i{filter:none;opacity:1}
 .dish .big{font-size:44px;line-height:1.2}
 .dish .meta{justify-content:center}
 .dish .edit{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:16px}
+.recipe{font-size:12.5px;margin-top:5px;font-weight:650}
+.recipe.ok{color:var(--ok)}.recipe.miss{color:var(--warn)}
 .hint{color:var(--muted);font-size:14px;margin:0 4px 12px}
 .addrow{display:flex;gap:8px;margin-bottom:12px}
-.addrow button{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:0 18px;font-size:22px;font-weight:700}
-.item,.task{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.addrow>button{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:0 18px;font-size:20px;font-weight:700}
+.item,.task{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
 .check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:800;color:#fff}
 .check.on{background:var(--ok);border-color:var(--ok)}
-.item.done .title,.task.done .title{text-decoration:line-through;color:var(--muted);font-weight:500}
-.item .title{font-weight:500;font-size:16px}
+.task.done .title{text-decoration:line-through;color:var(--muted);font-weight:500}
+.item .title,.task .title{font-size:16px}
 .tag{background:var(--soft);color:var(--accent);border-radius:8px;padding:0 7px;font-size:12.5px;font-weight:600}
 .late{color:var(--late);font-weight:650}
-.x{color:var(--muted);font-size:18px;padding:4px 6px}
-.toolbar{display:flex;gap:8px;margin:4px 0 12px}
+.warnc{color:var(--warn);font-weight:650}
+.x{color:var(--muted);font-size:18px;padding:4px 6px;flex:none}
+.toolbar{display:flex;gap:8px;margin:2px 0 12px}
 .toolbar .btn{flex:1;background:var(--card);box-shadow:var(--shadow);font-size:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;white-space:nowrap}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .filters{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
 .filters .chip{background:var(--card)}
 .filters .chip.on{background:var(--accent)}
-.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty{text-align:center;padding:36px 20px;color:var(--muted)}
 .empty .e{font-size:54px}
 .empty b{display:block;color:var(--ink);font-size:18px;margin:8px 0 4px}
-.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;
-  padding:8px 18px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+.banner{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14.5px}
+.pill{font-size:12px;padding:3px 8px;border-radius:10px;background:var(--bg);white-space:nowrap;color:var(--muted);font-weight:650;flex:none}
+.pill.s-kocht,.pill.s-angenommen{color:var(--accent)}.pill.s-fertig{color:var(--ok)}
+.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.weeknav .btn{font-size:22px;padding:4px 16px;background:var(--card);box-shadow:var(--shadow)}
+.dayhead{display:flex;align-items:center;gap:8px}
+.dayhead b{font-size:16px}
+.dayhead .add{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:22px;font-weight:700}
+.day.today{box-shadow:0 0 0 2px var(--accent)}
+.day.past{opacity:.6}
+.pline{display:flex;align-items:center;gap:10px;padding:9px 0 2px;border-top:1px solid var(--line);margin-top:9px;cursor:pointer}
+.pline .e{font-size:22px}
+.lvl{font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:10px;flex:none;background:var(--bg)}
+.lvl.l-voll{color:var(--ok)}.lvl.l-wenig{color:var(--warn)}.lvl.l-leer{color:var(--late)}
+.qbtn{width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:20px;font-weight:700;flex:none}
+.thumb{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;background:#fff}
+.buy{background:var(--ok);color:#fff;border-radius:10px;padding:8px 11px;font-weight:700;font-size:14px;flex:none}
+:root[data-theme=dark] .buy{color:#1c1917}
+.advice{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px;display:grid;gap:5px}
+.advice:empty{display:none}
+.effline{font-size:14px;font-weight:650;margin-top:10px}
+.effline:empty{display:none}
+.camwrap{position:relative;border-radius:16px;overflow:hidden;background:#000;min-height:180px}
+.cam{width:100%;display:block}
+.guide{position:absolute;left:10%;right:10%;top:30%;bottom:30%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.guide.wide{top:33%;bottom:33%}
+.camstatus{font-size:14px;color:var(--muted);margin:10px 2px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.wheelwrap{position:relative;max-width:310px;margin:14px auto 0}
+.wheel{width:100%;display:block}
+.pointer{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:28px;z-index:2;line-height:1;color:var(--ink)}
+.wheelresult{text-align:center;margin-top:6px}
+.wheelresult .big{font-size:56px}
+.ing{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ing small{color:var(--muted)}.ing small.warn{color:var(--warn);font-weight:650}
+.prod img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#fff}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;padding:8px 18px calc(22px + env(safe-area-inset-bottom));animation:up .2s ease-out}
 .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
 .sheet h2{margin:0 0 12px;font-size:21px}
-.field{margin:12px 0 0}
-.field>label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.field{margin:14px 0 0}
+.field>label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
 .emojis{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .emojis button{font-size:24px;padding:4px;border-radius:10px}
 .emojis button.on{background:var(--soft)}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);
-  padding:11px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;animation:fade .2s}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;animation:fade .2s}
 .login{max-width:380px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 60px) 24px 40px;text-align:center}
 .login .logo{font-size:64px}
 .login h1{margin:6px 0 4px;font-size:30px}
 .login p{color:var(--muted);margin:0 0 24px}
 .login input{margin-bottom:10px}
+.login .swatches{justify-content:center;margin:6px 0 16px}
 .err{color:var(--late);font-size:14px;min-height:20px;margin:4px 0}
-.list-hint{font-size:13.5px;color:var(--muted);margin-top:8px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 @keyframes fade{from{opacity:0}}
 </style>
@@ -129,11 +164,12 @@ nav button.on .i{filter:none;opacity:1}
 // ======= EINSTELLUNGEN =======
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
+const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
 // =============================
 
 const app = document.getElementById('app');
 
-// ---------- kleine Helfer ----------
+// ---------- Helfer ----------
 function h(tag, props, ...kids){
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})){
@@ -149,20 +185,35 @@ function h(tag, props, ...kids){
   }
   return el;
 }
+function s(tag, attrs, ...kids){
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+  for (const c of kids.flat()) if (c != null) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const parseD = str => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+const today0 = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 const todayStr = () => ymd(new Date());
-const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
-function dayLabel(s){
-  if (!s) return '';
-  const d = parseD(s), t = new Date(); t.setHours(0, 0, 0, 0);
-  const diff = Math.round((d - t) / 864e5);
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const plusDays = n => ymd(addDays(new Date(), n));
+const dayDiff = str => Math.round((parseD(str) - today0()) / 864e5);
+const fmtDate = str => parseD(str).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+const fmtShort = d => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+const nowIso = () => new Date().toISOString();
+const coll = new Intl.Collator('de');
+const norm = str => String(str || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ß]+/g, ' ').trim();
+const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
+const safeImg = u => /^https:\/\//.test(u || '') ? u : null;
+function dayLabel(str){
+  if (!str) return '';
+  const diff = dayDiff(str), d = parseD(str);
   if (diff === 0) return 'Heute';
   if (diff === 1) return 'Morgen';
   if (diff === -1) return 'Gestern';
   if (diff > 1 && diff < 7) return d.toLocaleDateString('de-DE', { weekday: 'long' });
-  return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  return fmtShort(d);
 }
 function addRepeat(d, rep){
   const n = new Date(d);
@@ -171,48 +222,79 @@ function addRepeat(d, rep){
   else if (rep === 'monthly') n.setMonth(n.getMonth() + 1);
   return n;
 }
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let toastTimer;
 function toast(msg){
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = h('div', { class: 'toast' }, msg);
   document.body.append(t);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.remove(), 2600);
+  toastTimer = setTimeout(() => t.remove(), 2800);
 }
-function openSheet(title, content){
+function openSheet(title, content, onClose){
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'grab' }), h('h2', {}, title), content);
   const ov = h('div', { class: 'overlay', onclick: e => { if (e.target === ov) close(); } }, sheet);
   document.body.append(ov);
   document.body.classList.add('noscroll');
-  function close(){ ov.remove(); if (!document.querySelector('.overlay')) document.body.classList.remove('noscroll'); }
+  let closed = false;
+  function close(){
+    if (closed) return; closed = true;
+    ov.remove();
+    if (!document.querySelector('.overlay')) document.body.classList.remove('noscroll');
+    if (onClose) onClose();
+  }
   return close;
 }
 const field = (label, ...ctrl) => h('div', { class: 'field' }, h('label', {}, label), ctrl);
-function chipSelect(opts, initial, onChange){
+function chipSelect(opts, initial, onChange, cls){
   let val = initial;
-  const el = h('div', { class: 'chips' });
+  const el = h('div', { class: 'chips' + (cls ? ' ' + cls : '') });
   const draw = () => el.replaceChildren(...opts.map(o =>
-    h('button', { type: 'button', class: 'chip' + (o.v === val ? ' on' : ''), onclick: () => { val = o.v; draw(); onChange && onChange(val); } }, o.l)));
+    h('button', { type: 'button', class: 'chip' + (o.v === val ? ' on' : ''), onclick: () => { val = o.v; draw(); if (onChange) onChange(val); } }, o.l)));
   draw();
   el.get = () => val;
   return el;
 }
 const empty = (e, title, text) => h('div', { class: 'empty' }, h('div', { class: 'e' }, e), h('b', {}, title), text);
+const scripts = {};
+function loadScript(src){
+  if (!scripts[src]) scripts[src] = new Promise((res, rej) => {
+    const el = document.createElement('script'); el.src = src; el.onload = res;
+    el.onerror = () => { delete scripts[src]; rej(new Error('Laden fehlgeschlagen')); };
+    document.head.append(el);
+  });
+  return scripts[src];
+}
+function splitLines(text){
+  return text.split(/\r?\n|,(?=\s)/).map(x => x.replace(/^\s*(?:[-*•·▢☐□]|\[\s?[xX]?\s?\]|\d+[.)])\s+/, '').trim()).filter(Boolean);
+}
 
-// ---------- App-Icon für den Homescreen ----------
-(function makeIcon(){
-  try {
-    const c = document.createElement('canvas'); c.width = c.height = 180;
-    const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 180, 180); g.addColorStop(0, '#ff8a65'); g.addColorStop(1, '#e85d3f');
-    x.fillStyle = g; x.fillRect(0, 0, 180, 180);
-    x.font = '110px "Apple Color Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('🍝', 90, 98);
-    const url = c.toDataURL('image/png');
-    document.getElementById('touchicon').href = url;
-    document.getElementById('favicon').href = url;
-  } catch (e) {}
-})();
+// ---------- Aussehen ----------
+const ACCENTS = [
+  ['tomate', 'Tomate', '#e85d3f', '#ff7a5c'], ['beere', 'Beere', '#d6336c', '#f06595'],
+  ['lavendel', 'Lavendel', '#7048e8', '#9775fa'], ['ozean', 'Ozean', '#1c7ed6', '#4dabf7'],
+  ['petrol', 'Petrol', '#0c8599', '#3bc9db'], ['salbei', 'Salbei', '#2b8a3e', '#69db7c'],
+  ['mandarine', 'Mandarine', '#e8590c', '#ffa94d'], ['schiefer', 'Schiefer', '#495057', '#ced4da']
+];
+const PERSON_COLORS = ['#e8590c', '#d6336c', '#ae3ec9', '#7048e8', '#1c7ed6', '#0c8599', '#2b8a3e', '#f59f00'];
+let themeCache = {};
+try { themeCache = JSON.parse(localStorage.getItem('wz-theme')) || {}; } catch (e) {}
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+  const p = myProfile();
+  const mode = p.mode || themeCache.mode || 'auto';
+  const acc = p.accent || themeCache.accent || 'tomate';
+  const root = document.documentElement;
+  root.dataset.theme = mode;
+  const dark = mode === 'dark' || (mode === 'auto' && darkMQ.matches);
+  const a = ACCENTS.find(x => x[0] === acc) || ACCENTS[0];
+  root.style.setProperty('--accent', a[dark ? 3 : 2]);
+  root.style.setProperty('--accent-ink', dark ? '#1c1917' : '#fff');
+  document.querySelector('meta[name=theme-color]').content = dark ? '#1c1917' : '#fbf6ef';
+  themeCache = { mode, accent: acc };
+  try { localStorage.setItem('wz-theme', JSON.stringify(themeCache)); } catch (e) {}
+}
+darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
 
 // ---------- Daten ----------
 const STATUS = [
@@ -221,27 +303,112 @@ const STATUS = [
   { k: 'kocht',      l: 'Wird gekocht', e: '👨‍🍳', next: 'Fertig!' },
   { k: 'fertig',     l: 'Fertig',       e: '✅' }
 ];
+const statusOf = o => STATUS.find(x => x.k === o.status) || STATUS[0];
 const REPEAT = { none: 'Nie', daily: 'Täglich', weekly: 'Wöchentlich', monthly: 'Monatlich' };
 const CATS = [['Haushalt', '🧹'], ['Einkauf', '🛒'], ['Date-Ideen', '💕'], ['Sonstiges', '📌']];
 const catEmoji = c => (CATS.find(x => x[0] === c) || [0, '🏷️'])[1];
 const DISH_EMOJIS = ['🍝','🍕','🍔','🌮','🍣','🍜','🥗','🍲','🥘','🍛','🥩','🍗','🐟','🥞','🥪','🍳','🍰','🍦','🥐','🍿'];
+const UNITS = ['Stk', 'g', 'kg', 'ml', 'l', 'Pck', 'Dose', 'Fl', 'Glas'];
+const COUNT_UNITS = ['Stk', 'Pck', 'Dose', 'Fl', 'Glas'];
+const LEVELS = { voll: 'Voll', wenig: 'Wenig', leer: 'Leer' };
+const NEXT_LEVEL = { voll: 'wenig', wenig: 'leer', leer: 'voll' };
 
-const state = { user: null, ready: false, tab: 'essen', taskFilter: 'alle', showDone: false, shopDraft: '',
-  profiles: [], menu: [], orders: [], shopping: [], tasks: [] };
+// Haltbarkeits-Richtwerte (Tage nach dem Öffnen, gekühlt wo sinnvoll)
+const SHELF = [
+  { k: ['hackfleisch', 'gehacktes', 'mett', 'hack'], open: 1, useBy: true, tip: 'Hackfleisch am besten am Kauftag verbrauchen und gut durchgaren.' },
+  { k: ['hähnchen', 'huhn', 'hühner', 'geflügel', 'pute', 'chicken'], open: 1, useBy: true, tip: 'Rohes Geflügel kalt lagern und immer durchgaren.' },
+  { k: ['lachs', 'fisch', 'forelle', 'garnele', 'shrimp', 'scampi'], open: 1, useBy: true, tip: 'Frischen Fisch möglichst am Kauftag zubereiten.' },
+  { k: ['kokosmilch'], open: 3, tip: 'Reste in ein Glas umfüllen und kühlen.' },
+  { k: ['schokolade', 'schoko'], open: 60, tip: 'Kühl und trocken lagern, nicht im Kühlschrank.' },
+  { k: ['h-milch', 'h milch', 'haltbare milch'], open: 4, tip: 'Ungeöffnet ohne Kühlung haltbar, geöffnet in den Kühlschrank.' },
+  { k: ['milch'], open: 3, tip: 'Geöffnet im Kühlschrank aufbewahren.' },
+  { k: ['sahne', 'schmand', 'creme fraiche', 'crème fraîche'], open: 3 },
+  { k: ['joghurt', 'jogurt', 'skyr', 'pudding'], open: 4 },
+  { k: ['quark'], open: 4 },
+  { k: ['frischkäse'], open: 7 },
+  { k: ['mozzarella', 'burrata'], open: 2 },
+  { k: ['feta', 'hirtenkäse', 'schafskäse'], open: 5, tip: 'In der Lake bleibt er länger frisch.' },
+  { k: ['reibekäse', 'gerieben'], open: 5 },
+  { k: ['käse', 'gouda', 'emmentaler', 'cheddar', 'parmesan', 'bergkäse'], open: 14, tip: 'Am besten in Käsepapier oder einer Dose.' },
+  { k: ['butter'], open: 21 },
+  { k: ['margarine'], open: 30 },
+  { k: ['schinken', 'salami', 'aufschnitt', 'wurst', 'mortadella', 'speck'], open: 4, tip: 'Geöffnete Packungen gut verschlossen kühlen.' },
+  { k: ['tofu'], open: 3, tip: 'In frischem Wasser gelagert hält er etwas länger.' },
+  { k: ['hummus'], open: 4 },
+  { k: ['pesto'], open: 7, tip: 'Mit etwas Öl bedeckt hält es länger.' },
+  { k: ['passata', 'tomatensauce', 'tomatensoße', 'pastasauce', 'nudelsauce', 'tomatenmark'], open: 5, tip: 'Reste in ein Glas umfüllen und kühlen.' },
+  { k: ['ketchup'], open: 60, tip: 'Geöffnet im Kühlschrank.' },
+  { k: ['mayo', 'remoulade', 'aioli'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
+  { k: ['senf'], open: 90 },
+  { k: ['marmelade', 'konfitüre', 'fruchtaufstrich', 'gelee'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
+  { k: ['nutella', 'nussnougat'], open: 90 },
+  { k: ['saft', 'smoothie'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
+  { k: ['wein', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
+  { k: ['bier'], open: 1 },
+  { k: ['eier'], open: null, tip: 'Eier im Kühlschrank lagern. Nach dem MHD nur noch durchgegart essen.' },
+  { k: ['toast'], open: 5 },
+  { k: ['brot', 'brötchen', 'baguette'], open: 3, tip: 'Im Brotkasten lagern, nicht im Kühlschrank.' },
+  { k: ['salat', 'rucola', 'spinat'], open: 2, tip: 'Geöffnete Salatbeutel schnell verbrauchen.' },
+  { k: ['erdbeer', 'himbeer', 'heidelbeer', 'beeren'], open: 2 },
+  { k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen'], open: 2, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
+  { k: ['nudeln', 'pasta', 'spaghetti', 'reis', 'linsen', 'haferflocken', 'müsli', 'mehl', 'zucker', 'cornflakes'], open: 180, tip: 'Trocken und gut verschlossen lagern.' },
+  { k: ['öl', 'essig'], open: 180, tip: 'Dunkel und kühl lagern.' }
+];
+function shelfFor(text){
+  const t = ' ' + String(text || '').toLowerCase() + ' ';
+  return SHELF.find(x => x.k.some(k => t.includes(k))) || null;
+}
+function effExpiry(p){
+  let e = p.best_before || null;
+  if (p.opened_at && p.keep_days){
+    const o = ymd(addDays(parseD(p.opened_at), Number(p.keep_days)));
+    if (!e || o < e) e = o;
+  }
+  return e;
+}
+function expiryLabel(e){
+  const d = dayDiff(e);
+  if (d < 0) return 'abgelaufen';
+  if (d === 0) return 'läuft heute ab';
+  if (d === 1) return 'bis morgen';
+  if (d < 7) return 'noch ' + d + ' Tage';
+  return 'bis ' + fmtDate(e);
+}
+const expiryClass = e => { const d = dayDiff(e); return d <= 1 ? 'late' : d <= 3 ? 'warnc' : ''; };
+function fmtQty(p){
+  if (p.qty == null) return '';
+  return String(Number(p.qty)).replace('.', ',') + (p.unit ? ' ' + p.unit : '');
+}
+
+const state = { user: null, ready: false, tab: 'essen', taskFilter: 'alle', showDone: false, weekOffset: 0,
+  pantryQuery: '', pushState: null, bannerHidden: false,
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [] };
+const TABS = [
+  { k: 'essen',    l: 'Wünsche',  i: '🍝', t: 'Essenswünsche' },
+  { k: 'plan',     l: 'Plan',     i: '📅', t: 'Wochenplan' },
+  { k: 'karte',    l: 'Karte',    i: '📖', t: 'Speisekarte' },
+  { k: 'vorrat',   l: 'Vorrat',   i: '🧺', t: 'Vorrat' },
+  { k: 'aufgaben', l: 'Aufgaben', i: '✅', t: 'Aufgaben' }
+];
+{ const hs = location.hash.slice(1); if (TABS.some(t => t.k === hs)) state.tab = hs; }
+function setTab(k){
+  state.tab = k;
+  try { history.replaceState(null, '', '#' + k); } catch (e) {}
+  render(); window.scrollTo(0, 0);
+}
 
 let sb;
 try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
-catch (e) { app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🔧'), h('h1', {}, 'Fast fertig'), h('p', {}, 'Die Supabase-Adresse fehlt noch in der Datei.'))); }
+catch (e) { app.replaceChildren(empty('🔧', 'Verbindung fehlt', 'Supabase konnte nicht geladen werden. Bitte Seite neu laden.')); }
 
 const LOAD = {
-  profiles:       () => sb.from('profiles').select('*'),
-  menu_items:     () => sb.from('menu_items').select('*').order('name'),
-  orders:         () => sb.from('orders').select('*').order('created_at', { ascending: false }).limit(300),
-  shopping_items: () => sb.from('shopping_items').select('*').order('created_at'),
-  tasks:          () => sb.from('tasks').select('*').order('created_at')
+  profiles:   () => sb.from('profiles').select('*').order('name'),
+  menu_items: () => sb.from('menu_items').select('*').order('name'),
+  orders:     () => sb.from('orders').select('*').order('created_at', { ascending: false }).limit(400),
+  pantry:     () => sb.from('pantry').select('*').order('name'),
+  tasks:      () => sb.from('tasks').select('*').order('created_at')
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', shopping_items: 'shopping', tasks: 'tasks' };
-
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks' };
 async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]()));
   res.forEach((r, i) => {
@@ -258,7 +425,16 @@ async function run(promise, okMsg){
   return true;
 }
 const me = () => state.user && state.user.id;
+const myProfile = () => state.profiles.find(p => p.id === me()) || {};
 const nameOf = id => (state.profiles.find(p => p.id === id) || {}).name || 'Jemand';
+function colorOf(id){
+  const p = state.profiles.find(x => x.id === id);
+  if (p && safeColor(p.color)) return p.color;
+  const i = state.profiles.findIndex(x => x.id === id);
+  return PERSON_COLORS[i < 0 ? 7 : (i * 3) % PERSON_COLORS.length];
+}
+const who = id => h('span', { class: 'who' }, h('span', { class: 'dot', style: 'background:' + colorOf(id) }), nameOf(id));
+const menuOf = o => state.menu.find(x => x.id === o.menu_item_id);
 
 // ---------- Live-Updates ----------
 let channel, queueTimer; const pending = new Set();
@@ -277,9 +453,95 @@ function subscribe(){
     })
     .subscribe();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready) loadAll(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready){ loadAll(); refreshPush(); } });
+
+// ---------- Push ----------
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+if ('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data && e.data.type === 'open'){
+      const t = new URL(e.data.url).hash.slice(1);
+      if (TABS.some(x => x.k === t) && state.ready) setTab(t);
+    }
+  });
+}
+function swReady(){
+  if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+  return Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 5000))]);
+}
+function b64ToU8(str){
+  const p = '='.repeat((4 - str.length % 4) % 4);
+  const b = atob((str + p).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(b, c => c.charCodeAt(0));
+}
+async function pushStatus(){
+  if (!pushSupported()) return isIOS && !isStandalone ? 'ios-install' : 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  if (Notification.permission !== 'granted') return 'off';
+  const reg = await swReady();
+  const sub = reg && await reg.pushManager.getSubscription();
+  return sub ? 'on' : 'off';
+}
+async function refreshPush(){ state.pushState = await pushStatus(); if (state.ready) render(); }
+async function saveSub(sub){
+  const r = await sb.from('push_subscriptions').upsert({ endpoint: sub.endpoint, user_id: me(), subscription: sub.toJSON() }, { onConflict: 'endpoint' });
+  if (r.error){ toast('Push-Fehler: ' + r.error.message); return false; }
+  return true;
+}
+async function enablePush(){
+  try {
+    if (!pushSupported()){ toast('Push wird in diesem Browser nicht unterstützt'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted'){ toast('Benachrichtigungen wurden nicht erlaubt'); await refreshPush(); return; }
+    const reg = await swReady();
+    if (!reg) throw new Error('Bitte Seite einmal neu laden');
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+    if (await saveSub(sub)) toast('🔔 Push ist aktiv!');
+  } catch (e) { toast('Push-Fehler: ' + e.message); }
+  await refreshPush();
+}
+async function syncPush(){
+  try {
+    if (!pushSupported() || Notification.permission !== 'granted') return;
+    const reg = await swReady();
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) await saveSub(sub);
+  } catch (e) {}
+}
+async function signOut(){
+  try {
+    const reg = pushSupported() ? await swReady() : null;
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub){ await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  } catch (e) {}
+  await sb.auth.signOut();
+}
+function pushInfo(st, after){
+  if (st === 'on') return [h('div', {}, '✅ Push ist auf diesem Handy aktiv.'),
+    h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: async () => {
+      if (await run(sb.rpc('push_test'), 'Test ist unterwegs – kommt in ein paar Sekunden')) {}
+    } }, '🔔 Test-Nachricht schicken')];
+  if (st === 'off') return [h('div', {}, '🔕 Auf diesem Handy noch nicht aktiv.'),
+    h('button', { class: 'btn primary block', onclick: async () => { await enablePush(); after(); } }, 'Push aktivieren')];
+  if (st === 'denied') return [h('div', {}, '🚫 Benachrichtigungen sind blockiert. Erlaube sie in den Handy-Einstellungen für diese App bzw. für Chrome und lade die App neu.')];
+  if (st === 'ios-install') return [h('div', {}, '📱 Auf dem iPhone geht Push nur, wenn die App auf dem Home-Bildschirm liegt: In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen und die App dann von dort öffnen.')];
+  return [h('div', {}, 'Dieser Browser kann leider keine Push-Nachrichten. Nutze auf Android Chrome und auf dem iPhone Safari (über den Home-Bildschirm).')];
+}
+function pushBanner(){
+  const st = state.pushState;
+  if (state.bannerHidden || !(st === 'off' || st === 'ios-install')) return null;
+  return h('div', { class: 'banner' },
+    h('div', { class: 'grow' }, st === 'off' ? '🔔 Aktiviere Push-Nachrichten, damit du nichts verpasst.' : '📱 Für Push-Nachrichten: in Safari „Teilen“ → „Zum Home-Bildschirm“ und die App von dort öffnen.'),
+    st === 'off' ? h('button', { class: 'btn primary', style: 'flex:0 0 auto', onclick: enablePush }, 'Aktivieren') : null,
+    h('button', { class: 'x', 'aria-label': 'Ausblenden', onclick: () => { state.bannerHidden = true; render(); } }, '✕'));
+}
 
 // ---------- Login ----------
+const toEmail = v => { v = v.trim().toLowerCase(); return v.includes('@') ? v : v + '@example.com'; };
 let currentUid;
 if (sb) sb.auth.onAuthStateChange((_ev, session) => {
   const uid = session && session.user ? session.user.id : null;
@@ -288,21 +550,22 @@ if (sb) sb.auth.onAuthStateChange((_ev, session) => {
   state.user = session ? session.user : null;
   setTimeout(() => state.user ? boot() : renderLogin(), 0);
 });
+applyTheme();
 
 function renderLogin(){
   state.ready = false;
   if (channel){ sb.removeChannel(channel); channel = null; }
-  const email = h('input', { type: 'email', placeholder: 'E-Mail', autocomplete: 'username' });
+  const user = h('input', { type: 'text', placeholder: 'Benutzername', autocomplete: 'username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
   const pw = h('input', { type: 'password', placeholder: 'Passwort', autocomplete: 'current-password' });
   const err = h('div', { class: 'err' });
   const btn = h('button', { class: 'btn primary block' }, 'Anmelden');
   const form = h('form', { onsubmit: async e => {
     e.preventDefault(); err.textContent = ''; btn.disabled = true;
-    const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
+    const { error } = await sb.auth.signInWithPassword({ email: toEmail(user.value), password: pw.value });
     btn.disabled = false;
-    if (error) err.textContent = 'E-Mail oder Passwort stimmt nicht.';
-  } }, email, pw, err, btn);
-  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🍝'), h('h1', {}, 'Wir zwei'), h('p', {}, 'Essenswünsche, Einkauf & Aufgaben'), form));
+    if (error) err.textContent = 'Benutzername oder Passwort stimmt nicht.';
+  } }, user, pw, err, btn);
+  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🍝'), h('h1', {}, 'Wir zwei'), h('p', {}, 'Essenswünsche, Vorrat & Aufgaben'), form));
 }
 
 async function boot(){
@@ -310,53 +573,59 @@ async function boot(){
   await loadAll();
   if (!state.profiles.find(p => p.id === me())) return renderNameSetup();
   state.ready = true;
+  applyTheme();
   subscribe();
   render();
+  syncPush();
+  refreshPush();
 }
 
 function renderNameSetup(){
+  let color = PERSON_COLORS.find(c => !state.profiles.some(p => p.color === c)) || PERSON_COLORS[0];
   const name = h('input', { placeholder: 'Dein Vorname' });
+  const sw = h('div', { class: 'swatches' });
+  const draw = () => sw.replaceChildren(...PERSON_COLORS.map(c => h('button', { type: 'button', class: 'sw' + (c === color ? ' on' : ''), style: 'background:' + c, 'aria-label': 'Farbe wählen', onclick: () => { color = c; draw(); } })));
+  draw();
   const btn = h('button', { class: 'btn primary block' }, 'Los geht’s');
   app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '👋'), h('h1', {}, 'Wie heißt du?'),
-    h('p', {}, 'So sieht dein Schatz, wer was bestellt hat.'),
+    h('p', {}, 'Und welche Farbe ist deine? Daran sieht man, wer was eingetragen hat.'),
     h('form', { onsubmit: async e => {
       e.preventDefault(); if (!name.value.trim()) return name.focus();
       btn.disabled = true;
-      if (await run(sb.from('profiles').upsert({ id: me(), name: name.value.trim() }))) boot(); else btn.disabled = false;
-    } }, name, btn)));
+      if (await run(sb.from('profiles').upsert({ id: me(), name: name.value.trim(), color }))) boot(); else btn.disabled = false;
+    } }, name, sw, btn)));
   name.focus();
 }
 
 // ---------- Hauptansicht ----------
-const TABS = [
-  { k: 'essen',    l: 'Wünsche',  i: '🍝', t: 'Essenswünsche' },
-  { k: 'karte',    l: 'Karte',    i: '📖', t: 'Speisekarte' },
-  { k: 'einkauf',  l: 'Einkauf',  i: '🛒', t: 'Einkaufsliste' },
-  { k: 'aufgaben', l: 'Aufgaben', i: '✅', t: 'Aufgaben' }
-];
-
 function render(){
+  applyTheme();
   const ae = document.activeElement;
   const keep = ae && ae.id && app.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
   const scroll = window.scrollY;
   const tab = TABS.find(t => t.k === state.tab);
-  const myName = nameOf(me());
-  const views = { essen: viewWishes, karte: viewMenu, einkauf: viewShop, aufgaben: viewTasks };
-  const fab = { essen: () => orderSheet(), karte: () => menuSheet(), aufgaben: () => taskSheet() }[state.tab];
+  const views = { essen: viewWishes, plan: viewPlan, karte: viewMenu, vorrat: viewPantry, aufgaben: viewTasks };
+  const fab = { essen: () => orderSheet(), karte: () => menuSheet(), vorrat: () => itemSheet(), aufgaben: () => taskSheet() }[state.tab];
+  const t = todayStr();
   const badges = {
     essen: state.orders.filter(o => o.status !== 'fertig').length,
-    einkauf: state.shopping.filter(s => !s.done).length,
-    aufgaben: state.tasks.filter(t => !t.done && (t.assignee === me() || !t.assignee) && t.due_date && t.due_date <= todayStr()).length
+    vorrat: state.pantry.filter(p => p.level === 'leer').length,
+    aufgaben: state.tasks.filter(x => !x.done && (x.assignee === me() || !x.assignee) && x.due_date && x.due_date <= t).length
   };
   app.replaceChildren(
-    h('header', {}, h('h1', {}, tab.t), h('button', { class: 'me', onclick: settingsSheet, 'aria-label': 'Einstellungen' }, myName.charAt(0).toUpperCase())),
+    h('header', {}, h('h1', {}, tab.t),
+      h('button', { class: 'me', style: 'background:' + colorOf(me()), onclick: settingsSheet, 'aria-label': 'Einstellungen' }, nameOf(me()).charAt(0).toUpperCase())),
     h('main', {}, views[state.tab]()),
     fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, '+') : null,
-    h('nav', {}, TABS.map(t => h('button', { class: t.k === state.tab ? 'on' : '', onclick: () => { state.tab = t.k; render(); window.scrollTo(0, 0); } },
-      h('span', { class: 'i' }, t.i), t.l, badges[t.k] ? h('span', { class: 'badge' }, badges[t.k]) : null)))
+    h('nav', {}, TABS.map(x => h('button', { class: x.k === state.tab ? 'on' : '', onclick: () => setTab(x.k) },
+      h('span', { class: 'i' }, x.i), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
   );
   window.scrollTo(0, scroll);
   if (keep){ const el = document.getElementById(keep.id); if (el){ el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} } }
+  try {
+    const n = state.orders.filter(o => o.status !== 'fertig' && o.created_by !== me()).length + badges.aufgaben;
+    if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  } catch (e) {}
 }
 
 // ---------- Wünsche ----------
@@ -364,24 +633,28 @@ function viewWishes(){
   const open = state.orders.filter(o => o.status !== 'fertig')
     .sort((a, b) => (a.wish_date || '9999').localeCompare(b.wish_date || '9999') || a.created_at.localeCompare(b.created_at));
   const done = state.orders.filter(o => o.status === 'fertig').slice(0, 40);
-  return h('div', {},
-    open.length ? open.map(orderCard) : empty('🍽️', 'Gerade keine offenen Wünsche', 'Tipp auf + oder such dir was in der Speisekarte aus.'),
+  return h('div', {}, pushBanner(),
+    h('div', { class: 'toolbar' },
+      h('button', { class: 'btn', onclick: wheelSheet }, '🎡 Was essen wir?'),
+      h('button', { class: 'btn', onclick: () => setTab('plan') }, '📅 Wochenplan')),
+    open.length ? open.map(orderCard) : empty('🍽️', 'Gerade keine offenen Wünsche', 'Tipp auf + oder lass das Glücksrad entscheiden.'),
     done.length ? [h('div', { class: 'section' }, 'Bisher gegessen'), done.map(doneRow)] : null);
 }
 function orderCard(o){
-  const m = state.menu.find(x => x.id === o.menu_item_id);
-  const idx = Math.max(0, STATUS.findIndex(s => s.k === o.status));
+  const m = menuOf(o);
+  const idx = Math.max(0, STATUS.findIndex(x => x.k === o.status));
   const next = STATUS[idx + 1];
-  const meta = ['von ' + nameOf(o.created_by)];
-  if (o.wish_date) meta.push('für ' + dayLabel(o.wish_date));
-  return h('div', { class: 'card' },
+  const rs = m ? recipeStatus(m) : null;
+  return h('div', { class: 'card', style: 'border-left:5px solid ' + colorOf(o.created_by) },
     h('div', { class: 'row' }, h('div', { class: 'emoji' }, m ? m.emoji || '🍽️' : '🍽️'),
-      h('div', { class: 'grow' }, h('div', { class: 'title' }, o.dish), h('div', { class: 'meta' }, meta.join(' · ')))),
+      h('div', { class: 'grow' }, h('div', { class: 'title' }, o.dish),
+        h('div', { class: 'meta' }, who(o.created_by), o.wish_date ? h('span', {}, '📅 ' + dayLabel(o.wish_date)) : null))),
     o.note ? h('div', { class: 'note' }, o.note) : null,
-    h('div', { class: 'steps' }, STATUS.map((s, i) => h('div', { class: 'step' + (i <= idx ? ' on' : '') }, s.e, h('small', {}, s.l)))),
+    h('div', { class: 'steps' }, STATUS.map((x, i) => h('div', { class: 'step' + (i <= idx ? ' on' : '') }, x.e, h('small', {}, x.l)))),
     h('div', { class: 'actions' },
       next ? h('button', { class: 'btn primary', onclick: () => setStatus(o, next.k) }, next.e + ' ' + STATUS[idx].next) : null,
-      h('button', { class: 'btn ghost', onclick: () => ingredientsSheet(o) }, '🛒 Zutaten'),
+      h('button', { class: 'btn ghost', onclick: () => recipeSheet(m, o.dish) },
+        rs && rs.total ? (rs.missing.length ? '🧾 ' + rs.missing.length + ' fehlen' : '🧾 ✓') : '🧾 Zutaten'),
       h('button', { class: 'btn ghost', onclick: () => orderSheet({}, o), 'aria-label': 'Bearbeiten' }, '✎')));
 }
 async function setStatus(o, k){
@@ -392,7 +665,7 @@ function hearts(value, onSet){
     h('button', { class: 'heart', onclick: () => onSet(n === value ? null : n), 'aria-label': n + ' Herzen' }, n <= (value || 0) ? '❤️' : '🤍')));
 }
 function doneRow(o){
-  const m = state.menu.find(x => x.id === o.menu_item_id);
+  const m = menuOf(o);
   return h('div', { class: 'mini' }, h('span', { class: 'e' }, m ? m.emoji || '🍽️' : '🍽️'),
     h('div', { class: 'grow' }, h('div', { class: 'title', style: 'font-size:15px' }, o.dish),
       h('div', { class: 'meta' }, dayLabel(o.wish_date || o.created_at.slice(0, 10)))),
@@ -415,44 +688,186 @@ function orderSheet(pre = {}, existing = null){
     const ok = await run(existing ? sb.from('orders').update(row).eq('id', existing.id) : sb.from('orders').insert(row),
       existing ? 'Gespeichert' : 'Bestellung ist raus! 🛎️');
     if (!ok) return (save.disabled = false);
-    close(); state.tab = 'essen'; reload('orders');
+    close(); reload('orders');
   } }, existing ? 'Speichern' : 'Bestellen 🛎️');
   const del = existing ? h('button', { class: 'btn danger block', onclick: async () => {
     if (!confirm('Diesen Wunsch löschen?')) return;
     if (await run(sb.from('orders').delete().eq('id', existing.id), 'Gelöscht')){ close(); reload('orders'); }
   } }, 'Wunsch löschen') : null;
-  const close = openSheet(existing ? 'Wunsch bearbeiten' : 'Worauf hast du Lust?', [
+  const title = existing ? 'Wunsch bearbeiten' : pre.wish_date ? 'Für ' + dayLabel(pre.wish_date) + ' planen' : 'Worauf hast du Lust?';
+  const close = openSheet(title, [
     field('Gericht', dish, quick),
     field('Wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('Egal', () => ''))),
     field('Notiz', note), save, del]);
-  if (!existing && !pre.dish) setTimeout(() => dish.focus(), 250);
 }
-function ingredientsSheet(o){
-  const ta = h('textarea', { rows: 6, placeholder: 'Eine Zutat pro Zeile\nz. B.\nNudeln\nTomaten\nParmesan' });
-  const save = h('button', { class: 'btn primary block', onclick: async () => {
-    const items = splitLines(ta.value);
-    if (!items.length) return ta.focus();
-    save.disabled = true;
-    if (await run(sb.from('shopping_items').insert(items.map(name => ({ name, order_id: o.id }))), items.length + ' Zutaten auf der Liste 🛒')){
-      close(); reload('shopping_items');
-    } else save.disabled = false;
-  } }, 'Auf die Einkaufsliste');
-  const close = openSheet('Zutaten für ' + o.dish, [ta, save]);
-  setTimeout(() => ta.focus(), 250);
+
+// ---------- Rezepte & Zutaten-Check ----------
+function cleanIng(raw){
+  const c = String(raw).replace(/^\s*[\d.,\/½¼¾]+\s*(g|kg|ml|l|el|tl|stk|stück|prise|prisen|dose|dosen|pck|packung|becher|bund|zehe|zehen|scheibe|scheiben|tasse|tassen)?\.?\s+/i, '').trim();
+  return c || String(raw).trim();
+}
+function ingStatus(raw){
+  const n = norm(cleanIng(raw));
+  if (!n) return { st: 'fehlt' };
+  const cands = state.pantry.filter(p => { const pn = norm(p.name); return pn && (pn.includes(n) || (pn.length >= 3 && n.includes(pn))); });
+  if (!cands.length) return { st: 'fehlt' };
+  const rank = { voll: 0, wenig: 1, leer: 2 };
+  cands.sort((a, b) => rank[a.level] - rank[b.level]);
+  const item = cands[0];
+  return { item, st: item.level === 'leer' ? 'leer' : item.level === 'wenig' ? 'knapp' : 'da' };
+}
+function recipeStatus(m){
+  const ings = Array.isArray(m.ingredients) ? m.ingredients : [];
+  return { total: ings.length, missing: ings.filter(i => { const st = ingStatus(i).st; return st === 'fehlt' || st === 'leer'; }) };
+}
+async function addMissing(names){
+  let n = 0;
+  for (const raw of names){
+    const st = ingStatus(raw);
+    const r = st.item
+      ? (st.item.level === 'leer' ? { error: null } : await sb.from('pantry').update({ level: 'leer', updated_at: nowIso() }).eq('id', st.item.id))
+      : await sb.from('pantry').insert({ name: cleanIng(raw), level: 'leer' });
+    if (!r.error) n++;
+  }
+  toast(n + (n === 1 ? ' Sache steht' : ' Sachen stehen') + ' jetzt unter Nachkaufen 🛒');
+  reload('pantry');
+}
+function recipeSheet(m, dishName){
+  const ings = m && Array.isArray(m.ingredients) ? m.ingredients : [];
+  const title = 'Zutaten für ' + (dishName || (m && m.name) || '');
+  if (!ings.length){
+    const ta = h('textarea', { rows: 6, placeholder: 'Eine Zutat pro Zeile, z. B.\n500 g Nudeln\nTomaten\nParmesan' });
+    const save = h('button', { class: 'btn primary block', onclick: async () => {
+      const list = splitLines(ta.value); if (!list.length) return ta.focus();
+      save.disabled = true;
+      if (m){
+        if (await run(sb.from('menu_items').update({ ingredients: list }).eq('id', m.id), 'Zutaten gespeichert')){
+          close(); await reload('menu_items'); recipeSheet(state.menu.find(x => x.id === m.id), dishName);
+        } else save.disabled = false;
+      } else { await addMissing(list); close(); }
+    } }, m ? 'Zutaten speichern' : 'Fehlendes auf Nachkaufen');
+    const close = openSheet(title, [h('p', { class: 'hint', style: 'margin:0 0 10px' }, m
+      ? 'Hinterleg die Zutaten einmal. Danach zeigt die App jedes Mal, was im Vorrat fehlt.'
+      : 'Dieses Gericht steht nicht auf der Speisekarte. Trag die Zutaten ein, sie landen dann unter „Nachkaufen“.'), ta, save]);
+    return;
+  }
+  const ICON = { da: '✅', knapp: '⚠️', leer: '❌', fehlt: '❌' };
+  const TXT = { da: 'da', knapp: 'wird knapp', leer: 'leer', fehlt: 'nicht im Vorrat' };
+  const rows = ings.map(i => Object.assign({ i }, ingStatus(i)));
+  const missing = rows.filter(r => r.st === 'fehlt' || r.st === 'leer');
+  const close = openSheet(title, [
+    h('div', {}, rows.map(r => h('div', { class: 'ing' }, h('span', {}, ICON[r.st]), h('span', { class: 'grow' }, r.i), h('small', { class: r.st === 'da' ? '' : 'warn' }, TXT[r.st])))),
+    missing.length
+      ? h('button', { class: 'btn primary block', onclick: async e => { e.currentTarget.disabled = true; await addMissing(missing.map(r => r.i)); close(); } }, '🛒 ' + missing.length + ' auf Nachkaufen setzen')
+      : h('p', { class: 'hint', style: 'text-align:center;margin:14px 0 0' }, '🎉 Alles da, ihr könnt loslegen!'),
+    h('button', { class: 'btn ghost block', onclick: () => { close(); menuSheet(m); } }, '✎ Zutaten bearbeiten')]);
+}
+
+// ---------- Glücksrad ----------
+function wheelSheet(){
+  if (!state.menu.length){ toast('Leg zuerst ein paar Gerichte in der Speisekarte an'); setTab('karte'); return; }
+  let onlyReady = false, rot = 0, spinning = false, items = [];
+  const wrap = h('div', { class: 'wheelwrap' });
+  const result = h('div', { class: 'wheelresult' });
+  const shade = i => ['var(--accent)', 'color-mix(in srgb,var(--accent) 72%,#000)', 'color-mix(in srgb,var(--accent) 55%,#000)'][i % 3];
+  const spin = h('button', { class: 'btn primary block', onclick: () => {
+    if (spinning || !items.length) return;
+    spinning = true; result.replaceChildren();
+    const i = Math.floor(Math.random() * items.length), seg = 360 / items.length;
+    rot = rot + 360 * 5 + (((360 - (i + 0.5) * seg - (rot % 360)) % 360) + 360) % 360;
+    const g = wrap.querySelector('.wheel-g');
+    g.style.transition = 'transform 4.2s cubic-bezier(.17,.67,.12,1)';
+    g.style.transform = 'rotate(' + rot + 'deg)';
+    setTimeout(() => {
+      spinning = false; const m = items[i];
+      if (navigator.vibrate) navigator.vibrate(60);
+      result.replaceChildren(h('div', { class: 'big' }, m.emoji || '🍽️'), h('div', { class: 'title' }, m.name),
+        h('button', { class: 'btn primary block', onclick: () => { close(); orderSheet({ dish: m.name, menu_item_id: m.id, wish_date: todayStr() }); } }, 'Das will ich! 🛎️'));
+    }, 4300);
+  } }, '🎡 Drehen');
+  const draw = () => {
+    let pool = state.menu;
+    if (onlyReady) pool = pool.filter(m => { const r = recipeStatus(m); return r.total > 0 && !r.missing.length; });
+    items = pool.length > 12 ? shuffle([...pool]).slice(0, 12) : pool;
+    result.replaceChildren();
+    if (!items.length){
+      wrap.replaceChildren(empty('🤷', 'Gerade passt nichts', 'Für kein Gericht ist alles da – oder es sind noch keine Zutaten hinterlegt.'));
+      spin.disabled = true; return;
+    }
+    spin.disabled = false;
+    const N = items.length, seg = 360 / N, R = 145, C = 150;
+    const g = s('g', { class: 'wheel-g' });
+    items.forEach((m, i) => {
+      if (N === 1) g.append(s('circle', { cx: C, cy: C, r: R, style: 'fill:' + shade(0) }));
+      else {
+        const a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180;
+        g.append(s('path', { d: `M${C},${C} L${C + R * Math.cos(a0)},${C + R * Math.sin(a0)} A${R},${R} 0 ${seg > 180 ? 1 : 0} 1 ${C + R * Math.cos(a1)},${C + R * Math.sin(a1)} Z`,
+          style: 'fill:' + shade(N % 3 === 1 && i === N - 1 ? 1 : i) + ';stroke:var(--card);stroke-width:2' }));
+      }
+      const mid = (i + 0.5) * seg - 90;
+      const nm = m.name.length > 11 ? m.name.slice(0, 10) + '…' : m.name;
+      g.append(s('text', { x: C + R * 0.58, y: C, transform: N === 1 ? null : `rotate(${mid} ${C} ${C})`, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        style: 'fill:#fff;font-weight:700;font-size:' + (N > 8 ? 11 : 13) + 'px' }, (m.emoji || '🍽️') + ' ' + nm));
+    });
+    g.style.transformOrigin = '150px 150px';
+    g.style.transform = 'rotate(' + rot + 'deg)';
+    wrap.replaceChildren(h('div', { class: 'pointer' }, '▼'),
+      s('svg', { viewBox: '0 0 300 300', class: 'wheel' }, g,
+        s('circle', { cx: C, cy: C, r: 24, style: 'fill:var(--card);stroke:var(--line);stroke-width:2' }),
+        s('text', { x: C, y: C + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', style: 'font-size:20px' }, '🍴')));
+  };
+  const ready = chipSelect([{ v: false, l: 'Alle Gerichte' }, { v: true, l: '✅ Nur wenn alles da ist' }], false, v => { onlyReady = v; rot = 0; draw(); });
+  const close = openSheet('Was essen wir heute?', [ready, wrap, spin, result]);
+  draw();
+}
+
+// ---------- Wochenplan ----------
+function weekStart(off){ const d = today0(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + 7 * off); return d; }
+function planLine(o){
+  const m = menuOf(o), st = statusOf(o);
+  return h('div', { class: 'pline', onclick: () => orderSheet({}, o) },
+    h('span', { class: 'e' }, m ? m.emoji || '🍽️' : '🍽️'),
+    h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, o.dish), h('div', { class: 'meta' }, who(o.created_by))),
+    h('span', { class: 'pill s-' + st.k }, st.e + ' ' + st.l));
+}
+function viewPlan(){
+  const off = state.weekOffset, start = weekStart(off), end = addDays(start, 6), t = todayStr();
+  const label = off === 0 ? 'Diese Woche' : off === 1 ? 'Nächste Woche' : off === -1 ? 'Letzte Woche' : (off > 0 ? 'In ' + off + ' Wochen' : 'Vor ' + (-off) + ' Wochen');
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(start, i)));
+  const loose = state.orders.filter(o => !o.wish_date && o.status !== 'fertig');
+  return h('div', {},
+    h('div', { class: 'weeknav' },
+      h('button', { class: 'btn', 'aria-label': 'Vorherige Woche', onclick: () => { state.weekOffset--; render(); } }, '‹'),
+      h('div', { class: 'grow', style: 'text-align:center' }, h('b', {}, label), h('div', { class: 'meta', style: 'justify-content:center' }, fmtShort(start) + ' – ' + fmtShort(end))),
+      h('button', { class: 'btn', 'aria-label': 'Nächste Woche', onclick: () => { state.weekOffset++; render(); } }, '›')),
+    days.map(d => {
+      const list = state.orders.filter(o => o.wish_date === d).sort((a, b) => a.created_at.localeCompare(b.created_at));
+      return h('div', { class: 'card day' + (d === t ? ' today' : '') + (d < t ? ' past' : '') },
+        h('div', { class: 'dayhead' }, h('b', {}, parseD(d).toLocaleDateString('de-DE', { weekday: 'long' })),
+          h('span', { class: 'meta', style: 'margin:0' }, d === t ? 'Heute' : fmtShort(parseD(d))),
+          d >= t ? h('button', { class: 'add', 'aria-label': 'Gericht planen', onclick: () => orderSheet({ wish_date: d }) }, '+') : null),
+        list.length ? list.map(planLine) : h('div', { class: 'meta', style: 'margin-top:6px' }, d < t ? '–' : 'Noch nichts geplant'));
+    }),
+    loose.length ? [h('div', { class: 'section' }, 'Ohne festen Tag'), h('div', { class: 'card' }, h('div', { class: 'meta' }, 'Tippen, um einen Tag festzulegen'), loose.map(planLine))] : null);
 }
 
 // ---------- Speisekarte ----------
 function viewMenu(){
   if (!state.menu.length) return empty('📖', 'Eure Speisekarte ist noch leer', 'Leg mit + eure Lieblingsgerichte an. Danach reicht ein Tipp zum Bestellen.');
-  return h('div', {}, h('p', { class: 'hint' }, 'Tipp auf ein Gericht, um es zu bestellen.'),
+  return h('div', {},
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: wheelSheet }, '🎡 Glücksrad')),
+    h('p', { class: 'hint' }, 'Tipp auf ein Gericht, um es zu bestellen.'),
     h('div', { class: 'grid' }, state.menu.map(m => {
       const os = state.orders.filter(o => o.menu_item_id === m.id);
       const rated = os.filter(o => o.rating);
       const avg = rated.length ? rated.reduce((a, o) => a + o.rating, 0) / rated.length : null;
+      const rs = recipeStatus(m);
       return h('div', { class: 'dish', onclick: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
         h('button', { class: 'edit', 'aria-label': 'Bearbeiten', onclick: e => { e.stopPropagation(); menuSheet(m); } }, '✎'),
         h('div', { class: 'big' }, m.emoji || '🍽️'), h('div', { class: 'title' }, m.name),
-        h('div', { class: 'meta' }, (os.length ? os.length + '× bestellt' : 'noch nie bestellt') + (avg ? ' · ❤️ ' + avg.toFixed(1).replace('.', ',') : '')));
+        h('div', { class: 'meta' }, (os.length ? os.length + '× bestellt' : 'noch nie bestellt') + (avg ? ' · ❤️ ' + avg.toFixed(1).replace('.', ',') : '')),
+        rs.total ? h('div', { class: 'recipe ' + (rs.missing.length ? 'miss' : 'ok'), onclick: e => { e.stopPropagation(); recipeSheet(m); } },
+          rs.missing.length ? '🛒 ' + rs.missing.length + ' Zutat' + (rs.missing.length > 1 ? 'en fehlen' : ' fehlt') : '✓ Alles da') : null);
     })));
 }
 function menuSheet(existing = null){
@@ -460,13 +875,14 @@ function menuSheet(existing = null){
   let emo = m.emoji || '🍝';
   const name = h('input', { placeholder: 'z. B. Omas Lasagne', value: m.name || '' });
   const note = h('textarea', { rows: 2, placeholder: 'Optional: Rezept-Link, Hinweise …', value: m.note || '' });
+  const ings = h('textarea', { rows: 5, placeholder: 'Eine Zutat pro Zeile, z. B.\n500 g Nudeln\nPassata\nParmesan', value: (Array.isArray(m.ingredients) ? m.ingredients : []).join('\n') });
   const custom = h('input', { placeholder: 'oder eigenes Emoji', value: DISH_EMOJIS.includes(emo) ? '' : emo, oninput: () => { emo = custom.value.trim() || emo; draw(); } });
   const emos = h('div', { class: 'emojis' });
   const draw = () => emos.replaceChildren(...DISH_EMOJIS.map(e => h('button', { type: 'button', class: e === emo ? 'on' : '', onclick: () => { emo = e; custom.value = ''; draw(); } }, e)));
   draw();
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     if (!name.value.trim()) return name.focus();
-    const row = { name: name.value.trim(), emoji: emo, note: note.value.trim() || null };
+    const row = { name: name.value.trim(), emoji: emo, note: note.value.trim() || null, ingredients: splitLines(ings.value) };
     save.disabled = true;
     if (await run(existing ? sb.from('menu_items').update(row).eq('id', existing.id) : sb.from('menu_items').insert(row), 'Gespeichert')){ close(); reload('menu_items'); }
     else save.disabled = false;
@@ -475,54 +891,279 @@ function menuSheet(existing = null){
     if (!confirm(existing.name + ' von der Karte nehmen?')) return;
     if (await run(sb.from('menu_items').delete().eq('id', existing.id), 'Entfernt')){ close(); reload('menu_items', 'orders'); }
   } }, 'Von der Karte nehmen') : null;
-  const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [field('Name', name), field('Emoji', emos, custom), field('Notiz', note), save, del]);
+  const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [field('Name', name), field('Emoji', emos, custom),
+    field('Zutaten (für den Vorrat-Check)', ings), field('Notiz', note), save, del]);
 }
 
-// ---------- Einkauf ----------
-function splitLines(text){
-  return text.split(/\r?\n|,(?=\s)/).map(s => s.replace(/^\s*(?:[-*•·▢☐□]|\[\s?[xX]?\s?\]|\d+[.)])\s*/, '').trim()).filter(Boolean);
-}
-async function addShop(){
-  const v = state.shopDraft.trim(); if (!v) return;
-  state.shopDraft = '';
-  const input = document.getElementById('shop-input'); if (input) input.value = '';
-  if (await run(sb.from('shopping_items').insert({ name: v }))) reload('shopping_items');
-}
-function viewShop(){
-  const items = [...state.shopping].sort((a, b) => (a.done - b.done) || a.created_at.localeCompare(b.created_at));
-  const doneCount = items.filter(i => i.done).length;
-  const input = h('input', { id: 'shop-input', placeholder: 'Was fehlt?', value: state.shopDraft, enterkeyhint: 'done',
-    oninput: e => { state.shopDraft = e.target.value; }, onkeydown: e => { if (e.key === 'Enter'){ e.preventDefault(); addShop(); } } });
+// ---------- Vorrat ----------
+function thumb(p){ const u = safeImg(p.image_url); return u ? h('img', { class: 'thumb', src: u, alt: '', loading: 'lazy' }) : null; }
+function viewPantry(){
+  const q = norm(state.pantryQuery);
+  const list = state.pantry.filter(p => !q || norm(p.name + ' ' + (p.brand || '')).includes(q));
+  const buy = list.filter(p => p.level !== 'voll').sort((a, b) => (a.level === 'leer' ? 0 : 1) - (b.level === 'leer' ? 0 : 1) || coll.compare(a.name, b.name));
+  const soon = list.filter(p => { const e = p.level !== 'leer' && effExpiry(p); return e && dayDiff(e) <= 3; }).sort((a, b) => effExpiry(a).localeCompare(effExpiry(b)));
+  const rest = list.filter(p => p.level !== 'leer' && !soon.includes(p)).sort((a, b) => coll.compare(a.name, b.name));
+  const search = h('input', { id: 'pantry-search', type: 'search', placeholder: '🔍 Im Vorrat suchen …', value: state.pantryQuery, oninput: e => { state.pantryQuery = e.target.value; render(); } });
   return h('div', {},
-    h('div', { class: 'addrow' }, input, h('button', { onclick: addShop, 'aria-label': 'Hinzufügen' }, '+')),
-    h('div', { class: 'toolbar' },
-      h('button', { class: 'btn', onclick: pasteSheet }, '📋 Liste einfügen'),
-      doneCount ? h('button', { class: 'btn', onclick: clearDone }, '🧹 Erledigte löschen (' + doneCount + ')') : null),
-    items.length ? items.map(i => {
-      const o = i.order_id && state.orders.find(x => x.id === i.order_id);
-      return h('div', { class: 'item' + (i.done ? ' done' : '') },
-        h('button', { class: 'check' + (i.done ? ' on' : ''), 'aria-label': 'Abhaken', onclick: async () => {
-          i.done = !i.done; render();
-          if (!await run(sb.from('shopping_items').update({ done: i.done }).eq('id', i.id))) reload('shopping_items');
-        } }, i.done ? '✓' : ''),
-        h('div', { class: 'grow' }, h('div', { class: 'title' }, i.name), o ? h('div', { class: 'meta' }, 'für ' + o.dish) : null),
-        h('button', { class: 'x', 'aria-label': 'Löschen', onclick: async () => { if (await run(sb.from('shopping_items').delete().eq('id', i.id))) reload('shopping_items'); } }, '✕'));
-    }) : empty('🛒', 'Alles da!', 'Die Einkaufsliste ist leer.'));
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: startScan }, '📷 Barcode scannen')),
+    state.pantry.length ? h('div', { class: 'addrow' }, search) : null,
+    !state.pantry.length ? empty('🧺', 'Noch nichts im Vorrat', 'Scann einen Barcode oder trag mit + etwas ein. Was leer ist, landet automatisch unter „Nachkaufen“.') : null,
+    buy.length ? [h('div', { class: 'section' }, '🛒 Nachkaufen (' + buy.length + ')', h('button', { class: 'btn', onclick: () => shareList(buy) }, '📤 Liste teilen')), buy.map(buyRow)] : null,
+    soon.length ? [h('div', { class: 'section' }, '⏰ Bald verbrauchen'), soon.map(pantryRow)] : null,
+    rest.length ? [h('div', { class: 'section' }, '🏠 Im Haus (' + rest.length + ')'), rest.map(pantryRow)] : null,
+    q && !list.length ? empty('🔍', 'Nichts gefunden', '') : null);
 }
-async function clearDone(){
-  const ids = state.shopping.filter(i => i.done).map(i => i.id);
-  if (ids.length && await run(sb.from('shopping_items').delete().in('id', ids), 'Aufgeräumt ✨')) reload('shopping_items');
+function buyRow(p){
+  return h('div', { class: 'item' }, thumb(p),
+    h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
+      h('div', { class: 'meta' }, h('span', { class: p.level === 'leer' ? 'late' : 'warnc' }, p.level === 'leer' ? 'leer' : 'wird knapp'), p.brand ? h('span', {}, p.brand) : null)),
+    h('button', { class: 'buy', onclick: () => itemSheet(p, {}, true) }, '✓ Gekauft'));
 }
-function pasteSheet(){
-  const ta = h('textarea', { rows: 8, placeholder: 'Hier die kopierte Liste einfügen …' });
+function pantryRow(p){
+  const e = effExpiry(p);
+  const count = p.qty != null && Number(p.qty) > 0 && (!p.unit || COUNT_UNITS.includes(p.unit));
+  return h('div', { class: 'item' }, thumb(p),
+    h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
+      h('div', { class: 'meta' },
+        p.qty != null ? h('span', {}, fmtQty(p)) : null,
+        e ? h('span', { class: expiryClass(e) }, '⏰ ' + expiryLabel(e)) : null,
+        p.opened_at ? h('span', {}, '🔓 offen') : null,
+        p.brand ? h('span', {}, p.brand) : null)),
+    count ? h('button', { class: 'qbtn', 'aria-label': 'Eins verbraucht', onclick: () => useOne(p) }, '−') : null,
+    h('button', { class: 'lvl l-' + p.level, onclick: () => cycleLevel(p) }, LEVELS[p.level] || p.level));
+}
+async function useOne(p){
+  const q = Math.max(0, (Number(p.qty) || 0) - 1);
+  const row = { qty: q, updated_at: nowIso() };
+  if (q === 0) row.level = 'leer';
+  Object.assign(p, row); render();
+  if (await run(sb.from('pantry').update(row).eq('id', p.id), q === 0 ? p.name + ' ist leer → steht unter Nachkaufen 🛒' : null)) reload('pantry');
+}
+async function cycleLevel(p){
+  const lv = NEXT_LEVEL[p.level] || 'voll';
+  p.level = lv; render();
+  if (await run(sb.from('pantry').update({ level: lv, updated_at: nowIso() }).eq('id', p.id), lv === 'leer' ? p.name + ' steht jetzt unter Nachkaufen 🛒' : null)) reload('pantry');
+}
+async function shareList(items){
+  const text = 'Einkaufsliste:\n' + items.map(p => '• ' + p.name).join('\n');
+  try {
+    if (navigator.share){ await navigator.share({ text }); return; }
+    await navigator.clipboard.writeText(text); toast('Liste kopiert 📋');
+  } catch (e) { if (e && e.name !== 'AbortError') toast('Teilen nicht möglich'); }
+}
+function itemSheet(existing = null, pre = {}, restock = false){
+  const p = Object.assign({}, existing || {}, pre);
+  if (restock){ p.level = 'voll'; p.best_before = null; p.opened_at = null; if (!(Number(p.qty) > 0)) p.qty = null; }
+  const name = h('input', { placeholder: 'z. B. Milch', value: p.name || '' });
+  const qty = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', placeholder: 'Menge (optional)', value: p.qty != null ? p.qty : '' });
+  const unit = chipSelect([{ v: null, l: '–' }].concat(UNITS.map(u => ({ v: u, l: u }))), p.unit || null, null, 'scroll');
+  const level = chipSelect([{ v: 'voll', l: '🟢 Voll' }, { v: 'wenig', l: '🟠 Wenig' }, { v: 'leer', l: '🔴 Leer' }], p.level || 'voll');
+  const bb = h('input', { type: 'date', value: p.best_before || '' });
+  const opened = h('input', { type: 'date', value: p.opened_at || '' });
+  let keepTouched = p.keep_days != null;
+  const keep = h('input', { type: 'number', inputmode: 'numeric', min: '0', placeholder: 'Tage', value: p.keep_days != null ? p.keep_days : '' });
+  const advice = h('div', { class: 'advice' });
+  const effLine = h('div', { class: 'effline' });
+  const upd = () => {
+    const sh = shelfFor(name.value + ' ' + (p._cats || ''));
+    if (!keepTouched) keep.value = sh && sh.open ? sh.open : '';
+    const out = [];
+    if (sh){
+      if (sh.open) out.push(h('div', {}, '💡 Richtwert: geöffnet ca. ' + sh.open + (sh.open === 1 ? ' Tag' : ' Tage') + ' haltbar.'));
+      if (sh.tip) out.push(h('div', {}, sh.tip));
+      if (sh.useBy) out.push(h('div', { class: 'late' }, '⚠️ Hat meist ein Verbrauchsdatum: danach nicht mehr essen.'));
+    }
+    if (bb.value && dayDiff(bb.value) < 0 && !(sh && sh.useBy)) out.push(h('div', {}, 'ℹ️ MHD überschritten heißt nicht automatisch schlecht: anschauen, riechen, probieren.'));
+    advice.replaceChildren(...out);
+    const e = effExpiry({ best_before: bb.value || null, opened_at: opened.value || null, keep_days: Number(keep.value) || null });
+    effLine.textContent = e ? '⏰ Haltbar bis ' + fmtDate(e) + ' (' + expiryLabel(e) + ')' : '';
+    effLine.className = 'effline ' + (e ? expiryClass(e) : '');
+  };
+  name.addEventListener('input', upd); bb.addEventListener('change', upd); bb.addEventListener('input', upd);
+  opened.addEventListener('change', upd); opened.addEventListener('input', upd);
+  keep.addEventListener('input', () => { keepTouched = keep.value !== ''; upd(); });
+  const dq = (l, input, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { input.value = fn(); upd(); } }, l);
+  const bbChips = h('div', { class: 'chips' },
+    h('button', { type: 'button', class: 'chip', onclick: () => cameraSheet('mhd', d => { bb.value = d; upd(); }) }, '📸 Foto'),
+    dq('+3 Tage', bb, () => plusDays(3)), dq('+1 Woche', bb, () => plusDays(7)),
+    dq('+1 Monat', bb, () => { const d = new Date(); d.setMonth(d.getMonth() + 1); return ymd(d); }), dq('Keins', bb, () => ''));
+  const openChips = h('div', { class: 'chips' }, dq('Noch zu', opened, () => ''), dq('Heute geöffnet', opened, todayStr));
   const save = h('button', { class: 'btn primary block', onclick: async () => {
-    const items = splitLines(ta.value);
-    if (!items.length) return ta.focus();
+    const n = name.value.trim(); if (!n) return name.focus();
+    let qv = qty.value === '' ? null : Number(String(qty.value).replace(',', '.'));
+    if (qv != null && isNaN(qv)) qv = null;
+    let lv = level.get(); if (qv === 0) lv = 'leer';
+    const row = { name: n, brand: p.brand || null, barcode: p.barcode || null, image_url: safeImg(p.image_url), qty: qv, unit: unit.get(), level: lv,
+      best_before: bb.value || null, opened_at: opened.value || null, keep_days: keep.value === '' ? null : parseInt(keep.value, 10), updated_at: nowIso() };
     save.disabled = true;
-    if (await run(sb.from('shopping_items').insert(items.map(name => ({ name }))), items.length + ' Einträge hinzugefügt')){ close(); reload('shopping_items'); }
-    else save.disabled = false;
-  } }, 'Übernehmen');
-  const close = openSheet('Liste einfügen', [ta, h('div', { class: 'list-hint' }, 'Jede Zeile wird ein eigener Eintrag. Aufzählungszeichen und Kästchen werden automatisch entfernt. Klappt z. B. mit einer Liste, die du aus Kaufda oder Notizen kopierst.'), save]);
+    const ok = await run(existing ? sb.from('pantry').update(row).eq('id', existing.id) : sb.from('pantry').insert(row), restock ? 'Aufgefüllt ✓' : 'Gespeichert');
+    if (ok){ close(); reload('pantry'); } else save.disabled = false;
+  } }, restock ? '✓ Gekauft & eingeräumt' : existing ? 'Speichern' : 'In den Vorrat');
+  const del = existing && !restock ? h('button', { class: 'btn danger block', onclick: async () => {
+    if (!confirm(existing.name + ' aus dem Vorrat löschen?')) return;
+    if (await run(sb.from('pantry').delete().eq('id', existing.id), 'Gelöscht')){ close(); reload('pantry'); }
+  } }, 'Aus dem Vorrat löschen') : null;
+  const img = safeImg(p.image_url);
+  const head = img || p.brand || p.barcode ? h('div', { class: 'row prod' }, img ? h('img', { src: img, alt: '' }) : null,
+    h('div', {}, p.brand ? h('b', {}, p.brand) : null, p.barcode ? h('div', { class: 'meta' }, 'Barcode ' + p.barcode) : null)) : null;
+  const scanBtn = !existing && !p.barcode ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); startScan(); } }, '📷 Barcode scannen statt eintippen') : null;
+  const close = openSheet(restock ? 'Gekauft: ' + p.name : existing ? 'Vorrat bearbeiten' : 'Neu im Vorrat', [
+    scanBtn, head, field('Was?', name), field('Menge', qty, unit),
+    restock ? null : field('Füllstand', level),
+    field('Mindestens haltbar bis (MHD)', bb, bbChips),
+    field('Geöffnet am', opened, openChips),
+    field('Hält geöffnet (Tage)', keep),
+    advice, effLine, save, del]);
+  upd();
+}
+
+// ---------- Barcode & MHD-Kamera ----------
+const BARCODE_FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e'];
+let detectorPromise = null;
+function getDetector(){
+  if (!detectorPromise) detectorPromise = (async () => {
+    if ('BarcodeDetector' in window){
+      try {
+        const f = await BarcodeDetector.getSupportedFormats();
+        if (f.includes('ean_13')) return new BarcodeDetector({ formats: BARCODE_FORMATS });
+      } catch (e) {}
+    }
+    const mod = await import('https://fastly.jsdelivr.net/npm/barcode-detector@2/dist/es/pure.min.js');
+    return new mod.BarcodeDetector({ formats: BARCODE_FORMATS });
+  })().catch(e => { detectorPromise = null; throw e; });
+  return detectorPromise;
+}
+function startScan(){ cameraSheet('barcode', onScan); }
+function cameraSheet(mode, onResult){
+  const video = h('video', { class: 'cam', autoplay: true, playsinline: true, muted: true });
+  video.muted = true; video.playsInline = true;
+  const status = h('div', { class: 'camstatus' }, 'Kamera startet …');
+  const results = h('div', { class: 'chips' });
+  let stream = null, stopped = false, timer = null;
+  const stop = () => { stopped = true; clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); };
+  const done = v => { stop(); close(); onResult(v); };
+  const extra = [];
+  if (mode === 'barcode'){
+    const code = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'z. B. 4008400401621' });
+    extra.push(field('Oder Nummer eintippen', h('div', { class: 'addrow', style: 'margin:0' }, code,
+      h('button', { onclick: () => { if (code.value.replace(/\D/g, '').length >= 8) done(code.value); else code.focus(); } }, '→'))));
+  } else {
+    const snap = h('button', { class: 'btn primary block', onclick: async () => {
+      if (!video.videoWidth) return;
+      snap.disabled = true; results.replaceChildren();
+      status.textContent = '🔎 Lese Datum … (beim ersten Mal lädt die Texterkennung ein paar Sekunden)';
+      try {
+        const dates = findDates(await ocr(cropFrame(video)));
+        if (dates.length){
+          status.textContent = 'Gefunden! Tippe auf das richtige Datum:';
+          results.replaceChildren(...dates.slice(0, 3).map(d => h('button', { class: 'chip on', onclick: () => done(d) }, '📅 ' + fmtDate(d))));
+        } else status.textContent = 'Kein Datum erkannt. Näher ran, gutes Licht, Datum in den Rahmen – oder einfach eintippen.';
+      } catch (e) { status.textContent = 'Texterkennung nicht verfügbar: ' + e.message; }
+      snap.disabled = false;
+    } }, '📸 Aufnehmen');
+    extra.push(snap, results);
+  }
+  const close = openSheet(mode === 'barcode' ? 'Barcode scannen' : 'MHD fotografieren',
+    [h('div', { class: 'camwrap' }, video, h('div', { class: 'guide' + (mode === 'mhd' ? ' wide' : '') })), status, ...extra], stop);
+  (async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      if (stopped) return stop();
+      video.srcObject = stream; await video.play();
+    } catch (e) {
+      status.textContent = mode === 'barcode' ? 'Kamera nicht verfügbar. Erlaube den Kamerazugriff oder tipp die Nummer ein.' : 'Kamera nicht verfügbar. Erlaube den Kamerazugriff oder tipp das Datum ein.';
+      return;
+    }
+    if (mode !== 'barcode'){ status.textContent = 'Halte das Datum mittig in den Rahmen und tippe auf „Aufnehmen“.'; return; }
+    status.textContent = 'Halte den Barcode in den Rahmen …';
+    let det;
+    try { det = await getDetector(); }
+    catch (e) { status.textContent = 'Scanner konnte nicht geladen werden. Bitte Nummer eintippen.'; return; }
+    const loop = async () => {
+      if (stopped) return;
+      try {
+        if (video.readyState >= 2){
+          const codes = await det.detect(video);
+          if (codes.length && codes[0].rawValue){ if (navigator.vibrate) navigator.vibrate(60); done(codes[0].rawValue); return; }
+        }
+      } catch (e) {}
+      timer = setTimeout(loop, 220);
+    };
+    loop();
+  })();
+}
+function cropFrame(v){
+  const w = v.videoWidth, hh = v.videoHeight, cw = Math.round(w * 0.8), ch = Math.round(hh * 0.34);
+  const sc = Math.min(2.5, 1800 / cw);
+  const c = document.createElement('canvas'); c.width = Math.round(cw * sc); c.height = Math.round(ch * sc);
+  const x = c.getContext('2d');
+  x.drawImage(v, (w - cw) / 2, (hh - ch) / 2, cw, ch, 0, 0, c.width, c.height);
+  const img = x.getImageData(0, 0, c.width, c.height), d = img.data;
+  let lo = 255, hi = 0;
+  for (let i = 0; i < d.length; i += 4){ const g = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; d[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const r = 255 / Math.max(1, hi - lo);
+  for (let i = 0; i < d.length; i += 4){ const g = (d[i] - lo) * r; d[i] = d[i + 1] = d[i + 2] = g; }
+  x.putImageData(img, 0, 0);
+  return c;
+}
+let ocrWorker = null;
+async function ocr(canvas){
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  if (!ocrWorker){
+    ocrWorker = await Tesseract.createWorker('eng');
+    await ocrWorker.setParameters({ tessedit_char_whitelist: '0123456789./-' });
+  }
+  const r = await ocrWorker.recognize(canvas);
+  return (r && r.data && r.data.text) || '';
+}
+function findDates(text){
+  const t = ' ' + String(text).replace(/\s+/g, ' ') + ' ';
+  const out = [], min = addDays(today0(), -60), max = addDays(today0(), 365 * 6);
+  const add = (y, m, d) => {
+    if (y < 100) y += 2000;
+    if (m < 1 || m > 12) return;
+    const dt = new Date(y, m - 1, d);
+    if (dt.getMonth() !== m - 1 || dt.getDate() !== d || dt < min || dt > max) return;
+    const str = ymd(dt); if (!out.includes(str)) out.push(str);
+  };
+  for (const m of t.matchAll(/(\d{1,2}) ?[.\/-] ?(\d{1,2}) ?[.\/-] ?(\d{4}|\d{2})(?!\d)/g)) add(+m[3], +m[2], +m[1]);
+  if (!out.length) for (const m of t.matchAll(/(?:^|[^\d.\/-])(\d{1,2}) ?[.\/-] ?(\d{4}|\d{2})(?![\d.\/-]*\d)/g)){
+    let y = +m[2]; if (y < 100) y += 2000;
+    const mo = +m[1]; if (mo < 1 || mo > 12) continue;
+    add(y, mo, new Date(y, mo, 0).getDate());
+  }
+  return out;
+}
+function parseQty(str){
+  if (!str) return {};
+  const all = [...String(str).matchAll(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|l|stk|stück)(?![a-zäöü])/gi)];
+  const m = all[all.length - 1]; if (!m) return {};
+  let q = parseFloat(m[1].replace(',', '.')), u = m[2].toLowerCase();
+  if (u === 'cl'){ q *= 10; u = 'ml'; }
+  if (u === 'stk' || u === 'stück') u = 'Stk';
+  return { qty: q, unit: u };
+}
+async function lookupBarcode(code){
+  try {
+    const r = await fetch('https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) + '.json?lc=de&fields=product_name,product_name_de,generic_name_de,brands,quantity,image_front_small_url,categories');
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (j.status !== 1 || !j.product) return null;
+    const p = j.product;
+    return { name: (p.product_name_de || p.product_name || p.generic_name_de || '').trim(), brand: (p.brands || '').split(',')[0].trim(),
+      quantity: p.quantity || '', image: p.image_front_small_url || '', categories: p.categories || '' };
+  } catch (e) { return null; }
+}
+async function onScan(raw){
+  const code = String(raw).replace(/\D/g, ''); if (!code) return;
+  const ex = state.pantry.find(p => p.barcode === code);
+  if (ex){ toast('Schon im Vorrat: ' + ex.name); return itemSheet(ex, {}, ex.level !== 'voll'); }
+  toast('🔍 Suche Produkt …');
+  const info = await lookupBarcode(code);
+  const pre = { barcode: code };
+  if (info && info.name) Object.assign(pre, { name: info.name, brand: info.brand || null, image_url: info.image || null, _cats: info.categories }, parseQty(info.quantity));
+  else toast('Produkt nicht gefunden – bitte Namen eintragen');
+  itemSheet(null, pre);
 }
 
 // ---------- Aufgaben ----------
@@ -534,11 +1175,11 @@ function viewTasks(){
   const open = list.filter(t => !t.done).sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
   const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
   const chip = (v, l) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, l);
-  return h('div', {},
+  return h('div', {}, pushBanner(),
     h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', '👤 Meine'), cats.map(c => chip(c, catEmoji(c) + ' ' + c))),
     open.length ? open.map(taskRow) : empty('🌿', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
     done.length ? [
-      h('button', { class: 'section', style: 'display:block', onclick: () => { state.showDone = !state.showDone; render(); } }, (state.showDone ? '▾ ' : '▸ ') + 'Erledigt (' + done.length + ')'),
+      h('button', { class: 'section', style: 'width:100%', onclick: () => { state.showDone = !state.showDone; render(); } }, (state.showDone ? '▾ ' : '▸ ') + 'Erledigt (' + done.length + ')'),
       state.showDone ? done.slice(0, 50).map(taskRow) : null] : null);
 }
 function taskRow(t){
@@ -549,14 +1190,14 @@ function taskRow(t){
       h('div', { class: 'title' }, t.title),
       h('div', { class: 'meta' },
         t.category ? h('span', { class: 'tag' }, catEmoji(t.category) + ' ' + t.category) : null,
-        h('span', {}, '👤 ' + (t.assignee ? nameOf(t.assignee) : 'Beide')),
+        t.assignee ? who(t.assignee) : h('span', {}, '👥 Beide'),
         t.due_date ? h('span', { class: late ? 'late' : '' }, '📅 ' + dayLabel(t.due_date)) : null,
         t.repeat && t.repeat !== 'none' ? h('span', {}, '🔁 ' + REPEAT[t.repeat]) : null)));
 }
 async function toggleTask(t){
-  const now = new Date().toISOString();
+  const now = nowIso();
   if (!t.done && t.repeat && t.repeat !== 'none'){
-    const today = parseD(todayStr());
+    const today = today0();
     let next = addRepeat(t.due_date ? parseD(t.due_date) : today, t.repeat);
     while (next <= today) next = addRepeat(next, t.repeat);
     if (await run(sb.from('tasks').update({ due_date: ymd(next), done_at: now }).eq('id', t.id), 'Erledigt ✓ Nächstes Mal: ' + dayLabel(ymd(next)))) reload('tasks');
@@ -573,14 +1214,15 @@ function taskSheet(existing = null){
   const drawCats = () => catChips.replaceChildren(...allCats.map(c =>
     h('button', { type: 'button', class: 'chip' + (cat.value === c ? ' on' : ''), onclick: () => { cat.value = cat.value === c ? '' : c; drawCats(); } }, catEmoji(c) + ' ' + c)));
   cat.addEventListener('input', drawCats); drawCats();
-  const who = chipSelect(state.profiles.map(p => ({ v: p.id, l: p.name })).concat([{ v: null, l: 'Beide' }]), existing ? t.assignee || null : me());
+  const whoSel = chipSelect(state.profiles.map(p => ({ v: p.id, l: h('span', { class: 'who' }, h('span', { class: 'dot', style: 'background:' + colorOf(p.id) }), p.name) }))
+    .concat([{ v: null, l: '👥 Beide' }]), existing ? t.assignee || null : me());
   const date = h('input', { type: 'date', value: t.due_date || '' });
   const dq = (l, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { date.value = fn(); } }, l);
   const rep = chipSelect(Object.entries(REPEAT).map(([v, l]) => ({ v, l })), t.repeat || 'none');
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     if (!title.value.trim()) return title.focus();
     const r = rep.get();
-    const row = { title: title.value.trim(), category: cat.value.trim() || null, assignee: who.get(), due_date: date.value || (r !== 'none' ? todayStr() : null), repeat: r };
+    const row = { title: title.value.trim(), category: cat.value.trim() || null, assignee: whoSel.get(), due_date: date.value || (r !== 'none' ? todayStr() : null), repeat: r };
     save.disabled = true;
     if (await run(existing ? sb.from('tasks').update(row).eq('id', existing.id) : sb.from('tasks').insert(row), 'Gespeichert')){ close(); reload('tasks'); }
     else save.disabled = false;
@@ -590,25 +1232,40 @@ function taskSheet(existing = null){
     if (await run(sb.from('tasks').delete().eq('id', existing.id), 'Gelöscht')){ close(); reload('tasks'); }
   } }, 'Aufgabe löschen') : null;
   const close = openSheet(existing ? 'Aufgabe bearbeiten' : 'Neue Aufgabe', [
-    field('Was?', title), field('Kategorie', catChips, cat), field('Wer?', who),
+    field('Was?', title), field('Kategorie', catChips, cat), field('Wer?', whoSel),
     field('Bis wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('In 1 Woche', () => plusDays(7)), dq('Kein Datum', () => ''))),
     field('Wiederholen', rep), save, del]);
-  if (!existing) setTimeout(() => title.focus(), 250);
 }
 
 // ---------- Einstellungen ----------
 function settingsSheet(){
-  const name = h('input', { value: nameOf(me()) });
+  const p = myProfile();
+  const saveP = async (row, msg) => {
+    Object.assign(p, row); Object.assign(myProfile(), row); applyTheme(); render();
+    if (await run(sb.from('profiles').update(row).eq('id', me()), msg)) reload('profiles');
+  };
+  const name = h('input', { value: p.name || '' });
+  const colors = h('div', { class: 'swatches' });
+  const drawColors = () => colors.replaceChildren(...PERSON_COLORS.map(c => h('button', { type: 'button', class: 'sw' + (colorOf(me()) === c ? ' on' : ''), style: 'background:' + c, 'aria-label': 'Meine Farbe', onclick: () => { saveP({ color: c }); drawColors(); } })));
+  drawColors();
+  const accents = h('div', { class: 'chips' });
+  const drawAcc = () => accents.replaceChildren(...ACCENTS.map(a => h('button', { type: 'button', class: 'chip' + ((p.accent || 'tomate') === a[0] ? ' on' : ''), onclick: () => { saveP({ accent: a[0] }); drawAcc(); } },
+    h('span', { class: 'dot', style: 'background:' + a[2] + ';width:14px;height:14px' }), a[1])));
+  drawAcc();
+  const mode = chipSelect([{ v: 'auto', l: '📱 Automatisch' }, { v: 'light', l: '☀️ Hell' }, { v: 'dark', l: '🌙 Dunkel' }], p.mode || 'auto', v => saveP({ mode: v }));
+  const pushBox = h('div', { class: 'note', style: 'margin:0' }, 'Prüfe …');
+  const drawPush = async () => { const st = await pushStatus(); state.pushState = st; pushBox.replaceChildren(...pushInfo(st, drawPush)); };
+  drawPush();
   const close = openSheet('Einstellungen', [
-    field('Dein Name', name),
-    h('button', { class: 'btn primary block', onclick: async () => {
-      if (!name.value.trim()) return;
-      if (await run(sb.from('profiles').upsert({ id: me(), name: name.value.trim() }), 'Gespeichert')){ close(); reload('profiles'); }
-    } }, 'Name speichern'),
-    field('Als App aufs Handy',
-      h('div', { class: 'note', style: 'margin:0' },
-        '📱 iPhone: In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.\n\n🤖 Android: In Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.')),
-    h('button', { class: 'btn danger block', onclick: async () => { close(); await sb.auth.signOut(); } }, 'Abmelden')]);
+    field('🔔 Push-Nachrichten', pushBox),
+    field('Dein Name', h('div', { class: 'addrow', style: 'margin:0' }, name,
+      h('button', { onclick: () => { if (name.value.trim()) saveP({ name: name.value.trim() }, 'Gespeichert'); } }, '✓'))),
+    field('Deine Farbe', colors),
+    field('Farbe der App', accents),
+    field('Hell oder dunkel', mode),
+    field('Als App aufs Handy', h('div', { class: 'note', style: 'margin:0' },
+      '📱 iPhone: In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.\n\n🤖 Android: In Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“ bzw. „App installieren“.')),
+    h('button', { class: 'btn danger block', onclick: async () => { close(); await signOut(); } }, 'Abmelden')]);
 }
 </script>
 </body>

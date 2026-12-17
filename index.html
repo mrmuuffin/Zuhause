@@ -222,6 +222,19 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .login input{margin-bottom:10px}
 .login .swatches{justify-content:center;margin:6px 0 16px}
 .err{color:var(--late);font-size:14px;min-height:20px;margin:4px 0}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:var(--muted)}
+.bdg .bi{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:var(--line);color:var(--muted)}
+.bdg.on{color:var(--ink)}
+.bdg.on .bi{background:linear-gradient(135deg,#ffd43b,#f59f00);color:#fff;box-shadow:0 3px 10px rgba(245,159,0,.35)}
+.bdg b{display:block;font-size:12.5px;margin-bottom:2px}
+.bdg .pg{height:4px;border-radius:2px;background:var(--line);margin:6px 8px 0;overflow:hidden}
+.bdg .pg i{display:block;height:100%;background:var(--accent)}
+.banner.upd{background:var(--accent);color:var(--accent-ink)}
+.banner.upd>.ico{color:var(--accent-ink)}
+.banner.upd .btn{background:var(--accent-ink);color:var(--accent)}
+.banner.off{background:var(--card);box-shadow:var(--shadow)}
+.banner.off>.ico{color:var(--muted)}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 .anim .card,.anim .item,.anim .task,.anim .mini,.anim .dish,.anim .swipe,.anim .tile{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
@@ -241,6 +254,7 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
+const APP_VERSION = '4.0';
 // =============================
 
 const app = document.getElementById('app');
@@ -298,7 +312,11 @@ const ICONS = {
   calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   sparkles: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
   message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'
+  user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  'wifi-off': '<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.5"/><path d="M2 8.82a15 15 0 0 1 4.18-2.65"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
 };
 function icon(name, size = 20, cls = ''){
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -628,6 +646,7 @@ const TABS = [
 ];
 function tabFromHash(hs){
   if (hs === 'plan'){ state.tab = 'essen'; state.essenView = 'woche'; return true; }
+  if (hs === 'statistik'){ state.tab = 'essen'; state.essenView = 'statistik'; return true; }
   if (TABS.some(t => t.k === hs)){ state.tab = hs; return true; }
   return false;
 }
@@ -655,18 +674,40 @@ const LOAD = {
   pantry_log: () => sb.from('pantry_log').select('*').order('created_at', { ascending: false }).limit(500)
 };
 const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog' };
+const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
+const cacheKey = () => 'wz-data-' + me();
+let saveTimer;
+function saveCache(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { const d = {}; for (const k of Object.values(KEY)) d[k] = state[k]; localStorage.setItem(cacheKey(), JSON.stringify(d)); } catch (e) {}
+  }, 800);
+}
+function loadCache(){
+  try {
+    const d = JSON.parse(localStorage.getItem(cacheKey()));
+    if (d){ for (const k of Object.values(KEY)) if (Array.isArray(d[k])) state[k] = d[k]; return true; }
+  } catch (e) {}
+  return false;
+}
 async function reload(...tables){
-  const res = await Promise.all(tables.map(t => LOAD[t]()));
+  const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
+  let failed = false, net = false;
   res.forEach((r, i) => {
-    if (r.error) toast('Fehler beim Laden: ' + r.error.message);
+    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else toast('Fehler beim Laden: ' + r.error.message); }
     else state[KEY[tables[i]]] = r.data || [];
   });
+  state.offline = net;
+  if (!failed) saveCache();
   if (state.ready) render();
 }
+window.addEventListener('online', () => { if (state.ready) loadAll(); });
+window.addEventListener('offline', () => { state.offline = true; if (state.ready) render(); });
 const loadAll = () => reload(...Object.keys(LOAD));
 async function run(promise, okMsg){
-  const r = await promise;
-  if (r.error){ toast('Fehler: ' + r.error.message); return false; }
+  let r;
+  try { r = await promise; } catch (e) { r = { error: e }; }
+  if (r.error){ toast(isNetErr(r.error) ? 'Offline – das klappt erst wieder mit Internet' : 'Fehler: ' + r.error.message); return false; }
   if (okMsg) toast(okMsg);
   return true;
 }
@@ -734,7 +775,31 @@ function subscribe(){
     })
     .subscribe();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready){ loadAll(); refreshPush(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready){ loadAll(); refreshPush(); checkUpdate(); } });
+async function checkUpdate(){
+  try {
+    const r = await fetch('./index.html?check=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION && state.updateReady !== m[1]){ state.updateReady = m[1]; if (state.ready) render(); }
+  } catch (e) {}
+}
+setInterval(() => { if (!document.hidden) checkUpdate(); }, 20 * 60 * 1000);
+async function doUpdate(){
+  toast('Lade neue Version …');
+  try {
+    await Promise.all(['./', './index.html', './manifest.json', './sw.js'].map(u => fetch(u, { cache: 'reload' }).catch(() => {})));
+    const reg = await swReady(); if (reg) await reg.update().catch(() => {});
+    if (window.caches){ const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+  } catch (e) {}
+  location.reload();
+}
+function topBanners(){
+  return [
+    state.updateReady ? h('div', { class: 'banner upd' }, icon('refresh', 20), h('div', { class: 'grow' }, h('b', {}, 'Neue Version verfügbar'), h('div', { style: 'font-size:13px;opacity:.9' }, 'Version ' + state.updateReady)),
+      h('button', { class: 'btn sm', onclick: doUpdate }, 'Jetzt laden')) : null,
+    state.offline ? h('div', { class: 'banner off' }, icon('wifi-off', 20), h('div', { class: 'grow' }, 'Offline – du siehst den letzten Stand. Änderungen gehen wieder, sobald du Internet hast.')) : null];
+}
 
 // ---------- Push ----------
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -846,22 +911,32 @@ function renderLogin(){
   app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🍝'), h('h1', {}, 'Wir zwei'), h('p', {}, 'Essen, Vorrat & Aufgaben'), form));
 }
 async function boot(){
-  app.replaceChildren(empty('🍝', 'Lädt …', ''));
+  const had = loadCache();
+  if (had && state.profiles.find(p => p.id === me())){ state.ready = true; render(); }
+  else app.replaceChildren(empty('🍝', 'Lädt …', ''));
   await loadAll();
-  if (!state.profiles.find(p => p.id === me())) return renderNameSetup();
+  if (!state.profiles.find(p => p.id === me())){
+    if (state.offline) return app.replaceChildren(empty('wifi-off', 'Kein Internet', 'Beim ersten Start braucht die App eine Verbindung.'));
+    return renderNameSetup();
+  }
   state.ready = true;
   subscribe();
   render();
+  checkUpdate();
   syncTrap();
   syncPush();
   refreshPush();
-  const go = new URLSearchParams(location.search).get('go');
+  const sp = new URLSearchParams(location.search), go = sp.get('go') || (sp.get('url') || /https?:\/\//.test(sp.get('text') || '') ? 'recipe' : null);
   if (go){
     try { history.replaceState(history.state, '', location.pathname + '#' + state.tab); } catch (e) {}
     if (go === 'order'){ setTab('essen'); orderSheet(); }
     else if (go === 'scan'){ setTab('vorrat'); startScan(); }
     else if (go === 'task'){ setTab('aufgaben'); taskSheet(); }
     else if (go === 'wheel'){ wheelSheet(); }
+    else if (go === 'recipe'){
+      const u = sp.get('url') || ((sp.get('text') || '').match(/https?:\/\/\S+/) || [])[0] || '';
+      setTab('karte'); menuSheet(null, u);
+    }
   }
 }
 function renderNameSetup(){
@@ -904,7 +979,7 @@ function render(){
       showBack ? h('button', { class: 'hback', 'aria-label': 'Zurück', onclick: goBack }, icon('arrow-left', 22)) : null,
       h('h1', {}, tab.t),
       h('button', { class: 'meBtn', onclick: settingsSheet, 'aria-label': 'Einstellungen' }, avatar(me(), 36))),
-    h('main', { class: anim ? 'anim' : '' }, views[state.tab]()),
+    h('main', { class: anim ? 'anim' : '' }, topBanners(), views[state.tab]()),
     fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, icon('plus', 26)) : null,
     h('nav', {}, TABS.map(x => h('button', { class: x.k === state.tab ? 'on' : '', onclick: () => setTab(x.k) },
       h('span', { class: 'i' }, icon(x.i, 21)), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
@@ -915,6 +990,7 @@ function render(){
     const n = badges.essen + badges.aufgaben;
     if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   } catch (e) {}
+  checkBadges();
 }
 
 // ---------- Heute ----------
@@ -1291,8 +1367,8 @@ function viewStats(){
   const wTop = Object.entries(wCount).sort((a, b) => b[1] - a[1])[0];
   const used = state.plog.filter(l => l.action === 'verbraucht').length;
   const fav = id => { const c = {}; state.orders.filter(o => o.created_by === id).forEach(o => { c[o.dish] = (c[o.dish] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]; };
-  if (!done.length && !state.ratings.length && !state.plog.length) return empty('chart', 'Noch keine Statistik', 'Sobald ihr ein paar Gerichte gegessen und bewertet habt, siehst du hier eure Lieblinge.');
-  return h('div', {},
+  if (!done.length && !state.ratings.length && !state.plog.length) return h('div', {}, empty('chart', 'Noch keine Statistik', 'Sobald ihr ein paar Gerichte gegessen und bewertet habt, siehst du hier eure Lieblinge.'), badgesCard());
+  return h('div', {}, weekCard(),
     h('div', { class: 'tiles' },
       h('div', { class: 'tile' }, h('b', {}, done.length), h('span', {}, 'Gerichte gesamt')),
       h('div', { class: 'tile' }, h('b', {}, thisMonth), h('span', {}, 'diesen Monat')),
@@ -1316,7 +1392,71 @@ function viewStats(){
         h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg)' }, h('b', {}, wThis), h('span', {}, 'diesen Monat')),
         h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg)' }, h('b', {}, wLast), h('span', {}, 'letzten Monat')),
         h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg)' }, h('b', {}, used), h('span', {}, 'aufgebraucht'))),
-      h('div', { class: 'meta', style: 'margin-top:8px' }, wTop ? 'Am häufigsten weggeworfen: ' + wTop[0] + ' (' + wTop[1] + '×)' : 'Noch nichts weggeworfen – super! 🌱')));
+      h('div', { class: 'meta', style: 'margin-top:8px' }, wTop ? 'Am häufigsten weggeworfen: ' + wTop[0] + ' (' + wTop[1] + '×)' : 'Noch nichts weggeworfen – super! 🌱')),
+    badgesCard());
+}
+
+// ---------- Erfolge & Wochenrückblick ----------
+function achievements(){
+  const done = state.orders.filter(o => o.status === 'fertig');
+  const myR = state.ratings.filter(r => r.user_id === me());
+  const perfect = state.orders.some(o => { const rs = ratingsOf(o); return revealed(o) && rs.length > 1 && rs.every(r => r.stars === 5); });
+  const days = [...new Set(state.orders.filter(o => o.wish_date && o.status !== 'abgelehnt').map(o => o.wish_date))].sort();
+  let best = 0, cur = 0, prev = null;
+  for (const d of days){ cur = prev && dayDiff(d) - dayDiff(prev) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }
+  const tasksDone = state.tasks.filter(t => t.done_at).length;
+  const used = state.plog.filter(l => l.action === 'verbraucht').length;
+  const lmStart = (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return ymd(d); })();
+  const tmStart = todayStr().slice(0, 8) + '01';
+  const usedBefore = state.pantry.some(p => p.created_at && localDay(p.created_at) < lmStart) || state.plog.some(l => localDay(l.created_at) < lmStart);
+  const wasteLM = state.plog.some(l => l.action === 'weggeworfen' && localDay(l.created_at) >= lmStart && localDay(l.created_at) < tmStart);
+  return [
+    { i: 'utensils', t: 'Erste Bestellung', d: 'Den ersten Wunsch abgeschickt', v: state.orders.length, g: 1 },
+    { i: 'star', t: 'Feinschmecker', d: '10 Gerichte gegessen', v: done.length, g: 10 },
+    { i: 'trophy', t: 'Gourmet-Paar', d: '50 Gerichte gegessen', v: done.length, g: 50 },
+    { i: 'flame', t: 'Chefkoch', d: '10× selbst gekocht', v: done.filter(o => o.cooked_by === me()).length, g: 10 },
+    { i: 'message', t: 'Kritiker', d: '10 Bewertungen abgegeben', v: myR.length, g: 10 },
+    { i: 'heart', t: 'Einig wie nie', d: 'Beide geben 5 Sterne', v: perfect ? 1 : 0, g: 1 },
+    { i: 'book', t: 'Speisekarten-Profi', d: '10 Gerichte auf der Karte', v: state.menu.length, g: 10 },
+    { i: 'list', t: 'Rezeptbuch', d: '5 Gerichte mit Kochanleitung', v: state.menu.filter(m => Array.isArray(m.steps) && m.steps.length).length, g: 5 },
+    { i: 'calendar', t: 'Wochenplaner', d: '7 Tage am Stück geplant', v: best, g: 7 },
+    { i: 'check-circle', t: 'Fleißbienchen', d: '25 Aufgaben erledigt', v: tasksDone, g: 25 },
+    { i: 'scan', t: 'Scanner-Profi', d: '10 Produkte per Barcode', v: state.pantry.filter(p => p.barcode).length, g: 10 },
+    { i: 'sparkles', t: 'Resteverwerter', d: '20× aufgebraucht', v: used, g: 20 },
+    { i: 'package', t: 'Null Verschwendung', d: 'Einen Monat nichts weggeworfen', v: usedBefore && !wasteLM ? 1 : 0, g: 1 }
+  ].map((a, k) => Object.assign(a, { id: 'a' + k, on: a.v >= a.g }));
+}
+function checkBadges(){
+  if (!state.ready || state.offline) return;
+  const key = 'wz-badges-' + me();
+  const list = achievements(), got = list.filter(a => a.on).map(a => a.id);
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+  if (seen && seen.length === got.length && got.every(x => seen.includes(x))) return;
+  try { localStorage.setItem(key, JSON.stringify(got)); } catch (e) {}
+  if (!seen) return;
+  const fresh = list.filter(a => a.on && !seen.includes(a.id));
+  if (fresh.length) setTimeout(() => { confetti(110); toast('🏆 Neuer Erfolg: ' + fresh.map(a => a.t).join(', ')); }, 400);
+}
+function badgesCard(){
+  const list = achievements(), n = list.filter(a => a.on).length;
+  return h('div', { class: 'card' }, cardHead('trophy', 'Erfolge (' + n + '/' + list.length + ')'),
+    h('div', { class: 'badges' }, list.map(a => h('div', { class: 'bdg' + (a.on ? ' on' : '') },
+      h('div', { class: 'bi' }, icon(a.i, 22)), h('b', {}, a.t), a.d,
+      !a.on && a.g > 1 ? h('div', { class: 'pg' }, h('i', { style: 'width:' + Math.round(Math.min(1, a.v / a.g) * 100) + '%' })) : null))));
+}
+function weekCard(){
+  const since = Date.now() - 7 * 864e5;
+  const t = iso => iso && new Date(iso).getTime() >= since;
+  const food = state.orders.filter(o => o.status === 'fertig' && t(o.finished_at));
+  const rs = state.ratings.filter(r => food.some(o => o.id === r.order_id && revealed(o)));
+  const tasks = state.tasks.filter(x => t(x.done_at)).length;
+  const waste = state.plog.filter(l => l.action === 'weggeworfen' && t(l.created_at)).length;
+  return h('div', { class: 'card' }, cardHead('calendar', 'Letzte 7 Tage'),
+    h('div', { class: 'tiles', style: 'margin:4px 0 0;grid-template-columns:repeat(4,1fr)' },
+      [[food.length, 'gegessen'], [rs.length ? fmtAvg(avgOf(rs)) : '–', 'Ø Sterne'], [tasks, 'Aufgaben'], [waste, 'weggeworfen']].map(([v, l]) =>
+        h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg);padding:8px 4px' }, h('b', { style: 'font-size:19px' }, String(v)), h('span', {}, l)))),
+    h('div', { class: 'meta', style: 'margin-top:8px' }, h('span', {}, icon('bell', 13), 'Sonntags um 18 Uhr kommt der Wochenrückblick als Push.')));
 }
 
 // ---------- Speisekarte ----------
@@ -1337,7 +1477,29 @@ function viewMenu(){
           icon(rs.missing.length ? 'cart' : 'check', 13), rs.missing.length ? rs.missing.length + ' Zutat' + (rs.missing.length > 1 ? 'en fehlen' : ' fehlt') : 'Alles da') : null);
     })));
 }
-function menuSheet(existing = null){
+function guessEmoji(n){
+  const t = String(n || '').toLowerCase();
+  const map = [[/pizza/, '🍕'], [/burger/, '🍔'], [/taco|burrito|wrap|quesadilla/, '🌮'], [/sushi/, '🍣'], [/ramen|pho|nudelsuppe/, '🍜'],
+    [/pasta|nudel|spaghetti|lasagne|penne|tortellini|gnocchi/, '🍝'], [/suppe|eintopf|chili/, '🍲'], [/salat|bowl/, '🥗'], [/curry|dal/, '🍛'],
+    [/auflauf|paella|pfanne|risotto/, '🥘'], [/pfannkuchen|pancake|crêpe|crepe|waffel/, '🥞'], [/kuchen|torte|muffin|brownie|dessert/, '🍰'],
+    [/lachs|fisch|thunfisch|garnele/, '🐟'], [/hähnchen|huhn|chicken|pute/, '🍗'], [/steak|rind|braten|gulasch|schnitzel/, '🥩'],
+    [/omelett|rührei|spiegelei/, '🍳'], [/dumpling|maultasche|gyoza|teigtasche/, '🥟'], [/döner|falafel|gyros/, '🥙'], [/sandwich|toast/, '🥪']];
+  const f = map.find(([re]) => re.test(t));
+  return f ? f[1] : null;
+}
+async function fetchRecipe(url){
+  const { data, error } = await sb.functions.invoke('recipe', { body: { url } });
+  if (error){
+    let msg = error.message;
+    try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) {}
+    if (/Failed to send|404|not found/i.test(msg)) msg = 'Die Import-Funktion ist noch nicht eingerichtet';
+    throw new Error(msg);
+  }
+  if (!data || data.error) throw new Error((data && data.error) || 'Unbekannter Fehler');
+  return data;
+}
+
+function menuSheet(existing = null, importUrl = null){
   const m = existing || {};
   let emo = m.emoji || '🍝';
   const name = h('input', { placeholder: 'z. B. Omas Lasagne', value: m.name || '' });
@@ -1357,7 +1519,28 @@ function menuSheet(existing = null){
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Zur Karte hinzufügen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('menu_items', existing, existing.name + ' entfernt'); } }, icon('trash', 18), 'Von der Karte nehmen') : null;
-  const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [field('Name', name), field('Emoji', emos, custom),
+  const link = h('input', { type: 'url', inputmode: 'url', placeholder: 'https://www.chefkoch.de/rezepte/…', value: importUrl || '' });
+  const linkInfo = h('div', { class: 'meta', style: 'margin-top:6px' });
+  const imp = h('button', { type: 'button', 'aria-label': 'Importieren', onclick: async () => {
+    const u = link.value.trim();
+    if (!/^https?:\/\//i.test(u)){ link.focus(); toast('Bitte einen Link einfügen'); return; }
+    imp.disabled = true; linkInfo.textContent = 'Lese Rezept …';
+    try {
+      const r = await fetchRecipe(u);
+      if (r.name && !name.value.trim()) name.value = r.name;
+      if (r.ingredients && r.ingredients.length) ings.value = r.ingredients.join('\n');
+      if (r.steps && r.steps.length) steps.value = r.steps.join('\n');
+      if (!note.value.trim()) note.value = u;
+      const g = guessEmoji(r.name || name.value); if (g && !existing){ emo = g; custom.value = ''; draw(); }
+      linkInfo.textContent = '✓ Übernommen: ' + (r.ingredients || []).length + ' Zutaten, ' + (r.steps || []).length + ' Schritte' + (r.yield ? ' (' + r.yield + ')' : '') + '. Kurz prüfen und speichern.';
+      vibe(30);
+    } catch (e) { linkInfo.textContent = 'Import hat nicht geklappt: ' + e.message; }
+    imp.disabled = false;
+  } }, icon('download', 20));
+  if (importUrl) setTimeout(() => imp.click(), 300);
+  const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [
+    field('Rezept per Link importieren', h('div', { class: 'addrow', style: 'margin:0' }, link, imp), linkInfo),
+    field('Name', name), field('Emoji', emos, custom),
     field('Zutaten (für den Vorrat-Check)', ings), field('Kochanleitung', steps), field('Notiz', note), save, del]);
 }
 
@@ -1790,6 +1973,24 @@ function taskSheet(existing = null){
     save, del]);
 }
 
+// ---------- Backup ----------
+async function backup(){
+  toast('Erstelle Backup …');
+  await loadAll();
+  const data = { app: 'Wir zwei', version: APP_VERSION, exported_at: nowIso(),
+    profiles: state.profiles.map(p => Object.assign({}, p, { avatar: undefined })), menu_items: state.menu, orders: state.orders,
+    ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog };
+  const fname = 'wir-zwei-backup-' + todayStr() + '.json';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  try {
+    const file = new File([blob], fname, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], title: 'Wir zwei Backup' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = h('a', { href: URL.createObjectURL(blob), download: fname });
+  document.body.append(a); a.click(); a.remove();
+  toast('Backup gespeichert: ' + fname);
+}
+
 // ---------- Einstellungen ----------
 async function resizeImage(file, size){
   const url = URL.createObjectURL(file);
@@ -1841,6 +2042,10 @@ function settingsSheet(){
     field('Hintergrund', bg),
     field('Als App aufs Handy', h('div', { class: 'note', style: 'margin:0' },
       'iPhone: In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.\n\nAndroid: In Chrome oben rechts auf ⋮ tippen, dann „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.\n\nTipp: Lange aufs App-Icon drücken öffnet Schnellzugriffe.')),
+    field('Daten', h('div', { class: 'note', style: 'margin:0' }, 'Speichert alle Wünsche, Bewertungen, Rezepte, Aufgaben und den Vorrat als Datei.',
+      h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: backup }, icon('download', 18), 'Backup herunterladen'))),
+    h('div', { class: 'meta', style: 'justify-content:center;margin-top:14px' }, 'Wir zwei · Version ' + APP_VERSION,
+      h('button', { style: 'color:var(--accent);font-weight:600', onclick: async () => { await checkUpdate(); if (!state.updateReady) toast('Du hast die neueste Version ✓'); else close(); } }, 'Nach Updates suchen')),
     h('button', { class: 'btn danger block', onclick: async () => { close(); await signOut(); } }, icon('logout', 18), 'Abmelden')]);
 }
 </script>

@@ -1,18 +1,49 @@
-// Wir zwei – Service Worker für Push-Nachrichten
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// Wir zwei – Service Worker: Push + Offline
+const CACHE = 'wz-v4';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './badge.png',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const same = url.origin === self.location.origin;
+  const cdn = url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fastly.jsdelivr.net';
+  if (!same && !cdn) return;
+  if (same){
+    // Netzwerk zuerst (immer aktuell), offline aus dem Speicher
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req, { cache: 'no-cache' });
+        if (res.ok && !url.search.includes('check=')){ const c = await caches.open(CACHE); c.put(req.mode === 'navigate' ? './' : req, res.clone()); }
+        return res;
+      } catch (err) {
+        const hit = await caches.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await caches.match('./') : null);
+        return hit || Response.error();
+      }
+    })());
+  } else {
+    // Bibliotheken: Speicher zuerst
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    })));
+  }
+});
 
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Wir zwei', {
-    body: d.body || '',
-    tag: d.tag || undefined,
-    renotify: !!d.tag,
-    icon: 'icon-192.png',
-    badge: 'badge.png',
-    vibrate: [80, 40, 80],
-    data: { url: d.url || './' }
+    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag,
+    icon: 'icon-192.png', badge: 'badge.png', vibrate: [80, 40, 80], data: { url: d.url || './' }
   }));
 });
 
@@ -21,11 +52,8 @@ self.addEventListener('notificationclick', e => {
   const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const c of list) {
-      if (c.url.startsWith(self.registration.scope)) {
-        c.postMessage({ type: 'open', url });
-        return c.focus();
-      }
+    for (const c of list){
+      if (c.url.startsWith(self.registration.scope)){ c.postMessage({ type: 'open', url }); return c.focus(); }
     }
     return self.clients.openWindow(url);
   })());

@@ -337,7 +337,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '9.1';
+const APP_VERSION = '9.2';
 // =============================
 
 const app = document.getElementById('app');
@@ -2076,7 +2076,7 @@ function viewPets(){
     petTasks.length ? petTasks.map(t => taskRow(t, true)) : h('p', { class: 'hint' }, 'Z. B. „Katzenklo sauber machen“ (täglich) oder „Stall ausmisten“ (wöchentlich).'));
 }
 function petSheet(existing = null){
-  const p = existing || { kind: 'katze', feed_times: ['morgens', 'abends'] };
+  const p = existing || { kind: 'katze', feed_times: ['morgens', 'mittags', 'abends'] };
   let photo = p.photo || null;
   const name = h('input', { placeholder: 'Name', value: p.name || '' });
   const kind = chipSelect([{ v: 'katze', l: '🐱 Katze' }, { v: 'kaninchen', l: '🐰 Kaninchen' }], p.kind || 'katze');
@@ -2522,6 +2522,10 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const p = Object.assign({}, existing || {}, pre);
   if (restock){ p.level = 'voll'; p.best_before = null; p.opened_at = null; if (!(Number(p.qty) > 0)) p.qty = null; }
   const name = h('input', { placeholder: 'z. B. Milch', value: p.name || '' });
+  const shortBtn = h('button', { type: 'button', class: 'btn sm ghost', style: 'margin-top:6px', onclick: () => {
+    const sn = shortName(name.value, p.brand); if (sn && sn !== name.value){ name.value = sn; name.dispatchEvent(new Event('input')); } } }, icon('pencil', 14), 'Namen kürzen');
+  const syncShort = () => { shortBtn.style.display = name.value.length > 28 && shortName(name.value, p.brand) !== name.value ? '' : 'none'; };
+  name.addEventListener('input', syncShort); syncShort();
   const qty = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', placeholder: 'Menge (optional)', value: p.qty != null ? p.qty : '' });
   const unit = chipSelect([{ v: null, l: '–' }].concat(UNITS.map(u => ({ v: u, l: u }))), p.unit || null, null, 'scroll');
   const level = chipSelect([{ v: 'voll', l: 'Voll' }, { v: 'wenig', l: 'Wenig' }, { v: 'leer', l: 'Leer' }], p.level || 'voll');
@@ -2586,7 +2590,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
     h('div', {}, p.brand ? h('b', {}, p.brand) : null, p.barcode ? h('div', { class: 'meta' }, 'Barcode ' + p.barcode) : null)) : null;
   const scanBtn = !existing && !p.barcode ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); startScan(); } }, icon('scan', 18), 'Barcode scannen statt eintippen') : null;
   const close = openSheet(restock ? 'Gekauft: ' + p.name : existing ? 'Vorrat bearbeiten' : 'Neu im Vorrat', [
-    scanBtn, head, field('Was?', name, catLine), field('Menge', qty, unit),
+    scanBtn, head, field('Was?', name, shortBtn, catLine), field('Menge', qty, unit),
     restock ? null : field('Füllstand', level),
     state.pets.length ? field('Für wen?', whoSel) : null,
     field('Lagerort', loc),
@@ -2716,14 +2720,38 @@ function parseQty(str){
   if (u === 'stk' || u === 'stück') u = 'Stk';
   return { qty: q, unit: u };
 }
+// Lange Händler-Texte auf einen kurzen Produktnamen eindampfen
+function shortName(raw, brand){
+  let t = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  // Preise, Grundpreise, Packungsgrößen raus
+  t = t.replace(/\b\d+[.,]\d{2}\s*(€|eur)?(?=\s|$)/gi, ' ')
+       .replace(/\b(\d+\s*x\s*)?\d+([.,]\d+)?\s*-?\s*(g|kg|ml|l|cl|stk|stück)\b(-?(packung|pack|beutel|dose|glas|flasche|becher|schale))?/gi, ' ')
+       .replace(/\b(kg|l|100\s*g|100\s*ml)\s*=\s*\d+([.,]\d+)?/gi, ' ')
+       .replace(/\b(packung|pack|beutel|dose|glas|flasche|becher)\b\s*$/i, ' ');
+  // Beschreibung abschneiden
+  const cut = t.search(/[;:|]|\s[–-]\s|\.\s|,\s|\s(aus|hergestellt|in|nach|für|ideal|goldgelb|zart|fein|lecker|ohne|nur|mit\s+\d)\s/i);
+  if (cut > 2) t = t.slice(0, cut);
+  // Marke vorne weg (GROSSBUCHSTABEN oder bekannte Marke)
+  const words = t.split(' ').filter(Boolean);
+  const isBrand = w => (w.length >= 3 && w === w.toUpperCase() && /[A-ZÄÖÜ]/.test(w)) || (brand && norm(w) === norm(brand));
+  while (words.length > 1 && isBrand(words[0])) words.shift();
+  if (brand){ const b = norm(brand); while (words.length > 1 && norm(words.slice(0, b.split(' ').length).join(' ')) === b) words.splice(0, b.split(' ').length); }
+  let out = words.slice(0, 5).join(' ').replace(/[\s,;.\-–]+$/, '').trim();
+  if (out === out.toUpperCase()) out = out.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
 async function lookupBarcode(code){
   try {
-    const r = await fetch('https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) + '.json?lc=de&fields=product_name,product_name_de,generic_name_de,brands,quantity,image_front_small_url,categories');
+    const r = await fetch('https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) + '.json?lc=de&fields=product_name,product_name_de,abbreviated_product_name,generic_name_de,brands,quantity,image_front_small_url,categories');
     if (!r.ok) return null;
     const j = await r.json();
     if (j.status !== 1 || !j.product) return null;
     const p = j.product;
-    return { name: (p.product_name_de || p.product_name || p.generic_name_de || '').trim(), brand: (p.brands || '').split(',')[0].trim(),
+    const brand = (p.brands || '').split(',')[0].trim();
+    const cands = [p.product_name_de, p.product_name, p.abbreviated_product_name, p.generic_name_de].map(x => shortName(x, brand)).filter(x => x && x.length >= 3);
+    const name = cands.find(x => x.split(' ').length <= 3) || cands.sort((a, b) => a.length - b.length)[0] || '';
+    return { name, brand,
       quantity: p.quantity || '', image: p.image_front_small_url || '', categories: p.categories || '' };
   } catch (e) { return null; }
 }

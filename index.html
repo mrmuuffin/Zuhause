@@ -20,11 +20,15 @@
 :root[data-theme=dark]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background-color:var(--bg);color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html{background-color:var(--bg);background-image:var(--pattern,none);background-size:200px 200px;background-attachment:fixed}
+html,body{margin:0;color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh;background-attachment:fixed;zoom:var(--zoom,1)}
 body.bg-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 24%,transparent) 1.2px,transparent 1.7px);background-size:20px 20px}
 body.bg-grad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,var(--bg)) 0,var(--bg) 460px);background-repeat:no-repeat}
 body.bg-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px);background-size:24px 24px}
+body.bg-diag{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent) 0 10px,transparent 10px 24px)}
+body.bg-blobs{background-image:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--accent) 20%,transparent) 0,transparent 32%),radial-gradient(circle at 88% 42%,color-mix(in srgb,var(--accent) 14%,transparent) 0,transparent 30%),radial-gradient(circle at 30% 85%,color-mix(in srgb,var(--accent) 16%,transparent) 0,transparent 34%)}
+body.bg-waves{background-image:radial-gradient(ellipse 60px 16px at 50% 100%,transparent 70%,color-mix(in srgb,var(--accent) 12%,transparent) 72%,transparent 80%);background-size:60px 22px}
 body.noscroll{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:calc(12px*var(--rk,1));padding:11px 13px;width:100%;outline:none;min-width:0}
@@ -241,9 +245,10 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .badges{grid-template-columns:repeat(2,1fr)!important}
 .bdg{background:var(--card)!important;box-shadow:var(--shadow)}
 .bdg:not(.on) .tier{color:var(--muted)}
-.season{margin-top:6px;font-weight:650;color:var(--accent)}
-.deco{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
-.deco span{position:absolute;top:-40px;opacity:.5;animation:fall linear infinite}
+.season{margin-top:4px;font-size:13px;color:var(--muted)}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+main{position:relative;z-index:1}
+.deco span{position:absolute;top:-40px;opacity:.14;filter:grayscale(.4);animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}
 .combos{display:flex;gap:10px;overflow-x:auto;margin:0 -14px 6px;padding:2px 14px 8px;scrollbar-width:none}
 .combo{flex:0 0 132px;background:var(--card);border-radius:var(--r);padding:12px 8px;text-align:center;box-shadow:var(--shadow);position:relative;cursor:pointer}
@@ -271,6 +276,26 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .streak .sl{font-size:11.5px;color:var(--muted);margin-top:2px}
 .mline{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
 .mline>.ico{color:var(--accent)}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.th{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.th .thp{width:100%;aspect-ratio:1;border-radius:calc(14px*var(--rk,1));position:relative;box-shadow:0 0 0 1.5px var(--line);overflow:hidden}
+.th .thp i{position:absolute;left:8px;top:8px;width:46%;height:30%;border-radius:calc(5px*var(--rk,1));box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.th .thp b{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:50%}
+.th.on{color:var(--ink);font-weight:700}
+.th.on .thp{box-shadow:0 0 0 3px var(--ink)}
+.fab::after{content:var(--t-e,none);position:absolute;top:-9px;right:-7px;font-size:19px;transform:rotate(14deg);pointer-events:none}
+.btn.primary{position:relative}
+.btn.primary::after{content:var(--t-e,none);position:absolute;top:-8px;right:-5px;font-size:13px;transform:rotate(16deg);pointer-events:none}
+.meBtn{position:relative}
+.meBtn::after{content:var(--t-e,none);position:absolute;bottom:-4px;right:-6px;font-size:14px;pointer-events:none}
+nav button.on .i{position:relative}
+nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right:2px;font-size:11px;pointer-events:none}
+.card{position:relative}
+.card::before,.dish::before,.combo::before{content:var(--t-c,none);position:absolute;top:-8px;left:-6px;font-size:15px;transform:rotate(-14deg);pointer-events:none;z-index:1}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tcard{background:var(--card);border-radius:calc(12px*var(--rk,1));padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);box-shadow:0 0 0 1.5px var(--line)}
+.tcard .te{font-size:22px}
+.tcard.on{color:var(--ink);font-weight:700;box-shadow:0 0 0 2.5px var(--accent)}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 .anim .card,.anim .item,.anim .task,.anim .mini,.anim .dish,.anim .swipe,.anim .tile{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
@@ -290,7 +315,7 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '6.0';
+const APP_VERSION = '7.0';
 // =============================
 
 const app = document.getElementById('app');
@@ -550,7 +575,7 @@ const ACCENTS = [
   ['petrol', 'Petrol', '#0c8599', '#3bc9db'], ['salbei', 'Salbei', '#2b8a3e', '#69db7c'],
   ['mandarine', 'Mandarine', '#e8590c', '#ffa94d'], ['schiefer', 'Schiefer', '#495057', '#ced4da']
 ];
-const BGS = [['plain', 'Einfarbig'], ['dots', 'Punkte'], ['grad', 'Verlauf'], ['grid', 'Karo']];
+const BGS = [['plain', 'Einfarbig'], ['dots', 'Punkte'], ['grad', 'Verlauf'], ['grid', 'Karo'], ['diag', 'Streifen'], ['blobs', 'Farbkleckse'], ['waves', 'Wellen']];
 const FONTS = [['small', 'Klein', 0.92], ['normal', 'Normal', 1], ['large', 'Groß', 1.1], ['xl', 'Sehr groß', 1.2]];
 const SHAPES = [['round', 'Rund', 1.45], ['normal', 'Normal', 1], ['square', 'Eckig', 0.3]];
 const PERSON_COLORS = ['#e8590c', '#d6336c', '#ae3ec9', '#7048e8', '#1c7ed6', '#0c8599', '#2b8a3e', '#f59f00'];
@@ -565,41 +590,106 @@ function easter(y){
     hh = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - hh - k) % 7, m = Math.floor((a + 11 * hh + 22 * l) / 451);
   return new Date(y, Math.floor((hh + l - 7 * m + 114) / 31) - 1, ((hh + l - 7 * m + 114) % 31) + 1);
 }
-function season(){
+// ---------- Deko-Themes (dezent, ohne Bewegung) ----------
+const DECO_STYLES = [
+  ['gemuetlich', 'Gemütlich', '🕯️', '🧸', ['🕯️', '🧦', '☕'], '#b0602a'], ['pastell', 'Pastell', '🌸', '🎀', ['🌸', '☁️', '🎀'], '#f783ac'],
+  ['retro', 'Retro-Diner', '🍔', '⭐', ['🍔', '🥤', '🍟', '⭐'], '#e03131'], ['italia', 'Bella Italia', '🍕', '🍋', ['🍕', '🍋', '🍝', '🫒'], '#2b8a3e'],
+  ['natur', 'Natur', '🌿', '🍃', ['🌿', '🍃', '🌱'], '#2f9e44'], ['garten', 'Garten', '🌻', '🐝', ['🌻', '🐝', '🌼'], '#f08c00'],
+  ['meer', 'Meer', '🐚', '🌊', ['🌊', '🐚', '⚓'], '#1971c2'], ['nacht', 'Sternennacht', '🌙', '⭐', ['⭐', '🌙', '✨'], '#5f3dc4'],
+  ['weltall', 'Weltall', '🚀', '🪐', ['🪐', '🚀', '⭐'], '#3b5bdb'], ['kaffee', 'Kaffeehaus', '☕', '🥐', ['☕', '🥐', '🍰'], '#8d5524'],
+  ['verliebt', 'Verliebt', '💕', '💗', ['💕', '💌', '🌹'], '#e64980'], ['tiere', 'Kuschelig', '🐾', '🐱', ['🐾', '🐱', '🐶'], '#c2255c'],
+  ['party', 'Party', '🎉', '🎈', ['🎉', '🎈', '✨'], '#ae3ec9'], ['sport', 'Sportlich', '⚡', '💪', ['⚡', '🏃', '💪'], '#1098ad']
+].map(([k, n, e, c, pat, col]) => ({ k, n, e, c, pat, col }));
+const OCC_CATS = [['ours', 'Eure Tage (Geburtstage & Jahrestag)'], ['holiday', 'Feiertage'], ['fun', 'Lustige Tage'], ['season', 'Jahreszeiten']];
+const FUN_DAYS = {
+  '01-17': ['🍕', 'Heute ist Welttag der Pizza 🍕'], '01-21': ['🤗', 'Heute ist Weltknuddeltag – Zeit für eine Umarmung 🤗'],
+  '04-23': ['🍺', 'Heute ist Tag des Deutschen Bieres 🍺'], '05-28': ['🍔', 'Heute ist Internationaler Burger-Tag 🍔'],
+  '06-18': ['🍣', 'Heute ist Internationaler Sushi-Tag 🍣'], '07-07': ['🍫', 'Heute ist Welttag der Schokolade 🍫'],
+  '08-08': ['🐱', 'Heute ist Weltkatzentag 🐱'], '10-01': ['☕', 'Heute ist Tag des Kaffees ☕'], '10-25': ['🍝', 'Heute ist Weltnudeltag 🍝']
+};
+const anniversaryDate = () => myProfile().anniversary || (state.profiles.find(p => p.anniversary) || {}).anniversary || null;
+function occasion(opts){
+  const on = k => !opts || opts[k] !== false;
   const now = today0(), md = ymd(now).slice(5), y = now.getFullYear();
-  const bdays = state.profiles.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
-  if (bdays.length){
-    const mine = bdays.some(p => p.id === me());
-    return { k: 'bday', acc: ['#d6336c', '#f783ac'], deco: ['🎉', '🎈', '🎂', '✨'],
-      greet: mine ? 'Alles Gute zum Geburtstag, ' + nameOf(me()) + '! 🎂' : 'Heute hat ' + bdays.map(p => p.name).join(' & ') + ' Geburtstag! 🎂' };
+  const O = (k, cat, e, c, pat, greet) => ({ k, cat, e, c, pat, greet });
+  if (on('ours')){
+    const bdays = state.profiles.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
+    if (bdays.length) return O('bday', 'ours', '🎂', '🎈', ['🎂', '🎈', '🎉'],
+      bdays.some(p => p.id === me()) ? 'Alles Gute zum Geburtstag, ' + nameOf(me()) + '! 🎂' : 'Heute hat ' + bdays.map(p => p.name).join(' & ') + ' Geburtstag! 🎂');
+    const an = anniversaryDate();
+    if (an && an.slice(5, 10) === md){
+      const yrs = y - Number(an.slice(0, 4));
+      return O('anniv', 'ours', '💕', '💞', ['💕', '💞', '🥂'], yrs > 0 ? 'Happy Jahrestag! Heute seid ihr ' + yrs + (yrs === 1 ? ' Jahr' : ' Jahre') + ' zusammen 💕' : 'Happy Jahrestag! 💕');
+    }
   }
-  if (md >= '12-24' && md <= '12-26') return { k: 'xmas', acc: ['#c92a2a', '#ff6b6b'], deco: ['❄️', '✨', '🎄'], greet: 'Frohe Weihnachten! 🎄' };
-  if (md >= '12-01' && md <= '12-23') return { k: 'advent', acc: ['#c92a2a', '#ff6b6b'], deco: ['❄️', '❄️', '✨'], greet: 'Schöne Adventszeit 🕯️' };
-  if (md === '12-31') return { k: 'nye', acc: ['#e67700', '#ffd43b'], deco: ['✨', '🎆', '🥂'], greet: 'Guten Rutsch! 🥂' };
-  if (md === '01-01') return { k: 'ny', acc: ['#e67700', '#ffd43b'], deco: ['✨', '🎆'], greet: 'Frohes neues Jahr! 🎆' };
-  if (md === '02-14') return { k: 'valentin', acc: ['#e64980', '#faa2c1'], deco: ['💕', '❤️', '💗'], greet: 'Schönen Valentinstag! 💕' };
-  const e = easter(y);
-  if (now >= addDays(e, -2) && now <= addDays(e, 1)) return { k: 'easter', acc: ['#2b8a3e', '#8ce99a'], deco: ['🐣', '🌷', '🥚'], greet: 'Frohe Ostern! 🐣' };
-  if (md === '10-31') return { k: 'halloween', acc: ['#e8590c', '#ffa94d'], deco: ['🎃', '🦇', '👻'], greet: 'Happy Halloween! 🎃' };
-  if (md >= '06-21' && md <= '08-31') return { k: 'summer', acc: null, deco: null, greet: 'Schönen Sommer! ☀️' };
+  if (on('holiday')){
+    const e = easter(y);
+    if (md >= '12-24' && md <= '12-26') return O('xmas', 'holiday', '🎄', '⭐', ['🎄', '⭐', '🎁'], 'Frohe Weihnachten! 🎄');
+    if (md >= '12-01' && md <= '12-23') return O('advent', 'holiday', '❄️', '🕯️', ['❄️', '🕯️', '⭐'], 'Schöne Adventszeit 🕯️');
+    if (md === '12-31') return O('nye', 'holiday', '🥂', '✨', ['🥂', '✨', '🎆'], 'Guten Rutsch! 🥂');
+    if (md === '01-01') return O('ny', 'holiday', '🎆', '🍀', ['🎆', '🍀', '✨'], 'Frohes neues Jahr! 🎆');
+    if (md === '02-14') return O('valentin', 'holiday', '💘', '🌹', ['💘', '🌹', '💌'], 'Schönen Valentinstag! 💕');
+    if (now >= addDays(e, -2) && now <= addDays(e, 1)) return O('easter', 'holiday', '🐣', '🌷', ['🐣', '🌷', '🥚'], 'Frohe Ostern! 🐣');
+    if (now >= addDays(e, -52) && now <= addDays(e, -47)) return O('karneval', 'holiday', '🎭', '🎊', ['🎭', '🎊', '🎉'], 'Helau & Alaaf! 🎭');
+    if (md === '10-31') return O('halloween', 'holiday', '🎃', '🦇', ['🎃', '🦇', '👻'], 'Happy Halloween! 🎃');
+  }
+  if (on('fun') && FUN_DAYS[md]){ const [fe, fg] = FUN_DAYS[md]; return O('fun' + md, 'fun', fe, fe, [fe], fg); }
+  if (on('season')){
+    if (md >= '03-20' && md <= '06-20') return O('fruehling', 'season', '🌸', '🌷', ['🌸', '🌷', '🦋'], null);
+    if (md >= '06-21' && md <= '09-22') return O('sommer', 'season', '☀️', '🍉', ['☀️', '🍉', '🌴'], null);
+    if (md >= '09-23' && md <= '12-20') return O('herbst', 'season', '🍂', '🍁', ['🍂', '🍁', '🌰'], null);
+    return O('winter', 'season', '❄️', '⛄', ['❄️', '⛄', '🧣'], null);
+  }
   return null;
 }
-const activeSeason = () => state.ready && myProfile().season !== false ? season() : null;
+function activeDeco(){
+  if (!state.ready) return null;
+  const p = myProfile(), mode = p.deco || 'auto', opts = p.deco_opts || {};
+  if (mode === 'none') return null;
+  if (mode === 'auto') return occasion(opts);
+  const ours = occasion({ ours: opts.ours, holiday: false, fun: false, season: false });
+  if (ours) return ours;
+  const st = DECO_STYLES.find(x => x.k === mode);
+  return st ? { k: st.k, e: st.e, c: st.c, pat: st.pat, greet: null } : occasion(opts);
+}
+function patternUrl(emojis, dark){
+  const pos = [[28, 40], [118, 26], [76, 104], [164, 118], [22, 166], [122, 178]];
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g opacity="' + (dark ? 0.1 : 0.075) + '" font-size="21" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">' +
+    pos.map(([x, yy], i) => '<text x="' + x + '" y="' + yy + '" transform="rotate(' + ((i * 37) % 40 - 20) + ' ' + x + ' ' + yy + ')">' + emojis[i % emojis.length] + '</text>').join('') + '</g></svg>';
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
 let themeCache = {};
 try { themeCache = JSON.parse(localStorage.getItem('wz-theme')) || {}; } catch (e) {}
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 let decoKey = '';
+// Farbwelten: Farbton, Sättigung, passende Akzentfarbe
+const THEMES = [
+  ['klassik', 'Klassik', 35, 55, '#e85d3f'], ['papier', 'Papier', 220, 6, '#495057'], ['rosa', 'Pastell-Rosa', 340, 60, '#e64980'],
+  ['minze', 'Minze', 160, 45, '#0ca678'], ['lavendel', 'Lavendel', 260, 50, '#7048e8'], ['himmel', 'Himmel', 205, 60, '#1c7ed6'],
+  ['pfirsich', 'Pfirsich', 22, 75, '#f76707'], ['sand', 'Sand', 40, 30, '#a07850'], ['salbei', 'Salbei', 120, 18, '#5c8a5c'],
+  ['ozean', 'Ozean', 195, 45, '#0c8599'], ['kaffee', 'Kaffee', 28, 28, '#8d5a3b'], ['beere', 'Beere', 325, 35, '#a61e4d'],
+  ['zitrone', 'Zitrone', 52, 70, '#e0a800'], ['koralle', 'Koralle', 8, 65, '#fa5252'], ['nacht', 'Mitternacht', 230, 35, '#5c7cfa'],
+  ['neon', 'Neon', 280, 22, '#f72585']
+];
+const hsl = (hh, ss, ll) => 'hsl(' + hh + ',' + ss + '%,' + ll + '%)';
+function themePalette(t, dark){
+  const [, , hu, sa] = t;
+  return dark
+    ? { bg: hsl(hu, Math.round(sa * 0.35), 9), card: hsl(hu, Math.round(sa * 0.3), 14), ink: hsl(hu, 20, 94), muted: hsl(hu, 10, 64), line: hsl(hu, Math.round(sa * 0.25), 22) }
+    : { bg: hsl(hu, sa, 96), card: hsl(hu, Math.round(sa * 0.6), 99.5), ink: hsl(hu, 22, 15), muted: hsl(hu, 9, 47), line: hsl(hu, Math.round(sa * 0.55), 89) };
+}
 function applyTheme(){
   const p = myProfile();
   const pick = (k, d) => p[k] || themeCache[k] || d;
-  const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal');
+  const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
   const root = document.documentElement;
   root.dataset.theme = mode;
   const dark = mode === 'dark' || (mode === 'auto' && darkMQ.matches);
-  const ss = activeSeason();
+  const t = THEMES.find(x => x[0] === theme) || THEMES[0];
+  const pal = themePalette(t, dark);
+  for (const [k, v] of Object.entries(pal)) root.style.setProperty('--' + k, v);
   let light, darkC;
-  if (ss && ss.acc){ [light, darkC] = ss.acc; }
-  else if (safeColor(acc)){ light = acc; darkC = hexMix(acc, '#ffffff', 0.3); }
+  if (safeColor(acc)){ light = acc; darkC = hexMix(acc, '#ffffff', 0.3); }
   else { const a = ACCENTS.find(x => x[0] === acc) || ACCENTS[0]; light = a[2]; darkC = a[3]; }
   const cur = dark ? darkC : light;
   root.style.setProperty('--accent', cur);
@@ -607,21 +697,23 @@ function applyTheme(){
   root.style.setProperty('--zoom', (FONTS.find(f => f[0] === font) || FONTS[1])[2]);
   root.style.setProperty('--rk', (SHAPES.find(f => f[0] === shape) || SHAPES[1])[2]);
   document.body.className = document.body.className.replace(/\bbg-\w+/g, '').trim() + (bg !== 'plain' ? ' bg-' + bg : '');
-  document.querySelector('meta[name=theme-color]').content = dark ? '#1c1917' : '#fbf6ef';
-  const k = ss && ss.deco ? ss.k : '';
-  if (k !== decoKey){
-    decoKey = k;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#1c1917' : '#fbf6ef');
+  const dd = activeDeco();
+  const dk = dd ? dd.k + (dark ? 'd' : 'l') : '';
+  if (dk !== decoKey){
+    decoKey = dk;
     document.querySelectorAll('.deco').forEach(d => d.remove());
-    if (k && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      document.body.append(h('div', { class: 'deco', 'aria-hidden': 'true' }, Array.from({ length: 12 }, (_, i) =>
-        h('span', { style: 'left:' + (4 + i * 8 + Math.random() * 4) + '%;animation-duration:' + (9 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 15) + 's;font-size:' + (14 + Math.random() * 10) + 'px' }, ss.deco[i % ss.deco.length]))));
-    }
-    if (ss && ss.k === 'bday'){
+    if (dd){
+      root.style.setProperty('--t-e', JSON.stringify(dd.e));
+      root.style.setProperty('--t-c', JSON.stringify(dd.c));
+      root.style.setProperty('--pattern', patternUrl(dd.pat, dark));
+    } else ['--t-e', '--t-c', '--pattern'].forEach(v => root.style.removeProperty(v));
+    if (dd && dd.k === 'bday'){
       const key = 'wz-bday-' + todayStr();
-      try { if (!localStorage.getItem(key)){ localStorage.setItem(key, '1'); setTimeout(() => confetti(160), 600); } } catch (e) {}
+      try { if (!localStorage.getItem(key)){ localStorage.setItem(key, '1'); setTimeout(() => confetti(140), 600); } } catch (e) {}
     }
   }
-  const nc = { mode, accent: acc, bg, font, shape };
+  const nc = { mode, accent: acc, bg, font, shape, theme };
   if (JSON.stringify(nc) !== JSON.stringify(themeCache)){
     themeCache = nc;
     try { localStorage.setItem('wz-theme', JSON.stringify(themeCache)); } catch (e) {}
@@ -1105,7 +1197,7 @@ function viewToday(){
   return h('div', {}, pushBanner(),
     h('div', { class: 'hello' }, h('div', { class: 'big' }, greet + ', ' + nameOf(mine) + '!'),
       h('div', { class: 'meta' }, new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })),
-      activeSeason() ? h('div', { class: 'season' }, activeSeason().greet) : null),
+      (() => { const d = activeDeco(); return d && d.greet ? h('div', { class: 'season' }, d.greet) : null; })()),
     h('div', { class: 'card' }, cardHead('utensils', 'Heute auf dem Tisch', link('Woche', () => { state.essenView = 'woche'; setTab('essen'); })),
       todays.length ? todays.map(planLine) : [h('div', { class: 'meta', style: 'margin:2px 0 8px' }, 'Noch nichts geplant.'),
         h('div', { class: 'btnrow' }, h('button', { class: 'btn ghost', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad'),
@@ -2372,8 +2464,34 @@ function settingsSheet(){
   const bg = chipSelect(BGS.map(([v, l]) => ({ v, l })), p.bg || 'plain', v => saveP({ bg: v }));
   const font = chipSelect(FONTS.map(([v, l]) => ({ v, l })), p.font || 'normal', v => saveP({ font: v }));
   const shape = chipSelect(SHAPES.map(([v, l]) => ({ v, l })), p.shape || 'normal', v => saveP({ shape: v }));
-  const seasonSel = chipSelect([{ v: true, l: [icon('sparkles', 15), 'Automatisch'] }, { v: false, l: 'Aus' }], p.season !== false, v => saveP({ season: v }));
-  const ss = season();
+  const decoGrid = h('div', { class: 'tgrid' });
+  const decoExtra = h('div', {});
+  const dOpts = Object.assign({}, p.deco_opts || {});
+  const drawDeco = () => {
+    const cur = p.deco || 'auto';
+    decoGrid.replaceChildren(...[{ k: 'auto', n: 'Automatisch', e: '✨' }, { k: 'none', n: 'Keine Deko', e: '⚪' }].concat(DECO_STYLES).map(x =>
+      h('button', { type: 'button', class: 'tcard' + (cur === x.k ? ' on' : ''), onclick: () => { saveP({ deco: x.k }); drawDeco(); } }, h('span', { class: 'te' }, x.e), h('span', {}, x.n))));
+    const st = DECO_STYLES.find(x => x.k === cur);
+    const ad = activeDeco();
+    decoExtra.replaceChildren(
+      h('div', { class: 'meta', style: 'margin-top:6px' }, cur === 'auto' ? (ad ? 'Gerade aktiv: ' + (ad.greet || { fruehling: 'Frühling 🌸', sommer: 'Sommer ☀️', herbst: 'Herbst 🍂', winter: 'Winter ❄️' }[ad.k] || ad.e) : 'Heute ist kein besonderer Anlass.')
+        : cur === 'none' ? 'Keine Verzierungen.' : 'An euren Tagen (Geburtstag, Jahrestag) wird trotzdem gefeiert.'),
+      ...(st ? [h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { saveP({ accent: st.col }, 'Farbe übernommen'); drawAcc(); } }, h('span', { class: 'av', style: 'width:14px;height:14px;background:' + st.col }), 'Passende Farbe übernehmen')] : []),
+      ...(cur === 'auto' ? [h('div', { class: 'swlist' }, OCC_CATS.map(([k, l]) => h('label', { class: 'swrow' }, h('span', { class: 'grow' }, l),
+        h('input', { type: 'checkbox', class: 'switch', checked: dOpts[k] !== false ? true : null, onchange: e => { dOpts[k] = e.target.checked; saveP({ deco_opts: Object.assign({}, dOpts) }); drawDeco(); } }))))] : []));
+  };
+  drawDeco();
+  const anniv = h('input', { type: 'date', value: anniversaryDate() || '', onchange: e => saveP({ anniversary: e.target.value || null }, 'Jahrestag gespeichert') });
+  const themes = h('div', { class: 'themes' });
+  const drawThemes = () => themes.replaceChildren(...THEMES.map(t => {
+    const pl = themePalette(t, false), pd = themePalette(t, true), on = (p.theme || 'klassik') === t[0];
+    return h('button', { type: 'button', class: 'th' + (on ? ' on' : ''), onclick: () => { saveP({ theme: t[0], accent: t[4] }); drawThemes(); drawAcc(); } },
+      h('div', { class: 'thp', style: 'background:linear-gradient(135deg,' + pl.bg + ' 50%,' + pd.bg + ' 50%)' },
+        h('i', { style: 'background:' + pl.card }), h('i', { style: 'background:' + pd.card + ';left:auto;right:8px;top:auto;bottom:8px' }),
+        h('b', { style: 'background:' + t[4] })),
+      h('span', {}, t[1]));
+  }));
+  drawThemes();
   const bday = h('input', { type: 'date', value: p.birthday || '', onchange: e => saveP({ birthday: e.target.value || null }, 'Geburtstag gespeichert') });
   // Benachrichtigungen
   const n = Object.assign({}, p.notify || {});
@@ -2409,16 +2527,17 @@ function settingsSheet(){
       field('Profilbild', avBox),
       field('Dein Name', h('div', { class: 'addrow', style: 'margin:0' }, name,
         h('button', { 'aria-label': 'Speichern', onclick: () => { if (name.value.trim()) saveP({ name: name.value.trim() }, 'Gespeichert'); } }, icon('check', 20)))),
+      field('Euer Jahrestag', anniv, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Gilt für euch beide.')),
       field('Dein Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An eurem Geburtstag feiert die App mit 🎂')),
       field('Deine Farbe', colors)),
     group('Aussehen',
-      field('Farbe der App', accents),
+      field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Jede Farbwelt hat eine helle und eine dunkle Variante.')),
+      field('Akzentfarbe', accents),
       field('Hell oder dunkel', mode),
       field('Schriftgröße', font),
       field('Ecken', shape),
       field('Hintergrund', bg),
-      field('Saison-Themes', seasonSel, h('div', { class: 'meta', style: 'margin-top:4px' },
-        ss ? 'Gerade aktiv: ' + ss.greet : 'Advent, Weihnachten, Silvester, Valentinstag, Ostern, Halloween, Sommer & eure Geburtstage'))),
+      field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
     group('Daten & App',
       h('div', { class: 'note', style: 'margin:0' }, 'Speichert alle Wünsche, Bewertungen, Rezepte, Aufgaben und den Vorrat als Datei.',
         h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: backup }, icon('download', 18), 'Backup herunterladen')),

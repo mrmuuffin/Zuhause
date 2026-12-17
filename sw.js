@@ -1,5 +1,5 @@
-// Wir zwei – Service Worker: Push + Offline
-const CACHE = 'wz-v4';
+// Unser Zuhause – Service Worker: Push + Offline
+const CACHE = 'wz-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './badge.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Wir zwei', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Unser Zuhause', {
     body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag,
     icon: 'icon-192.png', badge: 'badge.png', vibrate: [80, 40, 80], data: { url: d.url || './' }
   }));

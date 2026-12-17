@@ -1,6 +1,6 @@
 {
-  "name": "Wir zwei",
-  "short_name": "Wir zwei",
+  "name": "Unser Zuhause",
+  "short_name": "Zuhause",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

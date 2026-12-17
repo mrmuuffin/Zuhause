@@ -337,7 +337,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '9.0';
+const APP_VERSION = '9.1';
 // =============================
 
 const app = document.getElementById('app');
@@ -771,70 +771,120 @@ const LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorrat
 const locIcon = l => (LOCS.find(x => x[0] === l) || [0, 'package'])[1];
 const CATEGORIES = [
   ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', ' tk ', ' eis', 'eiscreme', 'gefroren']],
-  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'creme fraiche', 'crème fraîche', 'pudding']],
+  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'eier']],
   ['Fleisch & Fisch', 'Kühlschrank', ['hack', 'hähnchen', 'huhn', 'pute', 'rind', 'schwein', 'wurst', 'salami', 'schinken', 'speck', 'lachs', 'fisch', 'thunfisch', 'garnele', 'aufschnitt', 'fleisch', 'steak']],
   ['Obst & Gemüse', null, ['apfel', 'äpfel', 'banane', 'birne', 'tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'beere', 'zitrone', 'limette', 'avocado', 'pilz', 'champignon', 'obst', 'gemüse', 'rucola', 'lauch', 'ingwer', 'orange', 'traube', 'mango', 'aubergine']],
   ['Brot & Backwaren', null, ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel']],
   ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'haferflocken', 'müsli', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagneplatten', 'cornflakes', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche']],
-  ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'marmelade', 'konfitüre', 'honig', 'nutella']],
+  ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'essiggurke', 'gewürzgurke', 'cornichon', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'marmelade', 'konfitüre', 'honig', 'nutella']],
   ['Gewürze & Öle', 'Vorratsschrank', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'öl', 'essig', 'sojasauce', 'zimt']],
   ['Snacks & Süßes', 'Vorratsschrank', ['schokolade', 'schoko', 'chips', 'keks', 'gummibär', 'süßigkeit', 'snack', 'nüsse', 'popcorn', 'riegel', 'kuchen']],
   ['Getränke', 'Vorratsschrank', ['wasser', 'saft', 'cola', 'limo', 'bier', 'wein', 'sekt', 'kaffee', ' tee', 'smoothie', 'sprudel', 'mate', 'eistee']],
-  ['Tierbedarf', 'Sonstiges', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenstreu', 'streu', ' heu ', ' stroh ', 'leckerli', 'nager', 'kaninchenfutter', 'whiskas', 'sheba', 'kitekat', 'catsan', 'einstreu', 'katzengras']],
+  ['Tierbedarf', 'Sonstiges', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenstreu', 'streu', 'heu', 'stroh', 'leckerli', 'nager', 'kaninchenfutter', 'whiskas', 'sheba', 'kitekat', 'catsan', 'einstreu', 'katzengras']],
   ['Drogerie & Haushalt', 'Bad', ['klopapier', 'toilettenpapier', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'deo', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'zewa', 'zahnbürste', 'rasier']]
 ];
 const kwText = v => ' ' + String(v || '').toLowerCase().replace(/[-,.;:/()]+/g, ' ').replace(/\s+/g, ' ') + ' ';
-function categoryOf(name, extra){
-  for (const t of [kwText(name), kwText(extra)]){
-    const c = CATEGORIES.find(x => x[2].some(k => t.includes(k)));
-    if (c) return c[0];
+// Treffer bewerten: deutsches Hauptwort steht am Wortende („Hühnereier-Spätzle“ ist Spätzle, kein Huhn)
+function kwScore(t, k, mod, cap = 3){
+  if (k.startsWith(' ') || k.endsWith(' ') || k.includes(' ')) return t.includes(k.startsWith(' ') || k.endsWith(' ') ? k : ' ' + k) ? 2.5 : 0;
+  let best = 0;
+  for (const w of t.trim().split(' ')){
+    if (!w) continue;
+    const end = ['', 'n', 's', 'e', 'en'].some(x => w.endsWith(k + x));
+    const sc = end ? cap : w.startsWith(k) ? (mod ? 2 : 1) : w.includes(k) ? 0.5 : 0;
+    if (sc > best) best = sc;
   }
-  return 'Sonstiges';
+  return best;
+}
+function bestMatch(list, keysOf, text, min = 1, modOf = () => false, capOf = () => 3){
+  const t = kwText(text); let best = null, bs = 0, bl = 0;
+  list.forEach(x => keysOf(x).forEach(k => {
+    const sc = kwScore(t, k, modOf(x), capOf(x)); const kl = k.trim().length;
+    if (sc >= min && (sc > bs || (sc === bs && kl > bl))){ best = x; bs = sc; bl = kl; }
+  }));
+  return best;
+}
+function categoryOf(name, extra){
+  const c = bestMatch(CATEGORIES, x => x[2], name) || bestMatch(CATEGORIES, x => x[2], extra);
+  return c ? c[0] : 'Sonstiges';
 }
 const catDefaultLoc = c => (CATEGORIES.find(x => x[0] === c) || [])[1] || null;
+// open = Richtwert in Tagen nach dem Öffnen · mod = darf als Wort-Vorderteil zählen (Hähnchen-brustfilet) · useBy = Verbrauchsdatum
 const SHELF = [
-  { k: ['hackfleisch', 'gehacktes', 'mett', 'hack'], open: 1, useBy: true, tip: 'Hackfleisch am besten am Kauftag verbrauchen und gut durchgaren.' },
-  { k: ['hähnchen', 'huhn', 'hühner', 'geflügel', 'pute', 'chicken'], open: 1, useBy: true, tip: 'Rohes Geflügel kalt lagern und immer durchgaren.' },
-  { k: ['lachs', 'fisch', 'forelle', 'garnele', 'shrimp', 'scampi'], open: 1, useBy: true, tip: 'Frischen Fisch möglichst am Kauftag zubereiten.' },
-  { k: ['kokosmilch'], open: 3, tip: 'Reste in ein Glas umfüllen und kühlen.' },
-  { k: ['schokolade', 'schoko'], open: 60, tip: 'Kühl und trocken lagern, nicht im Kühlschrank.' },
-  { k: ['h-milch', 'h milch', 'haltbare milch'], open: 4, tip: 'Ungeöffnet ohne Kühlung haltbar, geöffnet in den Kühlschrank.' },
-  { k: ['milch'], open: 3, tip: 'Geöffnet im Kühlschrank aufbewahren.' },
-  { k: ['sahne', 'schmand', 'creme fraiche', 'crème fraîche'], open: 3 },
-  { k: ['joghurt', 'jogurt', 'skyr', 'pudding'], open: 4 },
-  { k: ['quark'], open: 4 },
-  { k: ['frischkäse'], open: 7 },
-  { k: ['mozzarella', 'burrata'], open: 2 },
-  { k: ['feta', 'hirtenkäse', 'schafskäse'], open: 5, tip: 'In der Lake bleibt er länger frisch.' },
-  { k: ['reibekäse', 'gerieben'], open: 5 },
-  { k: ['käse', 'gouda', 'emmentaler', 'cheddar', 'parmesan', 'bergkäse'], open: 14, tip: 'Am besten in Käsepapier oder einer Dose.' },
-  { k: ['butter'], open: 21 },
-  { k: ['margarine'], open: 30 },
-  { k: ['schinken', 'salami', 'aufschnitt', 'wurst', 'mortadella', 'speck'], open: 4, tip: 'Geöffnete Packungen gut verschlossen kühlen.' },
-  { k: ['tofu'], open: 3, tip: 'In frischem Wasser gelagert hält er etwas länger.' },
-  { k: ['hummus'], open: 4 },
-  { k: ['pesto'], open: 7, tip: 'Mit etwas Öl bedeckt hält es länger.' },
-  { k: ['passata', 'tomatensauce', 'tomatensoße', 'pastasauce', 'nudelsauce', 'tomatenmark'], open: 5, tip: 'Reste in ein Glas umfüllen und kühlen.' },
-  { k: ['ketchup'], open: 60, tip: 'Geöffnet im Kühlschrank.' },
-  { k: ['mayo', 'remoulade', 'aioli'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
-  { k: ['senf'], open: 90 },
-  { k: ['marmelade', 'konfitüre', 'fruchtaufstrich', 'gelee'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
-  { k: ['nutella', 'nussnougat'], open: 90 },
-  { k: ['saft', 'smoothie'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
-  { k: ['wein', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
-  { k: ['bier'], open: 1 },
-  { k: [' eier ', ' ei '], open: null, tip: 'Eier im Kühlschrank lagern. Nach dem MHD nur noch durchgegart essen.' },
-  { k: ['toast'], open: 5 },
-  { k: ['brot', 'brötchen', 'baguette'], open: 3, tip: 'Im Brotkasten lagern, nicht im Kühlschrank.' },
-  { k: ['salat', 'rucola', 'spinat'], open: 2, tip: 'Geöffnete Salatbeutel schnell verbrauchen.' },
-  { k: ['erdbeer', 'himbeer', 'heidelbeer', 'beeren'], open: 2 },
-  { k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen'], open: 2, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
-  { k: ['nudeln', 'pasta', 'spaghetti', 'spätzle', 'teigwaren', 'reis', 'linsen', 'haferflocken', 'müsli', 'mehl', 'zucker', 'cornflakes'], open: 180, tip: 'Trocken und gut verschlossen lagern.' },
-  { k: ['öl', 'essig'], open: 180, tip: 'Dunkel und kühl lagern.' }
+  // Tiefkühl & Fertiges zuerst (sonst wird „Chicken Nuggets“ zu rohem Geflügel)
+  { l: 'Tiefkühlware', k: ['tiefkühl', 'tk', 'nuggets', 'fischstäbchen', 'pommes', 'kroketten', 'tiefkühlpizza', 'rahmspinat', 'eiscreme', ' eis ', 'gefroren'], open: null, frozen: true, tip: 'Bei −18 °C lagern. Aufgetaut nicht wieder einfrieren und zügig verbrauchen.' },
+  { l: 'Brühe & Suppe', k: ['brühe', 'bouillon', 'fond', 'suppe', 'eintopf'], open: 4, tip: 'Instant-Brühe trocken lagern. Flüssige Brühe oder Suppe geöffnet kühlen.' },
+  // Frisches Fleisch, Fisch
+  { l: 'Hackfleisch', k: ['hackfleisch', 'gehacktes', 'mett', 'hack'], mod: true, open: 1, useBy: true, tip: 'Am Kauftag verbrauchen und vollständig durchgaren.' },
+  { l: 'Rohes Geflügel', k: ['hähnchen', 'hühnchen', 'huhn', 'geflügel', 'pute', 'puten', 'chicken', 'ente', 'hähnchenbrust'], mod: true, open: 1, useBy: true, tip: 'Rohes Geflügel unten im Kühlschrank lagern und immer durchgaren.' },
+  { l: 'Räucherfisch', k: ['räucherlachs', 'stremellachs', 'räucherforelle', 'makrele', 'graved'], open: 3, useBy: true, tip: 'Geöffnet gut abgedeckt im Kühlschrank.' },
+  { l: 'Frischer Fisch', k: ['lachs', 'fisch', 'forelle', 'garnele', 'shrimp', 'scampi', 'kabeljau', 'seelachs', 'dorsch'], mod: true, open: 1, useBy: true, tip: 'Frischen Fisch möglichst am Kauftag zubereiten.' },
+  { l: 'Frisches Fleisch', generic: true, k: ['fleisch', 'steak', 'schnitzel', 'filet', 'gulasch', 'braten', 'geschnetzeltes', 'kotelett', 'rinder', 'schweine', 'lamm', 'bratwurst'], open: 2, useBy: true, tip: 'Unten im Kühlschrank lagern. Bratwurst und Fleisch gut durchgaren.' },
+  { l: 'Wurst & Aufschnitt', k: ['schinken', 'salami', 'aufschnitt', 'wurst', 'mortadella', 'speck', 'lyoner', 'kochschinken', 'wiener', 'würstchen'], open: 4, tip: 'Geöffnete Packungen gut verschlossen kühlen.' },
+  // Milchprodukte
+  { l: 'H-Milch', k: ['h-milch', 'h milch', 'haltbare milch', 'haltbar'], open: 4, tip: 'Ungeöffnet ohne Kühlung haltbar, geöffnet in den Kühlschrank.' },
+  { l: 'Pflanzendrink', k: ['haferdrink', 'hafermilch', 'sojadrink', 'mandeldrink', 'oatly'], open: 5, tip: 'Ungeöffnet im Schrank, geöffnet im Kühlschrank.' },
+  { l: 'Milch', k: ['milch', 'frischmilch', 'buttermilch', 'kefir'], open: 3, tip: 'Geöffnet im Kühlschrank aufbewahren.' },
+  { l: 'Sahne', k: ['sahne', 'schmand', 'creme fraiche', 'crème fraîche', 'saure sahne', 'kochsahne'], open: 3 },
+  { l: 'Joghurt & Quark', k: ['joghurt', 'jogurt', 'skyr', 'pudding', 'quark', 'dessert'], open: 4 },
+  { l: 'Frischkäse', k: ['frischkäse', 'hüttenkäse', 'mascarpone', 'ricotta'], open: 5 },
+  { l: 'Mozzarella', k: ['mozzarella', 'burrata'], open: 2 },
+  { l: 'Feta', k: ['feta', 'hirtenkäse', 'schafskäse', 'halloumi'], open: 5, tip: 'In der Lake bleibt er länger frisch.' },
+  { l: 'Reibekäse', k: ['reibekäse', 'gerieben', 'pizzakäse'], open: 5 },
+  { l: 'Käse', k: ['käse', 'gouda', 'emmentaler', 'cheddar', 'parmesan', 'bergkäse', 'butterkäse', 'tilsiter', 'camembert', 'brie'], open: 14, tip: 'In Käsepapier oder einer Dose lagern.' },
+  { l: 'Butter', k: ['butter'], open: 21 },
+  { l: 'Margarine', k: ['margarine', 'streichfett'], open: 30 },
+  { l: 'Eier', k: [' eier ', ' ei ', 'eier'], open: null, tip: 'Eier im Kühlschrank lagern. Nach dem MHD nur noch durchgegart essen.' },
+  { l: 'Tofu', k: ['tofu', 'tempeh', 'seitan'], open: 3, tip: 'In frischem Wasser gelagert hält er etwas länger.' },
+  { l: 'Aufstrich', k: ['hummus', 'aufstrich', 'tzatziki', 'guacamole', 'dip'], open: 4 },
+  // Frische Teigwaren vor trockenen
+  { l: 'Frische Pasta', k: ['frischei', 'frische nudeln', 'frische pasta', 'frische spätzle', 'gnocchi', 'tortellini', 'tortelloni', 'ravioli', 'maultasche', 'schupfnudel', 'pizzateig', 'blätterteig', 'flammkuchenteig'], open: 3, tip: 'Aus dem Kühlregal: geöffnet kühlen und in 2–3 Tagen verbrauchen.' },
+  { l: 'Nudeln & Trockenes', k: ['nudel', 'pasta', 'spaghetti', 'spätzle', 'teigwaren', 'penne', 'fusilli', 'makkaroni', 'lasagne', 'reis', 'linsen', 'haferflocken', 'müsli', 'mehl', 'zucker', 'cornflakes', 'couscous', 'bulgur', 'quinoa', 'grieß', 'kartoffelpüree'], open: 180, tip: 'Trocken und gut verschlossen lagern.' },
+  // Saucen & Gläser
+  { l: 'Pesto', k: ['pesto'], open: 7, tip: 'Mit etwas Öl bedeckt hält es länger.' },
+  { l: 'Tomatensauce', k: ['passata', 'tomatensauce', 'tomatensoße', 'pastasauce', 'nudelsauce', 'tomatenmark', 'tomaten stückig', 'pizzatomaten'], open: 5, tip: 'Reste in ein Glas umfüllen und kühlen.' },
+  { l: 'Kokosmilch', k: ['kokosmilch'], open: 3, tip: 'Reste in ein Glas umfüllen und kühlen.' },
+  { l: 'Ketchup & Co.', k: ['ketchup', 'bbq', 'grillsauce', 'chilisauce', 'sriracha'], open: 60, tip: 'Geöffnet im Kühlschrank.' },
+  { l: 'Mayo', k: ['mayo', 'mayonnaise', 'remoulade', 'aioli', 'salatcreme'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
+  { l: 'Senf', k: ['senf'], open: 90 },
+  { l: 'Marmelade', k: ['marmelade', 'konfitüre', 'fruchtaufstrich', 'gelee'], open: 30, tip: 'Geöffnet im Kühlschrank.' },
+  { l: 'Honig & Nougat', k: ['honig', 'nutella', 'nussnougat', 'erdnussbutter'], open: 180, tip: 'Nicht in den Kühlschrank – einfach gut verschließen.' },
+  { l: 'Konserve', k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen', 'bohnen', 'thunfisch', 'oliven', 'gurken', 'essiggurken'], open: 3, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
+  // Getränke
+  { l: 'Saft', k: ['saft', 'smoothie', 'nektar'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
+  { l: 'Wein & Sekt', k: [' wein ', 'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
+  { l: 'Bier', k: ['bier', 'radler', 'pils'], open: 1 },
+  { l: 'Kaffee', k: ['kaffee', 'espresso', 'kaffeebohnen'], open: 30, tip: 'Luftdicht, dunkel und nicht im Kühlschrank lagern.' },
+  // Backwaren & Süßes
+  { l: 'Toast', k: ['toast', 'sandwich'], open: 5 },
+  { l: 'Brot', k: ['brot', 'brötchen', 'baguette', 'ciabatta', 'laugen', 'brezel'], open: 3, tip: 'Im Brotkasten lagern, nicht im Kühlschrank.' },
+  { l: 'Kuchen', k: ['kuchen', 'torte', 'muffin', 'croissant'], open: 3 },
+  { l: 'Kekse', k: ['keks', 'kekse', 'cracker', 'zwieback', 'waffeln'], open: 30, tip: 'Gut verschlossen, sonst werden sie weich.' },
+  { l: 'Chips', k: ['chips', 'flips', 'salzstangen', 'popcorn'], open: 7, tip: 'Mit Clip verschließen, sonst werden sie weich.' },
+  { l: 'Schokolade', k: ['schokolade', 'schoko', 'praline', 'riegel'], open: 60, tip: 'Kühl und trocken lagern, nicht im Kühlschrank.' },
+  { l: 'Nüsse', k: ['nüsse', 'nuss', 'mandeln', 'cashew', 'walnüsse', 'erdnüsse', 'trockenobst'], open: 60, tip: 'Luftdicht und dunkel lagern, damit sie nicht ranzig werden.' },
+  { l: 'Öl & Essig', k: ['öl', 'olivenöl', 'rapsöl', 'sonnenblumenöl', 'essig', 'balsamico'], open: 180, tip: 'Dunkel und kühl lagern.' },
+  // Obst & Gemüse (auch für die Kaninchen)
+  { l: 'Salat', k: ['salat', 'rucola', 'spinat', 'feldsalat', 'eisberg', 'römersalat', 'kräuter', 'petersilie', 'dill', 'basilikum'], open: 2, tip: 'Geöffnete Salatbeutel schnell verbrauchen. Kaninchen mögen Salat, aber nur trocken und nicht welk.' },
+  { l: 'Beeren', k: ['erdbeer', 'himbeer', 'heidelbeer', 'blaubeer', 'beeren', 'trauben'], open: 2, tip: 'Erst kurz vor dem Essen waschen.' },
+  { l: 'Möhren & Wurzelgemüse', k: ['möhre', 'möhren', 'karotte', 'pastinake', 'sellerie', 'fenchel', 'kohlrabi', 'rote bete', 'radieschen'], open: null, tip: 'Im Gemüsefach lagern, Grün vorher abschneiden. Das Möhrengrün freut die Kaninchen.' },
+  { l: 'Gemüse', k: ['gurke', 'paprika', 'zucchini', 'brokkoli', 'blumenkohl', 'lauch', 'porree', 'pilz', 'champignon', 'kohl', 'aubergine', 'mangold', 'chicorée'], open: null, tip: 'Meist im Gemüsefach am besten. Zucchini, Paprika und Gurke mögen es nicht zu kalt.' },
+  { l: 'Draußen lagern', k: ['tomate', 'tomaten', 'kartoffel', 'kartoffeln', 'zwiebel', 'zwiebeln', 'knoblauch', 'banane', 'bananen', 'avocado', 'mango', 'ananas', 'zitrone', 'süßkartoffel'], open: null, tip: 'Nicht in den Kühlschrank – kühl, dunkel und luftig lagern. Kartoffeln nicht neben Zwiebeln.' },
+  { l: 'Obst', k: ['apfel', 'äpfel', 'birne', 'orange', 'mandarine', 'kiwi', 'pfirsich', 'nektarine', 'pflaume', 'obst'], open: null, tip: 'Äpfel getrennt lagern – sie lassen anderes Obst schneller reifen.' },
+  // Tiere
+  { l: 'Nassfutter', k: ['nassfutter', 'katzenfutter', 'frischebeutel', 'sheba', 'felix', 'whiskas', 'animonda', 'miamor', 'kitekat'], open: 2, tip: 'Angebrochenes abgedeckt kühlen und vor dem Füttern auf Zimmertemperatur kommen lassen.' },
+  { l: 'Trockenfutter', k: ['trockenfutter', 'kaninchenfutter', 'pellets', 'nagerfutter'], open: 42, tip: 'In der Originaltüte in einer gut schließenden Dose, trocken lagern.' },
+  { l: 'Heu & Stroh', k: ['heu', 'stroh', 'wiesenheu', 'kräuterheu'], open: null, tip: 'Trocken und luftig lagern, nicht in Plastik. Muffiges oder schimmeliges Heu nicht verfüttern.' },
+  { l: 'Leckerli', k: ['leckerli', 'knabber', 'katzenmilch'], open: 60, tip: 'Gut verschlossen lagern und sparsam füttern.' },
+  { l: 'Streu', k: ['streu', 'katzenstreu', 'einstreu', 'catsan', 'klumpstreu'], open: null, tip: 'Trocken lagern.' }
 ];
-function shelfFor(text, extra){
-  for (const t of [kwText(text), kwText(extra)]){ const f = SHELF.find(x => x.k.some(k => t.includes(k))); if (f) return f; }
-  return null;
+const FROZEN = SHELF[0];
+function shelfFor(text, extra, loc){
+  const keys = x => x.k, mod = x => !!x.mod, cap = x => x.generic ? 1.5 : 3;
+  let f = bestMatch(SHELF, keys, text, 1, mod, cap);
+  if (!f) f = bestMatch(SHELF, keys, extra, 2.5, mod, cap);
+  if (loc === 'Gefrierfach' && (!f || !f.frozen)) return Object.assign({}, FROZEN, { l: 'Tiefgekühlt' + (f ? ' · ' + f.l : ''), useBy: false });
+  return f;
 }
 function effExpiry(p){
   let e = p.best_before || null;
@@ -2479,7 +2529,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
   let whoTouched = !!(existing && existing.for_whom);
   const whoSel = multiChip(WHO().map(([v, l, e]) => ({ v, l: e + ' ' + l })), forWhom(p), () => { whoTouched = true; });
   whoSel.get = () => { const v = [...whoSel.querySelectorAll('.chip.on')].map(b => WHO()[[...whoSel.children].indexOf(b)][0]); return v.length ? v : ['menschen']; };
-  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS.map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; }, 'scroll');
+  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS.map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; upd(); }, 'scroll');
   const catLine = h('div', { class: 'meta', style: 'margin-top:6px' });
   const bb = h('input', { type: 'date', value: p.best_before || '' });
   const opened = h('input', { type: 'date', value: p.opened_at || '' });
@@ -2488,16 +2538,16 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const advice = h('div', { class: 'advice' });
   const effLine = h('div', { class: 'effline' });
   const upd = () => {
-    const sh = shelfFor(name.value, p._cats);
     const cat = categoryOf(name.value, p._cats);
-    catLine.replaceChildren(icon('tag', 13), ' Kategorie: ' + cat + ' (automatisch)');
     if (!locTouched) loc.set(catDefaultLoc(cat));
+    const sh = shelfFor(name.value, p._cats, loc.get());
+    catLine.replaceChildren(icon('tag', 13), ' Kategorie: ' + cat + (sh ? ' · erkannt als ' + sh.l : ''));
     if (!whoTouched){ const pf = petFor(name.value, p._cats); const want = pf || ['menschen'];
       [...whoSel.children].forEach((b, i) => { const on = want.includes(WHO()[i][0]); if (b.classList.contains('on') !== on) b.click(); }); whoTouched = false; }
     if (!keepTouched) keep.value = sh && sh.open ? sh.open : '';
     const out = [];
     if (sh){
-      if (sh.open) out.push(h('div', {}, icon('bulb', 16), h('span', {}, 'Richtwert: geöffnet ca. ' + sh.open + (sh.open === 1 ? ' Tag' : ' Tage') + ' haltbar.')));
+      if (sh.open) out.push(h('div', {}, icon('bulb', 16), h('span', {}, 'Richtwert für ' + sh.l + ': geöffnet ca. ' + (sh.open >= 60 ? Math.round(sh.open / 30) + ' Monate' : sh.open + (sh.open === 1 ? ' Tag' : ' Tage')) + ' haltbar.')));
       if (sh.tip) out.push(h('div', {}, icon('info', 16), h('span', {}, sh.tip)));
       if (sh.useBy) out.push(h('div', { class: 'late' }, icon('alert', 16), h('span', {}, 'Hat meist ein Verbrauchsdatum: danach nicht mehr essen.')));
     }

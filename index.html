@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wir zwei</title>
+<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wir zwei">
+<link rel="apple-touch-icon" id="touchicon">
+<link rel="icon" id="favicon">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#fbf6ef; --card:#ffffff; --ink:#2b2420; --muted:#8a7d73; --line:#eee4d8;
+  --accent:#e85d3f; --accent-ink:#fff; --soft:#fde9e2; --ok:#3f9b6b; --late:#d23c2a;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1917; --card:#28231f; --ink:#f5efe8; --muted:#a8998c; --line:#3a332d;
+    --accent:#ff7a5c; --accent-ink:#1c1917; --soft:#3d2a24; --ok:#62c08d; --late:#ff6b5a;
+    --shadow:none; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body.noscroll{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 14px) 18px 10px}
+header h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.me{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+main{padding:4px 16px calc(110px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:11px;color:var(--muted);position:relative}
+nav button .i{font-size:23px;filter:grayscale(1);opacity:.6}
+nav button.on{color:var(--accent);font-weight:600}
+nav button.on .i{filter:none;opacity:1}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-size:32px;line-height:1;box-shadow:0 6px 20px rgba(232,93,63,.4)}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.row{display:flex;gap:12px;align-items:center}
+.grow{flex:1;min-width:0}
+.emoji{font-size:30px;width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.title{font-weight:650;font-size:17px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.note{margin-top:10px;padding:9px 12px;background:var(--bg);border-radius:12px;font-size:15px;white-space:pre-wrap}
+.steps{display:flex;margin:14px 0 4px;gap:4px}
+.step{flex:1;text-align:center;opacity:.35;font-size:20px}
+.step small{display:block;font-size:10.5px;color:var(--muted)}
+.step::after{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-top:5px}
+.step.on{opacity:1}
+.step.on::after{background:var(--accent)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);flex:1}
+.btn.ghost{background:var(--bg)}
+.btn.danger{color:var(--late);background:var(--bg)}
+.btn.block{width:100%;padding:14px;margin-top:8px;font-size:16px}
+.btn:disabled{opacity:.5}
+.section{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 4px 10px;font-weight:700}
+.hearts{display:flex;gap:0}
+.heart{font-size:19px;padding:2px}
+.mini{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.mini .e{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dish{background:var(--card);border-radius:var(--r);padding:16px 12px 14px;text-align:center;position:relative;box-shadow:var(--shadow);cursor:pointer}
+.dish:active{transform:scale(.97)}
+.dish .big{font-size:44px;line-height:1.2}
+.dish .meta{justify-content:center}
+.dish .edit{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:16px}
+.hint{color:var(--muted);font-size:14px;margin:0 4px 12px}
+.addrow{display:flex;gap:8px;margin-bottom:12px}
+.addrow button{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:0 18px;font-size:22px;font-weight:700}
+.item,.task{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:800;color:#fff}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.item.done .title,.task.done .title{text-decoration:line-through;color:var(--muted);font-weight:500}
+.item .title{font-weight:500;font-size:16px}
+.tag{background:var(--soft);color:var(--accent);border-radius:8px;padding:0 7px;font-size:12.5px;font-weight:600}
+.late{color:var(--late);font-weight:650}
+.x{color:var(--muted);font-size:18px;padding:4px 6px}
+.toolbar{display:flex;gap:8px;margin:4px 0 12px}
+.toolbar .btn{flex:1;background:var(--card);box-shadow:var(--shadow);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+.filters .chip{background:var(--card)}
+.filters .chip.on{background:var(--accent)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .e{font-size:54px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin:8px 0 4px}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;
+  padding:8px 18px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sheet h2{margin:0 0 12px;font-size:21px}
+.field{margin:12px 0 0}
+.field>label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.emojis{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.emojis button{font-size:24px;padding:4px;border-radius:10px}
+.emojis button.on{background:var(--soft)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);
+  padding:11px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;animation:fade .2s}
+.login{max-width:380px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 60px) 24px 40px;text-align:center}
+.login .logo{font-size:64px}
+.login h1{margin:6px 0 4px;font-size:30px}
+.login p{color:var(--muted);margin:0 0 24px}
+.login input{margin-bottom:10px}
+.err{color:var(--late);font-size:14px;min-height:20px;margin:4px 0}
+.list-hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ======= EINSTELLUNGEN =======
+const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
+// =============================
+
+const app = document.getElementById('app');
+
+// ---------- kleine Helfer ----------
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})){
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)){
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const todayStr = () => ymd(new Date());
+const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+function dayLabel(s){
+  if (!s) return '';
+  const d = parseD(s), t = new Date(); t.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - t) / 864e5);
+  if (diff === 0) return 'Heute';
+  if (diff === 1) return 'Morgen';
+  if (diff === -1) return 'Gestern';
+  if (diff > 1 && diff < 7) return d.toLocaleDateString('de-DE', { weekday: 'long' });
+  return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+}
+function addRepeat(d, rep){
+  const n = new Date(d);
+  if (rep === 'daily') n.setDate(n.getDate() + 1);
+  else if (rep === 'weekly') n.setDate(n.getDate() + 7);
+  else if (rep === 'monthly') n.setMonth(n.getMonth() + 1);
+  return n;
+}
+let toastTimer;
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), 2600);
+}
+function openSheet(title, content){
+  const sheet = h('div', { class: 'sheet' }, h('div', { class: 'grab' }), h('h2', {}, title), content);
+  const ov = h('div', { class: 'overlay', onclick: e => { if (e.target === ov) close(); } }, sheet);
+  document.body.append(ov);
+  document.body.classList.add('noscroll');
+  function close(){ ov.remove(); if (!document.querySelector('.overlay')) document.body.classList.remove('noscroll'); }
+  return close;
+}
+const field = (label, ...ctrl) => h('div', { class: 'field' }, h('label', {}, label), ctrl);
+function chipSelect(opts, initial, onChange){
+  let val = initial;
+  const el = h('div', { class: 'chips' });
+  const draw = () => el.replaceChildren(...opts.map(o =>
+    h('button', { type: 'button', class: 'chip' + (o.v === val ? ' on' : ''), onclick: () => { val = o.v; draw(); onChange && onChange(val); } }, o.l)));
+  draw();
+  el.get = () => val;
+  return el;
+}
+const empty = (e, title, text) => h('div', { class: 'empty' }, h('div', { class: 'e' }, e), h('b', {}, title), text);
+
+// ---------- App-Icon für den Homescreen ----------
+(function makeIcon(){
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 180, 180); g.addColorStop(0, '#ff8a65'); g.addColorStop(1, '#e85d3f');
+    x.fillStyle = g; x.fillRect(0, 0, 180, 180);
+    x.font = '110px "Apple Color Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('🍝', 90, 98);
+    const url = c.toDataURL('image/png');
+    document.getElementById('touchicon').href = url;
+    document.getElementById('favicon').href = url;
+  } catch (e) {}
+})();
+
+// ---------- Daten ----------
+const STATUS = [
+  { k: 'bestellt',   l: 'Bestellt',     e: '📝', next: 'Annehmen' },
+  { k: 'angenommen', l: 'Angenommen',   e: '👍', next: 'Jetzt kochen' },
+  { k: 'kocht',      l: 'Wird gekocht', e: '👨‍🍳', next: 'Fertig!' },
+  { k: 'fertig',     l: 'Fertig',       e: '✅' }
+];
+const REPEAT = { none: 'Nie', daily: 'Täglich', weekly: 'Wöchentlich', monthly: 'Monatlich' };
+const CATS = [['Haushalt', '🧹'], ['Einkauf', '🛒'], ['Date-Ideen', '💕'], ['Sonstiges', '📌']];
+const catEmoji = c => (CATS.find(x => x[0] === c) || [0, '🏷️'])[1];
+const DISH_EMOJIS = ['🍝','🍕','🍔','🌮','🍣','🍜','🥗','🍲','🥘','🍛','🥩','🍗','🐟','🥞','🥪','🍳','🍰','🍦','🥐','🍿'];
+
+const state = { user: null, ready: false, tab: 'essen', taskFilter: 'alle', showDone: false, shopDraft: '',
+  profiles: [], menu: [], orders: [], shopping: [], tasks: [] };
+
+let sb;
+try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+catch (e) { app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🔧'), h('h1', {}, 'Fast fertig'), h('p', {}, 'Die Supabase-Adresse fehlt noch in der Datei.'))); }
+
+const LOAD = {
+  profiles:       () => sb.from('profiles').select('*'),
+  menu_items:     () => sb.from('menu_items').select('*').order('name'),
+  orders:         () => sb.from('orders').select('*').order('created_at', { ascending: false }).limit(300),
+  shopping_items: () => sb.from('shopping_items').select('*').order('created_at'),
+  tasks:          () => sb.from('tasks').select('*').order('created_at')
+};
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', shopping_items: 'shopping', tasks: 'tasks' };
+
+async function reload(...tables){
+  const res = await Promise.all(tables.map(t => LOAD[t]()));
+  res.forEach((r, i) => {
+    if (r.error) toast('Fehler beim Laden: ' + r.error.message);
+    else state[KEY[tables[i]]] = r.data || [];
+  });
+  if (state.ready) render();
+}
+const loadAll = () => reload(...Object.keys(LOAD));
+async function run(promise, okMsg){
+  const r = await promise;
+  if (r.error){ toast('Fehler: ' + r.error.message); return false; }
+  if (okMsg) toast(okMsg);
+  return true;
+}
+const me = () => state.user && state.user.id;
+const nameOf = id => (state.profiles.find(p => p.id === id) || {}).name || 'Jemand';
+
+// ---------- Live-Updates ----------
+let channel, queueTimer; const pending = new Set();
+function subscribe(){
+  if (channel) return;
+  channel = sb.channel('alles')
+    .on('postgres_changes', { event: '*', schema: 'public' }, p => {
+      if (p.table === 'orders' && p.eventType === 'INSERT' && p.new && p.new.created_by !== me()){
+        toast('🛎️ Neue Bestellung: ' + p.new.dish);
+        if (navigator.vibrate) navigator.vibrate(120);
+      }
+      if (!LOAD[p.table]) return;
+      pending.add(p.table);
+      clearTimeout(queueTimer);
+      queueTimer = setTimeout(() => { const ts = [...pending]; pending.clear(); reload(...ts); }, 250);
+    })
+    .subscribe();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready) loadAll(); });
+
+// ---------- Login ----------
+let currentUid;
+if (sb) sb.auth.onAuthStateChange((_ev, session) => {
+  const uid = session && session.user ? session.user.id : null;
+  if (uid === currentUid) return;
+  currentUid = uid;
+  state.user = session ? session.user : null;
+  setTimeout(() => state.user ? boot() : renderLogin(), 0);
+});
+
+function renderLogin(){
+  state.ready = false;
+  if (channel){ sb.removeChannel(channel); channel = null; }
+  const email = h('input', { type: 'email', placeholder: 'E-Mail', autocomplete: 'username' });
+  const pw = h('input', { type: 'password', placeholder: 'Passwort', autocomplete: 'current-password' });
+  const err = h('div', { class: 'err' });
+  const btn = h('button', { class: 'btn primary block' }, 'Anmelden');
+  const form = h('form', { onsubmit: async e => {
+    e.preventDefault(); err.textContent = ''; btn.disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
+    btn.disabled = false;
+    if (error) err.textContent = 'E-Mail oder Passwort stimmt nicht.';
+  } }, email, pw, err, btn);
+  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '🍝'), h('h1', {}, 'Wir zwei'), h('p', {}, 'Essenswünsche, Einkauf & Aufgaben'), form));
+}
+
+async function boot(){
+  app.replaceChildren(empty('🍝', 'Lädt …', ''));
+  await loadAll();
+  if (!state.profiles.find(p => p.id === me())) return renderNameSetup();
+  state.ready = true;
+  subscribe();
+  render();
+}
+
+function renderNameSetup(){
+  const name = h('input', { placeholder: 'Dein Vorname' });
+  const btn = h('button', { class: 'btn primary block' }, 'Los geht’s');
+  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, '👋'), h('h1', {}, 'Wie heißt du?'),
+    h('p', {}, 'So sieht dein Schatz, wer was bestellt hat.'),
+    h('form', { onsubmit: async e => {
+      e.preventDefault(); if (!name.value.trim()) return name.focus();
+      btn.disabled = true;
+      if (await run(sb.from('profiles').upsert({ id: me(), name: name.value.trim() }))) boot(); else btn.disabled = false;
+    } }, name, btn)));
+  name.focus();
+}
+
+// ---------- Hauptansicht ----------
+const TABS = [
+  { k: 'essen',    l: 'Wünsche',  i: '🍝', t: 'Essenswünsche' },
+  { k: 'karte',    l: 'Karte',    i: '📖', t: 'Speisekarte' },
+  { k: 'einkauf',  l: 'Einkauf',  i: '🛒', t: 'Einkaufsliste' },
+  { k: 'aufgaben', l: 'Aufgaben', i: '✅', t: 'Aufgaben' }
+];
+
+function render(){
+  const ae = document.activeElement;
+  const keep = ae && ae.id && app.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
+  const scroll = window.scrollY;
+  const tab = TABS.find(t => t.k === state.tab);
+  const myName = nameOf(me());
+  const views = { essen: viewWishes, karte: viewMenu, einkauf: viewShop, aufgaben: viewTasks };
+  const fab = { essen: () => orderSheet(), karte: () => menuSheet(), aufgaben: () => taskSheet() }[state.tab];
+  const badges = {
+    essen: state.orders.filter(o => o.status !== 'fertig').length,
+    einkauf: state.shopping.filter(s => !s.done).length,
+    aufgaben: state.tasks.filter(t => !t.done && (t.assignee === me() || !t.assignee) && t.due_date && t.due_date <= todayStr()).length
+  };
+  app.replaceChildren(
+    h('header', {}, h('h1', {}, tab.t), h('button', { class: 'me', onclick: settingsSheet, 'aria-label': 'Einstellungen' }, myName.charAt(0).toUpperCase())),
+    h('main', {}, views[state.tab]()),
+    fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, '+') : null,
+    h('nav', {}, TABS.map(t => h('button', { class: t.k === state.tab ? 'on' : '', onclick: () => { state.tab = t.k; render(); window.scrollTo(0, 0); } },
+      h('span', { class: 'i' }, t.i), t.l, badges[t.k] ? h('span', { class: 'badge' }, badges[t.k]) : null)))
+  );
+  window.scrollTo(0, scroll);
+  if (keep){ const el = document.getElementById(keep.id); if (el){ el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} } }
+}
+
+// ---------- Wünsche ----------
+function viewWishes(){
+  const open = state.orders.filter(o => o.status !== 'fertig')
+    .sort((a, b) => (a.wish_date || '9999').localeCompare(b.wish_date || '9999') || a.created_at.localeCompare(b.created_at));
+  const done = state.orders.filter(o => o.status === 'fertig').slice(0, 40);
+  return h('div', {},
+    open.length ? open.map(orderCard) : empty('🍽️', 'Gerade keine offenen Wünsche', 'Tipp auf + oder such dir was in der Speisekarte aus.'),
+    done.length ? [h('div', { class: 'section' }, 'Bisher gegessen'), done.map(doneRow)] : null);
+}
+function orderCard(o){
+  const m = state.menu.find(x => x.id === o.menu_item_id);
+  const idx = Math.max(0, STATUS.findIndex(s => s.k === o.status));
+  const next = STATUS[idx + 1];
+  const meta = ['von ' + nameOf(o.created_by)];
+  if (o.wish_date) meta.push('für ' + dayLabel(o.wish_date));
+  return h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('div', { class: 'emoji' }, m ? m.emoji || '🍽️' : '🍽️'),
+      h('div', { class: 'grow' }, h('div', { class: 'title' }, o.dish), h('div', { class: 'meta' }, meta.join(' · ')))),
+    o.note ? h('div', { class: 'note' }, o.note) : null,
+    h('div', { class: 'steps' }, STATUS.map((s, i) => h('div', { class: 'step' + (i <= idx ? ' on' : '') }, s.e, h('small', {}, s.l)))),
+    h('div', { class: 'actions' },
+      next ? h('button', { class: 'btn primary', onclick: () => setStatus(o, next.k) }, next.e + ' ' + STATUS[idx].next) : null,
+      h('button', { class: 'btn ghost', onclick: () => ingredientsSheet(o) }, '🛒 Zutaten'),
+      h('button', { class: 'btn ghost', onclick: () => orderSheet({}, o), 'aria-label': 'Bearbeiten' }, '✎')));
+}
+async function setStatus(o, k){
+  if (await run(sb.from('orders').update({ status: k }).eq('id', o.id), k === 'fertig' ? 'Guten Appetit! 😋' : null)) reload('orders');
+}
+function hearts(value, onSet){
+  return h('div', { class: 'hearts' }, [1, 2, 3, 4, 5].map(n =>
+    h('button', { class: 'heart', onclick: () => onSet(n === value ? null : n), 'aria-label': n + ' Herzen' }, n <= (value || 0) ? '❤️' : '🤍')));
+}
+function doneRow(o){
+  const m = state.menu.find(x => x.id === o.menu_item_id);
+  return h('div', { class: 'mini' }, h('span', { class: 'e' }, m ? m.emoji || '🍽️' : '🍽️'),
+    h('div', { class: 'grow' }, h('div', { class: 'title', style: 'font-size:15px' }, o.dish),
+      h('div', { class: 'meta' }, dayLabel(o.wish_date || o.created_at.slice(0, 10)))),
+    hearts(o.rating, async v => { if (await run(sb.from('orders').update({ rating: v }).eq('id', o.id))) reload('orders'); }));
+}
+function orderSheet(pre = {}, existing = null){
+  const o = existing || pre;
+  let menuId = o.menu_item_id || null;
+  const dish = h('input', { placeholder: 'z. B. Lasagne', value: o.dish || '', oninput: () => { menuId = null; } });
+  const quick = state.menu.length ? h('div', { class: 'chips scroll' }, state.menu.map(m =>
+    h('button', { type: 'button', class: 'chip', onclick: () => { dish.value = m.name; menuId = m.id; } }, (m.emoji || '') + ' ' + m.name))) : null;
+  const date = h('input', { type: 'date', value: o.wish_date || '' });
+  const dq = (l, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { date.value = fn(); } }, l);
+  const note = h('textarea', { rows: 2, placeholder: 'Extrawünsche? z. B. extra Käse 🧀', value: o.note || '' });
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    const name = dish.value.trim(); if (!name) return dish.focus();
+    const match = menuId || (state.menu.find(m => m.name.toLowerCase() === name.toLowerCase()) || {}).id || null;
+    const row = { dish: name, menu_item_id: match, wish_date: date.value || null, note: note.value.trim() || null };
+    save.disabled = true;
+    const ok = await run(existing ? sb.from('orders').update(row).eq('id', existing.id) : sb.from('orders').insert(row),
+      existing ? 'Gespeichert' : 'Bestellung ist raus! 🛎️');
+    if (!ok) return (save.disabled = false);
+    close(); state.tab = 'essen'; reload('orders');
+  } }, existing ? 'Speichern' : 'Bestellen 🛎️');
+  const del = existing ? h('button', { class: 'btn danger block', onclick: async () => {
+    if (!confirm('Diesen Wunsch löschen?')) return;
+    if (await run(sb.from('orders').delete().eq('id', existing.id), 'Gelöscht')){ close(); reload('orders'); }
+  } }, 'Wunsch löschen') : null;
+  const close = openSheet(existing ? 'Wunsch bearbeiten' : 'Worauf hast du Lust?', [
+    field('Gericht', dish, quick),
+    field('Wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('Egal', () => ''))),
+    field('Notiz', note), save, del]);
+  if (!existing && !pre.dish) setTimeout(() => dish.focus(), 250);
+}
+function ingredientsSheet(o){
+  const ta = h('textarea', { rows: 6, placeholder: 'Eine Zutat pro Zeile\nz. B.\nNudeln\nTomaten\nParmesan' });
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    const items = splitLines(ta.value);
+    if (!items.length) return ta.focus();
+    save.disabled = true;
+    if (await run(sb.from('shopping_items').insert(items.map(name => ({ name, order_id: o.id }))), items.length + ' Zutaten auf der Liste 🛒')){
+      close(); reload('shopping_items');
+    } else save.disabled = false;
+  } }, 'Auf die Einkaufsliste');
+  const close = openSheet('Zutaten für ' + o.dish, [ta, save]);
+  setTimeout(() => ta.focus(), 250);
+}
+
+// ---------- Speisekarte ----------
+function viewMenu(){
+  if (!state.menu.length) return empty('📖', 'Eure Speisekarte ist noch leer', 'Leg mit + eure Lieblingsgerichte an. Danach reicht ein Tipp zum Bestellen.');
+  return h('div', {}, h('p', { class: 'hint' }, 'Tipp auf ein Gericht, um es zu bestellen.'),
+    h('div', { class: 'grid' }, state.menu.map(m => {
+      const os = state.orders.filter(o => o.menu_item_id === m.id);
+      const rated = os.filter(o => o.rating);
+      const avg = rated.length ? rated.reduce((a, o) => a + o.rating, 0) / rated.length : null;
+      return h('div', { class: 'dish', onclick: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
+        h('button', { class: 'edit', 'aria-label': 'Bearbeiten', onclick: e => { e.stopPropagation(); menuSheet(m); } }, '✎'),
+        h('div', { class: 'big' }, m.emoji || '🍽️'), h('div', { class: 'title' }, m.name),
+        h('div', { class: 'meta' }, (os.length ? os.length + '× bestellt' : 'noch nie bestellt') + (avg ? ' · ❤️ ' + avg.toFixed(1).replace('.', ',') : '')));
+    })));
+}
+function menuSheet(existing = null){
+  const m = existing || {};
+  let emo = m.emoji || '🍝';
+  const name = h('input', { placeholder: 'z. B. Omas Lasagne', value: m.name || '' });
+  const note = h('textarea', { rows: 2, placeholder: 'Optional: Rezept-Link, Hinweise …', value: m.note || '' });
+  const custom = h('input', { placeholder: 'oder eigenes Emoji', value: DISH_EMOJIS.includes(emo) ? '' : emo, oninput: () => { emo = custom.value.trim() || emo; draw(); } });
+  const emos = h('div', { class: 'emojis' });
+  const draw = () => emos.replaceChildren(...DISH_EMOJIS.map(e => h('button', { type: 'button', class: e === emo ? 'on' : '', onclick: () => { emo = e; custom.value = ''; draw(); } }, e)));
+  draw();
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!name.value.trim()) return name.focus();
+    const row = { name: name.value.trim(), emoji: emo, note: note.value.trim() || null };
+    save.disabled = true;
+    if (await run(existing ? sb.from('menu_items').update(row).eq('id', existing.id) : sb.from('menu_items').insert(row), 'Gespeichert')){ close(); reload('menu_items'); }
+    else save.disabled = false;
+  } }, existing ? 'Speichern' : 'Zur Karte hinzufügen');
+  const del = existing ? h('button', { class: 'btn danger block', onclick: async () => {
+    if (!confirm(existing.name + ' von der Karte nehmen?')) return;
+    if (await run(sb.from('menu_items').delete().eq('id', existing.id), 'Entfernt')){ close(); reload('menu_items', 'orders'); }
+  } }, 'Von der Karte nehmen') : null;
+  const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [field('Name', name), field('Emoji', emos, custom), field('Notiz', note), save, del]);
+}
+
+// ---------- Einkauf ----------
+function splitLines(text){
+  return text.split(/\r?\n|,(?=\s)/).map(s => s.replace(/^\s*(?:[-*•·▢☐□]|\[\s?[xX]?\s?\]|\d+[.)])\s*/, '').trim()).filter(Boolean);
+}
+async function addShop(){
+  const v = state.shopDraft.trim(); if (!v) return;
+  state.shopDraft = '';
+  const input = document.getElementById('shop-input'); if (input) input.value = '';
+  if (await run(sb.from('shopping_items').insert({ name: v }))) reload('shopping_items');
+}
+function viewShop(){
+  const items = [...state.shopping].sort((a, b) => (a.done - b.done) || a.created_at.localeCompare(b.created_at));
+  const doneCount = items.filter(i => i.done).length;
+  const input = h('input', { id: 'shop-input', placeholder: 'Was fehlt?', value: state.shopDraft, enterkeyhint: 'done',
+    oninput: e => { state.shopDraft = e.target.value; }, onkeydown: e => { if (e.key === 'Enter'){ e.preventDefault(); addShop(); } } });
+  return h('div', {},
+    h('div', { class: 'addrow' }, input, h('button', { onclick: addShop, 'aria-label': 'Hinzufügen' }, '+')),
+    h('div', { class: 'toolbar' },
+      h('button', { class: 'btn', onclick: pasteSheet }, '📋 Liste einfügen'),
+      doneCount ? h('button', { class: 'btn', onclick: clearDone }, '🧹 Erledigte löschen (' + doneCount + ')') : null),
+    items.length ? items.map(i => {
+      const o = i.order_id && state.orders.find(x => x.id === i.order_id);
+      return h('div', { class: 'item' + (i.done ? ' done' : '') },
+        h('button', { class: 'check' + (i.done ? ' on' : ''), 'aria-label': 'Abhaken', onclick: async () => {
+          i.done = !i.done; render();
+          if (!await run(sb.from('shopping_items').update({ done: i.done }).eq('id', i.id))) reload('shopping_items');
+        } }, i.done ? '✓' : ''),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, i.name), o ? h('div', { class: 'meta' }, 'für ' + o.dish) : null),
+        h('button', { class: 'x', 'aria-label': 'Löschen', onclick: async () => { if (await run(sb.from('shopping_items').delete().eq('id', i.id))) reload('shopping_items'); } }, '✕'));
+    }) : empty('🛒', 'Alles da!', 'Die Einkaufsliste ist leer.'));
+}
+async function clearDone(){
+  const ids = state.shopping.filter(i => i.done).map(i => i.id);
+  if (ids.length && await run(sb.from('shopping_items').delete().in('id', ids), 'Aufgeräumt ✨')) reload('shopping_items');
+}
+function pasteSheet(){
+  const ta = h('textarea', { rows: 8, placeholder: 'Hier die kopierte Liste einfügen …' });
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    const items = splitLines(ta.value);
+    if (!items.length) return ta.focus();
+    save.disabled = true;
+    if (await run(sb.from('shopping_items').insert(items.map(name => ({ name }))), items.length + ' Einträge hinzugefügt')){ close(); reload('shopping_items'); }
+    else save.disabled = false;
+  } }, 'Übernehmen');
+  const close = openSheet('Liste einfügen', [ta, h('div', { class: 'list-hint' }, 'Jede Zeile wird ein eigener Eintrag. Aufzählungszeichen und Kästchen werden automatisch entfernt. Klappt z. B. mit einer Liste, die du aus Kaufda oder Notizen kopierst.'), save]);
+}
+
+// ---------- Aufgaben ----------
+function viewTasks(){
+  const cats = [...new Set(state.tasks.map(t => t.category).filter(Boolean))];
+  const f = state.taskFilter;
+  const match = t => f === 'alle' ? true : f === 'meine' ? (t.assignee === me() || !t.assignee) : t.category === f;
+  const list = state.tasks.filter(match);
+  const open = list.filter(t => !t.done).sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
+  const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
+  const chip = (v, l) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, l);
+  return h('div', {},
+    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', '👤 Meine'), cats.map(c => chip(c, catEmoji(c) + ' ' + c))),
+    open.length ? open.map(taskRow) : empty('🌿', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
+    done.length ? [
+      h('button', { class: 'section', style: 'display:block', onclick: () => { state.showDone = !state.showDone; render(); } }, (state.showDone ? '▾ ' : '▸ ') + 'Erledigt (' + done.length + ')'),
+      state.showDone ? done.slice(0, 50).map(taskRow) : null] : null);
+}
+function taskRow(t){
+  const late = !t.done && t.due_date && t.due_date < todayStr();
+  return h('div', { class: 'task' + (t.done ? ' done' : '') },
+    h('button', { class: 'check' + (t.done ? ' on' : ''), 'aria-label': 'Erledigt', onclick: () => toggleTask(t) }, t.done ? '✓' : ''),
+    h('div', { class: 'grow', onclick: () => taskSheet(t) },
+      h('div', { class: 'title' }, t.title),
+      h('div', { class: 'meta' },
+        t.category ? h('span', { class: 'tag' }, catEmoji(t.category) + ' ' + t.category) : null,
+        h('span', {}, '👤 ' + (t.assignee ? nameOf(t.assignee) : 'Beide')),
+        t.due_date ? h('span', { class: late ? 'late' : '' }, '📅 ' + dayLabel(t.due_date)) : null,
+        t.repeat && t.repeat !== 'none' ? h('span', {}, '🔁 ' + REPEAT[t.repeat]) : null)));
+}
+async function toggleTask(t){
+  const now = new Date().toISOString();
+  if (!t.done && t.repeat && t.repeat !== 'none'){
+    const today = parseD(todayStr());
+    let next = addRepeat(t.due_date ? parseD(t.due_date) : today, t.repeat);
+    while (next <= today) next = addRepeat(next, t.repeat);
+    if (await run(sb.from('tasks').update({ due_date: ymd(next), done_at: now }).eq('id', t.id), 'Erledigt ✓ Nächstes Mal: ' + dayLabel(ymd(next)))) reload('tasks');
+    return;
+  }
+  if (await run(sb.from('tasks').update({ done: !t.done, done_at: t.done ? null : now }).eq('id', t.id), t.done ? null : 'Erledigt ✓')) reload('tasks');
+}
+function taskSheet(existing = null){
+  const t = existing || {};
+  const title = h('input', { placeholder: 'z. B. Bad putzen', value: t.title || '' });
+  const cat = h('input', { placeholder: 'Eigene Kategorie …', value: t.category || '' });
+  const allCats = [...new Set(CATS.map(c => c[0]).concat(state.tasks.map(x => x.category).filter(Boolean)))];
+  const catChips = h('div', { class: 'chips' });
+  const drawCats = () => catChips.replaceChildren(...allCats.map(c =>
+    h('button', { type: 'button', class: 'chip' + (cat.value === c ? ' on' : ''), onclick: () => { cat.value = cat.value === c ? '' : c; drawCats(); } }, catEmoji(c) + ' ' + c)));
+  cat.addEventListener('input', drawCats); drawCats();
+  const who = chipSelect(state.profiles.map(p => ({ v: p.id, l: p.name })).concat([{ v: null, l: 'Beide' }]), existing ? t.assignee || null : me());
+  const date = h('input', { type: 'date', value: t.due_date || '' });
+  const dq = (l, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { date.value = fn(); } }, l);
+  const rep = chipSelect(Object.entries(REPEAT).map(([v, l]) => ({ v, l })), t.repeat || 'none');
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!title.value.trim()) return title.focus();
+    const r = rep.get();
+    const row = { title: title.value.trim(), category: cat.value.trim() || null, assignee: who.get(), due_date: date.value || (r !== 'none' ? todayStr() : null), repeat: r };
+    save.disabled = true;
+    if (await run(existing ? sb.from('tasks').update(row).eq('id', existing.id) : sb.from('tasks').insert(row), 'Gespeichert')){ close(); reload('tasks'); }
+    else save.disabled = false;
+  } }, existing ? 'Speichern' : 'Aufgabe anlegen');
+  const del = existing ? h('button', { class: 'btn danger block', onclick: async () => {
+    if (!confirm('Aufgabe löschen?')) return;
+    if (await run(sb.from('tasks').delete().eq('id', existing.id), 'Gelöscht')){ close(); reload('tasks'); }
+  } }, 'Aufgabe löschen') : null;
+  const close = openSheet(existing ? 'Aufgabe bearbeiten' : 'Neue Aufgabe', [
+    field('Was?', title), field('Kategorie', catChips, cat), field('Wer?', who),
+    field('Bis wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('In 1 Woche', () => plusDays(7)), dq('Kein Datum', () => ''))),
+    field('Wiederholen', rep), save, del]);
+  if (!existing) setTimeout(() => title.focus(), 250);
+}
+
+// ---------- Einstellungen ----------
+function settingsSheet(){
+  const name = h('input', { value: nameOf(me()) });
+  const close = openSheet('Einstellungen', [
+    field('Dein Name', name),
+    h('button', { class: 'btn primary block', onclick: async () => {
+      if (!name.value.trim()) return;
+      if (await run(sb.from('profiles').upsert({ id: me(), name: name.value.trim() }), 'Gespeichert')){ close(); reload('profiles'); }
+    } }, 'Name speichern'),
+    field('Als App aufs Handy',
+      h('div', { class: 'note', style: 'margin:0' },
+        '📱 iPhone: In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.\n\n🤖 Android: In Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.')),
+    h('button', { class: 'btn danger block', onclick: async () => { close(); await sb.auth.signOut(); } }, 'Abmelden')]);
+}
+</script>
+</body>
+</html>

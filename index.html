@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;p
 header h1{font-size:25px;margin:0;letter-spacing:-.02em;flex:1}
 .hback{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-left:-8px;color:var(--ink)}
 .meBtn{border-radius:50%}
-main{padding:2px 14px calc(104px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+main{padding:2px 14px calc(124px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;font-size:11px;color:var(--muted);position:relative}
 nav .i{padding:4px 16px;border-radius:calc(14px*var(--rk,1));display:grid;place-items:center;transition:background .2s}
@@ -291,11 +291,18 @@ main{position:relative;z-index:1}
 nav button.on .i{position:relative}
 nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right:2px;font-size:11px;pointer-events:none}
 .card{position:relative}
-.card::before,.dish::before,.combo::before{content:var(--t-c,none);position:absolute;top:-8px;left:-6px;font-size:15px;transform:rotate(-14deg);pointer-events:none;z-index:1}
+.card::before,.dish::before,.combo::before{content:var(--t-c,none);position:absolute;top:-9px;left:-7px;font-size:17px;transform:rotate(-14deg);pointer-events:none;z-index:1}
 .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tcard{background:var(--card);border-radius:calc(12px*var(--rk,1));padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);box-shadow:0 0 0 1.5px var(--line)}
 .tcard .te{font-size:22px}
 .tcard.on{color:var(--ink);font-weight:700;box-shadow:0 0 0 2.5px var(--accent)}
+.tour{position:fixed;inset:0;z-index:50}
+.tour.center{background:rgba(0,0,0,.55)}
+.tour-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.55),0 0 0 3px var(--accent);transition:all .25s ease;pointer-events:none}
+.tour-tip{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:calc(18px*var(--rk,1));padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:15px;animation:rise .25s}
+.tour.center .tour-tip{top:50%;transform:translateY(-50%)}
+.banner.slim{padding:7px 8px 7px 12px;font-size:13.5px;gap:8px}
+.streak .sr{font-size:10.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:.85}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 .anim .card,.anim .item,.anim .task,.anim .mini,.anim .dish,.anim .swipe,.anim .tile{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
@@ -315,7 +322,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '7.0';
+const APP_VERSION = '8.0';
 // =============================
 
 const app = document.getElementById('app');
@@ -625,7 +632,7 @@ function occasion(opts){
   if (on('holiday')){
     const e = easter(y);
     if (md >= '12-24' && md <= '12-26') return O('xmas', 'holiday', '🎄', '⭐', ['🎄', '⭐', '🎁'], 'Frohe Weihnachten! 🎄');
-    if (md >= '12-01' && md <= '12-23') return O('advent', 'holiday', '❄️', '🕯️', ['❄️', '🕯️', '⭐'], 'Schöne Adventszeit 🕯️');
+    if (md >= '12-01' && md <= '12-23') return O('advent', 'holiday', '❄️', '🎄', ['❄️', '🕯️', '⭐'], 'Schöne Adventszeit 🕯️');
     if (md === '12-31') return O('nye', 'holiday', '🥂', '✨', ['🥂', '✨', '🎆'], 'Guten Rutsch! 🥂');
     if (md === '01-01') return O('ny', 'holiday', '🎆', '🍀', ['🎆', '🍀', '✨'], 'Frohes neues Jahr! 🎆');
     if (md === '02-14') return O('valentin', 'holiday', '💘', '🌹', ['💘', '🌹', '💌'], 'Schönen Valentinstag! 💕');
@@ -654,7 +661,7 @@ function activeDeco(){
 }
 function patternUrl(emojis, dark){
   const pos = [[28, 40], [118, 26], [76, 104], [164, 118], [22, 166], [122, 178]];
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g opacity="' + (dark ? 0.1 : 0.075) + '" font-size="21" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">' +
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g opacity="' + (dark ? 0.065 : 0.075) + '" font-size="21" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">' +
     pos.map(([x, yy], i) => '<text x="' + x + '" y="' + yy + '" transform="rotate(' + ((i * 37) % 40 - 20) + ' ' + x + ' ' + yy + ')">' + emojis[i % emojis.length] + '</text>').join('') + '</g></svg>';
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
 }
@@ -1064,11 +1071,12 @@ function pushInfo(st, after){
 }
 function pushBanner(){
   const st = state.pushState;
-  if (state.bannerHidden || !(st === 'off' || st === 'ios-install')) return null;
-  return h('div', { class: 'banner' }, icon('bell', 20),
-    h('div', { class: 'grow' }, st === 'off' ? 'Aktiviere Push-Nachrichten, damit du nichts verpasst.' : 'Für Push-Nachrichten: in Safari „Teilen“ → „Zum Home-Bildschirm“ und die App von dort öffnen.'),
+  let snoozed = false; try { snoozed = Number(localStorage.getItem('wz-push-snooze') || 0) > Date.now(); } catch (e) {}
+  if (state.bannerHidden || snoozed || !(st === 'off' || st === 'ios-install')) return null;
+  return h('div', { class: 'banner slim' }, icon('bell', 18),
+    h('div', { class: 'grow' }, st === 'off' ? 'Push-Nachrichten sind aus.' : 'Für Push: in Safari „Teilen“ → „Zum Home-Bildschirm“.'),
     st === 'off' ? h('button', { class: 'btn primary sm', onclick: enablePush }, 'Aktivieren') : null,
-    h('button', { class: 'x', 'aria-label': 'Ausblenden', onclick: () => { state.bannerHidden = true; render(); } }, icon('x', 18)));
+    h('button', { class: 'x', 'aria-label': 'Ausblenden', onclick: () => { state.bannerHidden = true; try { localStorage.setItem('wz-push-snooze', String(Date.now() + 7 * 864e5)); } catch (e) {} render(); } }, icon('x', 17)));
 }
 
 // ---------- Login ----------
@@ -1111,6 +1119,7 @@ async function boot(){
   subscribe();
   render();
   checkUpdate();
+  if (!new URLSearchParams(location.search).get('go')) maybeTour();
   syncTrap();
   syncPush();
   refreshPush();
@@ -1232,7 +1241,7 @@ function viewWishes(){
     .sort((a, b) => rank(a) - rank(b) || (a.wish_date || '9999').localeCompare(b.wish_date || '9999') || a.created_at.localeCompare(b.created_at));
   const done = state.orders.filter(o => o.status === 'fertig')
     .sort((a, b) => (b.finished_at || b.created_at).localeCompare(a.finished_at || a.created_at)).slice(0, 40);
-  return h('div', {}, pushBanner(),
+  return h('div', {},
     h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: wheelSheet }, icon('wheel', 18), 'Was essen wir?')),
     open.length ? open.map(orderCard) : empty('utensils', 'Gerade keine offenen Wünsche', 'Tipp auf + oder lass das Glücksrad entscheiden.'),
     done.length ? [h('div', { class: 'section' }, 'Bisher gegessen'), done.map(doneRow)] : null);
@@ -1517,6 +1526,86 @@ function planLine(o){
     h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, o.dish), h('div', { class: 'meta' }, who(o.created_by))),
     h('span', { class: 'pill s-' + st.k }, icon(st.i, 13), st.l));
 }
+// ---------- Woche → Einkaufsliste ----------
+function weekShoppingSheet(off){
+  const start = weekStart(off), days = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(start, i))), t = todayStr();
+  const planned = state.orders.filter(o => o.wish_date && days.includes(o.wish_date) && o.wish_date >= t && o.status !== 'fertig' && o.status !== 'abgelehnt');
+  const need = new Map(), noRecipe = [];
+  planned.forEach(o => {
+    const m = menuOf(o), ings = m && Array.isArray(m.ingredients) ? m.ingredients : [];
+    if (!ings.length){ noRecipe.push(o.dish); return; }
+    ings.forEach(i => {
+      const st = ingStatus(i).st;
+      if (st !== 'fehlt' && st !== 'leer') return;
+      const key = norm(cleanIng(i));
+      if (!need.has(key)) need.set(key, { raw: i, name: cleanIng(i), dishes: new Set() });
+      need.get(key).dishes.add(o.dish);
+    });
+  });
+  const list = [...need.values()].sort((a, b) => coll.compare(a.name, b.name));
+  const sel = new Set(list.map(x => x.name));
+  const box = h('div', {});
+  const btn = h('button', { class: 'btn primary block', onclick: async () => {
+    const pick = list.filter(x => sel.has(x.name)).map(x => x.raw);
+    if (!pick.length){ toast('Nichts ausgewählt'); return; }
+    btn.disabled = true; await addMissing(pick); close();
+  } });
+  const draw = () => {
+    box.replaceChildren(...list.map(x => h('label', { class: 'ing', style: 'cursor:pointer' },
+      h('input', { type: 'checkbox', class: 'switch', style: 'transform:scale(.85)', checked: sel.has(x.name) ? true : null, onchange: e => { e.target.checked ? sel.add(x.name) : sel.delete(x.name); draw(); } }),
+      h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, x.name), h('div', { class: 'meta' }, 'für ' + [...x.dishes].join(', '))))));
+    btn.replaceChildren(icon('cart', 18), sel.size + (sel.size === 1 ? ' Sache' : ' Sachen') + ' auf Nachkaufen');
+    btn.disabled = !sel.size;
+  };
+  draw();
+  const close = openSheet('Einkauf für die Woche', [
+    h('p', { class: 'hint', style: 'margin:0 0 6px' }, planned.length ? planned.length + (planned.length === 1 ? ' geplantes Gericht' : ' geplante Gerichte') + ' ab heute, abgeglichen mit eurem Vorrat.' : 'In dieser Woche ist ab heute noch nichts geplant.'),
+    list.length ? [box, btn] : planned.length ? h('div', { class: 'empty', style: 'padding:18px' }, h('div', { class: 'e' }, icon('check-circle', 28)), h('b', {}, 'Alles da!'), 'Für die geplanten Gerichte fehlt nichts.') : null,
+    noRecipe.length ? h('div', { class: 'note' }, 'Ohne hinterlegte Zutaten: ' + [...new Set(noRecipe)].join(', ') + '. Trag sie in der Speisekarte nach, dann werden sie mitgezählt.') : null]);
+}
+
+// ---------- Willkommens-Tour ----------
+const TOUR = [
+  { sel: null, t: 'Willkommen bei „Wir zwei“! 👋', d: 'Eure gemeinsame App für Essenswünsche, Vorrat und Aufgaben. In 30 Sekunden zeige ich dir das Wichtigste.' },
+  { sel: 'nav button:nth-child(1)', t: 'Heute', d: 'Alles auf einen Blick: was heute auf den Tisch kommt, Wünsche an dich, deine Serien und Aufgaben.' },
+  { sel: 'nav button:nth-child(2)', t: 'Essen', d: 'Hier wünschst du dir etwas, planst die Woche und siehst eure Statistik und Erfolge.' },
+  { sel: '.fab', t: 'Der +-Knopf', d: 'Damit legst du überall etwas Neues an: einen Essenswunsch, ein Gericht, Vorrat oder eine Aufgabe.' },
+  { sel: 'nav button:nth-child(3)', t: 'Speisekarte', d: 'Eure Lieblingsgerichte mit Rezept, Kombis wie „Filmabend“ und das Glücksrad, wenn ihr euch nicht entscheiden könnt.' },
+  { sel: 'nav button:nth-child(4)', t: 'Vorrat', d: 'Barcode scannen, Ablaufdaten im Blick und alles, was leer ist, landet automatisch unter „Nachkaufen“.' },
+  { sel: 'nav button:nth-child(5)', t: 'Aufgaben', d: 'Gemeinsame To-dos. Tipp: nach rechts wischen = erledigt, nach links = löschen.' },
+  { sel: '.meBtn', t: 'Einstellungen', d: 'Push-Nachrichten aktivieren, Farben, Deko-Themes, Geburtstag und mehr. Viel Spaß! 💕' }
+];
+function startTour(){
+  let i = 0;
+  const hole = h('div', { class: 'tour-hole' });
+  const tip = h('div', { class: 'tour-tip' });
+  const layer = h('div', { class: 'tour' }, hole, tip);
+  const end = () => { layer.remove(); try { localStorage.setItem('wz-tour-' + me(), '1'); } catch (e) {} window.removeEventListener('resize', draw); };
+  const draw = () => {
+    const s = TOUR[i], el = s.sel && document.querySelector(s.sel);
+    tip.replaceChildren(
+      h('div', { class: 'meta', style: 'margin:0 0 4px' }, (i + 1) + ' / ' + TOUR.length),
+      h('b', { style: 'font-size:17px;display:block;margin-bottom:4px' }, s.t), h('div', {}, s.d),
+      h('div', { class: 'btnrow', style: 'margin-top:12px' },
+        i < TOUR.length - 1 ? h('button', { class: 'btn ghost', onclick: end }, 'Überspringen') : null,
+        h('button', { class: 'btn primary', onclick: () => { if (i >= TOUR.length - 1){ end(); confetti(80); return; } i++; draw(); } }, i >= TOUR.length - 1 ? 'Los geht’s!' : 'Weiter')));
+    if (el){
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(hole.style, { display: 'block', left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px' });
+      const below = r.top < innerHeight / 2;
+      Object.assign(tip.style, below ? { top: (r.bottom + 16) + 'px', bottom: 'auto' } : { bottom: (innerHeight - r.top + 16) + 'px', top: 'auto' });
+      layer.classList.remove('center');
+    } else { hole.style.display = 'none'; tip.style.top = ''; tip.style.bottom = ''; layer.classList.add('center'); }
+  };
+  document.documentElement.append(layer);
+  window.addEventListener('resize', draw);
+  draw();
+}
+function maybeTour(){
+  let seen = false; try { seen = !!localStorage.getItem('wz-tour-' + me()); } catch (e) {}
+  if (!seen && !sheetStack.length) setTimeout(() => { if (state.tab === HOME && !document.querySelector('.tour')) startTour(); }, 800);
+}
+
 function viewPlan(){
   const off = state.weekOffset, start = weekStart(off), end = addDays(start, 6), t = todayStr();
   const label = off === 0 ? 'Diese Woche' : off === 1 ? 'Nächste Woche' : off === -1 ? 'Letzte Woche' : (off > 0 ? 'In ' + off + ' Wochen' : 'Vor ' + (-off) + ' Wochen');
@@ -1527,6 +1616,7 @@ function viewPlan(){
       h('button', { class: 'btn', 'aria-label': 'Vorherige Woche', onclick: () => { state.weekOffset--; render(); } }, icon('chev-left', 20)),
       h('div', { class: 'grow', style: 'text-align:center' }, h('b', {}, label), h('div', { class: 'meta', style: 'justify-content:center' }, fmtShort(start) + ' – ' + fmtShort(end))),
       h('button', { class: 'btn', 'aria-label': 'Nächste Woche', onclick: () => { state.weekOffset++; render(); } }, icon('chev-right', 20))),
+    off >= 0 ? h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: () => weekShoppingSheet(off) }, icon('cart', 18), 'Zutaten für die Woche einkaufen')) : null,
     days.map(d => {
       const list = state.orders.filter(o => o.wish_date === d && o.status !== 'abgelehnt').sort((a, b) => a.created_at.localeCompare(b.created_at));
       return h('div', { class: 'card day' + (d === t ? ' today' : '') + (d < t ? ' past' : '') },
@@ -1560,10 +1650,6 @@ function viewStats(){
   const fav = id => { const c = {}; state.orders.filter(o => o.created_by === id).forEach(o => { c[o.dish] = (c[o.dish] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]; };
   if (!done.length && !state.ratings.length && !state.plog.length) return h('div', {}, empty('chart', 'Noch keine Statistik', 'Sobald ihr ein paar Gerichte gegessen und bewertet habt, siehst du hier eure Lieblinge.'), badgesCard());
   return h('div', {}, monthCard(), weekCard(),
-    h('div', { class: 'tiles' },
-      h('div', { class: 'tile' }, h('b', {}, done.length), h('span', {}, 'Gerichte gesamt')),
-      h('div', { class: 'tile' }, h('b', {}, thisMonth), h('span', {}, 'diesen Monat')),
-      h('div', { class: 'tile' }, h('b', {}, avgAll ? fmtAvg(avgAll) : '–'), h('span', {}, 'Ø Sterne'))),
     top.length ? h('div', { class: 'card' }, cardHead('utensils', 'Am häufigsten gegessen'),
       top.map(([d, n]) => h('div', { class: 'bar' }, h('span', { class: 'bl' }, d), h('div', { class: 'bt' }, h('div', { class: 'bf', style: 'width:' + Math.round(n / maxTop * 100) + '%' })), h('b', {}, n + '×')))) : null,
     best.length ? h('div', { class: 'card' }, cardHead('star', 'Am besten bewertet'),
@@ -1739,14 +1825,15 @@ function streaks(uid = me()){
 function streakCard(){
   const s = streaks();
   const pill = (ic, label, r) => h('div', { class: 'streak' + (r.today ? ' on' : r.cur ? ' risk' : '') },
-    h('div', { class: 'sn' }, icon('flame', 18), String(r.cur)), h('div', { class: 'sl' }, label));
+    h('div', { class: 'sn' }, icon('flame', 18), String(r.cur)), h('div', { class: 'sl' }, label),
+    h('div', { class: 'sr' }, icon('trophy', 11), 'Rekord ' + r.best));
   const risk = s.wish.cur > 0 && !s.wish.today;
   return h('div', { class: 'card' }, cardHead('flame', 'Deine Serien'),
-    h('div', { class: 'streaks' }, pill('utensils', 'Tage gewünscht', s.wish), pill('check-circle', 'Tage Aufgaben', s.tasks), pill('heart', 'Tage zusammen gegessen', s.eat)),
+    h('div', { class: 'streaks' }, pill('utensils', 'Tage gewünscht', s.wish), pill('check-circle', 'Tage Aufgaben', s.tasks), pill('heart', 'Tage zusammen', s.eat)),
     risk ? h('div', { class: 'banner', style: 'margin:10px 0 0' }, icon('flame', 18), h('div', { class: 'grow' }, 'Deine Wunsch-Serie (' + s.wish.cur + ' Tage) reißt heute ab!'),
       h('button', { class: 'btn primary sm', onclick: () => orderSheet() }, 'Wünschen')) : null,
     !s.wish.cur && !s.tasks.cur ? h('div', { class: 'meta', style: 'margin-top:8px' }, 'Wünsch dir jeden Tag etwas oder erledige eine Aufgabe, um eine Serie zu starten 🔥') : null,
-    h('div', { class: 'meta', style: 'margin-top:8px' }, 'Rekorde: ' + s.wish.best + ' · ' + s.tasks.best + ' · ' + s.eat.best + ' Tage'));
+    null);
 }
 
 // ---------- Monats-Rückblick ----------
@@ -2309,7 +2396,7 @@ function viewTasks(){
   const open = list.filter(t => !t.done).sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
   const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
   const chip = (v, l, ic) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, ic ? icon(ic, 15) : null, l);
-  return h('div', {}, pushBanner(),
+  return h('div', {},
     h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), cats.map(c => chip(c, c, catIcon(c)))),
     open.length ? open.map(t => taskRow(t)) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
     done.length ? [
@@ -2539,6 +2626,7 @@ function settingsSheet(){
       field('Hintergrund', bg),
       field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
     group('Daten & App',
+      h('button', { class: 'btn ghost block', style: 'background:var(--card);margin-top:8px', onclick: () => { close(); setTab(HOME); setTimeout(startTour, 350); } }, icon('sparkles', 18), 'App-Tour nochmal ansehen'),
       h('div', { class: 'note', style: 'margin:0' }, 'Speichert alle Wünsche, Bewertungen, Rezepte, Aufgaben und den Vorrat als Datei.',
         h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: backup }, icon('download', 18), 'Backup herunterladen')),
       h('div', { class: 'note' }, 'iPhone: In Safari auf „Teilen“ → „Zum Home-Bildschirm“.\nAndroid: In Chrome auf ⋮ → „App installieren“.'),

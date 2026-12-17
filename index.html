@@ -262,6 +262,15 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .switch:checked::after{transform:translateX(18px)}
 .sw.pick{position:relative;overflow:hidden;display:inline-block;cursor:pointer}
 .sw.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
+.streaks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.streak{background:var(--bg);border-radius:calc(14px*var(--rk,1));padding:10px 4px;text-align:center}
+.streak .sn{font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted)}
+.streak .sn .ico{stroke:var(--line)}
+.streak.on .sn{color:var(--ink)}.streak.on .sn .ico{stroke:#f76707;fill:#ffa94d}
+.streak.risk .sn .ico{stroke:#f76707;opacity:.55}
+.streak .sl{font-size:11.5px;color:var(--muted);margin-top:2px}
+.mline{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mline>.ico{color:var(--accent)}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 .anim .card,.anim .item,.anim .task,.anim .mini,.anim .dish,.anim .swipe,.anim .tile{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
@@ -281,7 +290,7 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '5.0';
+const APP_VERSION = '6.0';
 // =============================
 
 const app = document.getElementById('app');
@@ -730,10 +739,12 @@ const TABS = [
 function tabFromHash(hs){
   if (hs === 'plan'){ state.tab = 'essen'; state.essenView = 'woche'; return true; }
   if (hs === 'statistik'){ state.tab = 'essen'; state.essenView = 'statistik'; return true; }
+  if (hs === 'monat'){ state.tab = 'essen'; state.essenView = 'statistik'; state.monthOffset = new Date().getDate() <= 7 ? -1 : 0; return true; }
   if (TABS.some(t => t.k === hs)){ state.tab = hs; return true; }
   return false;
 }
 tabFromHash(location.hash.slice(1));
+window.addEventListener('hashchange', () => { if (state.ready && tabFromHash(location.hash.slice(1))){ render(); window.scrollTo(0, 0); syncTrap(); } });
 let lastVK = '';
 function setTab(k){
   state.tab = k;
@@ -1099,6 +1110,7 @@ function viewToday(){
       todays.length ? todays.map(planLine) : [h('div', { class: 'meta', style: 'margin:2px 0 8px' }, 'Noch nichts geplant.'),
         h('div', { class: 'btnrow' }, h('button', { class: 'btn ghost', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad'),
           h('button', { class: 'btn ghost', onclick: () => orderSheet({ wish_date: t }) }, icon('plus', 18), 'Wunsch'))]),
+    streakCard(),
     forMe.length ? [h('div', { class: 'section' }, icon('bell', 15), 'Wünsche an dich'), forMe.map(orderCard)] : null,
     answers.length ? [h('div', { class: 'section' }, icon('message', 15), 'Antwort auf deine Wünsche'), answers.map(orderCard)] : null,
     goalsCard(),
@@ -1455,7 +1467,7 @@ function viewStats(){
   const used = state.plog.filter(l => l.action === 'verbraucht').length;
   const fav = id => { const c = {}; state.orders.filter(o => o.created_by === id).forEach(o => { c[o.dish] = (c[o.dish] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]; };
   if (!done.length && !state.ratings.length && !state.plog.length) return h('div', {}, empty('chart', 'Noch keine Statistik', 'Sobald ihr ein paar Gerichte gegessen und bewertet habt, siehst du hier eure Lieblinge.'), badgesCard());
-  return h('div', {}, weekCard(),
+  return h('div', {}, monthCard(), weekCard(),
     h('div', { class: 'tiles' },
       h('div', { class: 'tile' }, h('b', {}, done.length), h('span', {}, 'Gerichte gesamt')),
       h('div', { class: 'tile' }, h('b', {}, thisMonth), h('span', {}, 'diesen Monat')),
@@ -1515,6 +1527,7 @@ function achievements(){
       d.setMonth(d.getMonth() + 1);
     }
   }
+  const sk = streaks(mine);
   const go = { wish: () => orderSheet(), wheel: wheelSheet, rate: () => setTab('heute'), tasks: () => setTab('aufgaben'), scan: startScan, menu: () => setTab('karte'), plan: () => { state.essenView = 'woche'; setTab('essen'); } };
   const list = [
     ['du', 'utensils', 'Wunschkonzert', 'Wünsche abgegeben', myOrders.length, [1, 5, 10, 25, 50, 100], go.wish],
@@ -1540,7 +1553,10 @@ function achievements(){
     ['wir', 'calendar', 'Wochenplaner', 'Tage am Stück ein Gericht geplant', streak, [3, 7, 14, 30, 60], go.plan],
     ['wir', 'book', 'Speisekarte', 'Gerichte auf der Karte', state.menu.length, [5, 10, 25, 50, 100], go.menu],
     ['wir', 'list', 'Rezeptbuch', 'Gerichte mit Kochanleitung', state.menu.filter(m => Array.isArray(m.steps) && m.steps.length).length, [1, 5, 10, 25, 50], go.menu],
-    ['wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, [1, 3, 6, 12, 24], null]
+    ['wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, [1, 3, 6, 12, 24], null],
+    ['du', 'flame', 'Serien-Star', 'Tage Wunsch-Serie (Rekord)', sk.wish.best, [3, 7, 14, 30, 60, 100], go.wish],
+    ['du', 'flame', 'Dranbleiber:in', 'Tage Aufgaben-Serie (Rekord)', sk.tasks.best, [3, 7, 14, 30, 60], go.tasks],
+    ['wir', 'heart', 'Stammgäste', 'Tage am Stück zusammen gegessen', sk.eat.best, [3, 7, 14, 30, 60], null]
   ];
   return list.map(([sec, i, t, unit, v, steps, fn], k) => {
     const lv = steps.filter(x => v >= x).length;
@@ -1609,6 +1625,113 @@ function weekCard(){
     h('div', { class: 'tiles', style: 'margin:4px 0 0;grid-template-columns:repeat(4,1fr)' },
       [[food.length, 'gegessen'], [rs.length ? fmtAvg(avgOf(rs)) : '–', 'Ø Sterne'], [tasks, 'Aufgaben'], [waste, 'weggeworfen']].map(([v, l]) =>
         h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg);padding:8px 4px' }, h('b', { style: 'font-size:19px' }, String(v)), h('span', {}, l)))));
+}
+
+// ---------- Serien (Streaks) ----------
+function runInfo(daySet){
+  const t = todayStr(), y = ymd(addDays(today0(), -1));
+  const has = d => daySet.has(d);
+  let cur = 0, start = has(t) ? t : has(y) ? y : null;
+  if (start){ let d = parseD(start); while (has(ymd(d))){ cur++; d = addDays(d, -1); } }
+  const days = [...daySet].sort(); let best = 0, run = 0, prev = null;
+  for (const d of days){ run = prev && dayDiff(d) - dayDiff(prev) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; }
+  return { cur, best, today: has(t) };
+}
+function streaks(uid = me()){
+  return {
+    wish: runInfo(new Set(state.orders.filter(o => o.created_by === uid).map(o => localDay(o.created_at)))),
+    tasks: runInfo(new Set(state.act.filter(a => a.user_id === uid && a.kind === 'task_done').map(a => localDay(a.created_at)))),
+    eat: runInfo(new Set(state.orders.filter(o => o.status === 'fertig' && o.finished_at).map(o => localDay(o.finished_at))))
+  };
+}
+function streakCard(){
+  const s = streaks();
+  const pill = (ic, label, r) => h('div', { class: 'streak' + (r.today ? ' on' : r.cur ? ' risk' : '') },
+    h('div', { class: 'sn' }, icon('flame', 18), String(r.cur)), h('div', { class: 'sl' }, label));
+  const risk = s.wish.cur > 0 && !s.wish.today;
+  return h('div', { class: 'card' }, cardHead('flame', 'Deine Serien'),
+    h('div', { class: 'streaks' }, pill('utensils', 'Tage gewünscht', s.wish), pill('check-circle', 'Tage Aufgaben', s.tasks), pill('heart', 'Tage zusammen gegessen', s.eat)),
+    risk ? h('div', { class: 'banner', style: 'margin:10px 0 0' }, icon('flame', 18), h('div', { class: 'grow' }, 'Deine Wunsch-Serie (' + s.wish.cur + ' Tage) reißt heute ab!'),
+      h('button', { class: 'btn primary sm', onclick: () => orderSheet() }, 'Wünschen')) : null,
+    !s.wish.cur && !s.tasks.cur ? h('div', { class: 'meta', style: 'margin-top:8px' }, 'Wünsch dir jeden Tag etwas oder erledige eine Aufgabe, um eine Serie zu starten 🔥') : null,
+    h('div', { class: 'meta', style: 'margin-top:8px' }, 'Rekorde: ' + s.wish.best + ' · ' + s.tasks.best + ' · ' + s.eat.best + ' Tage'));
+}
+
+// ---------- Monats-Rückblick ----------
+const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+function monthData(off){
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + off);
+  const key = ymd(d).slice(0, 7), label = MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  const inM = iso => iso && localDay(iso).slice(0, 7) === key;
+  const food = state.orders.filter(o => o.status === 'fertig' && inM(o.finished_at || o.created_at));
+  const allDone = state.orders.filter(o => o.status === 'fertig').sort((a, b) => (a.finished_at || a.created_at).localeCompare(b.finished_at || b.created_at));
+  const firstOf = {}; allDone.forEach(o => { const k = o.dish.toLowerCase(); if (!firstOf[k]) firstOf[k] = o; });
+  const fresh = food.filter(o => firstOf[o.dish.toLowerCase()] === o).length;
+  const cnt = {}; food.forEach(o => { cnt[o.dish] = (cnt[o.dish] || 0) + 1; });
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  const rated = food.filter(revealed).map(o => [o.dish, avgOf(ratingsOf(o))]).sort((a, b) => b[1] - a[1]);
+  const rs = state.ratings.filter(r => food.some(o => o.id === r.order_id && revealed(o)));
+  const people = state.profiles.map(p => ({ p, wishes: state.orders.filter(o => o.created_by === p.id && inM(o.created_at)).length,
+    cooked: food.filter(o => o.cooked_by === p.id).length, tasks: state.act.filter(a => a.user_id === p.id && a.kind === 'task_done' && inM(a.created_at)).length }));
+  const waste = state.plog.filter(l => l.action === 'weggeworfen' && inM(l.created_at)).length;
+  const used = state.plog.filter(l => l.action === 'verbraucht' && inM(l.created_at)).length;
+  return { key, label, food: food.length, fresh, top, best: rated[0], avg: avgOf(rs), people, waste, used,
+    tasks: people.reduce((s, x) => s + x.tasks, 0) };
+}
+function monthCard(){
+  if (state.monthOffset == null) state.monthOffset = new Date().getDate() <= 7 ? -1 : 0;
+  const off = state.monthOffset, m = monthData(off);
+  const tile = (v, l) => h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg);padding:8px 4px' }, h('b', { style: 'font-size:19px' }, String(v)), h('span', {}, l));
+  const line = (ic, label, val) => h('div', { class: 'mline' }, icon(ic, 16), h('span', { class: 'grow' }, label), h('b', {}, val));
+  return h('div', { class: 'card', id: 'monat' },
+    h('div', { class: 'weeknav', style: 'margin-bottom:6px' },
+      h('button', { class: 'btn', style: 'box-shadow:none;background:var(--bg)', 'aria-label': 'Vorheriger Monat', onclick: () => { state.monthOffset--; render(); } }, icon('chev-left', 18)),
+      h('div', { class: 'grow', style: 'text-align:center' }, h('div', { class: 'meta', style: 'justify-content:center' }, 'Monats-Rückblick'), h('b', { style: 'font-size:17px' }, m.label)),
+      h('button', { class: 'btn', style: 'box-shadow:none;background:var(--bg)', 'aria-label': 'Nächster Monat', disabled: off >= 0 ? true : null, onclick: () => { state.monthOffset++; render(); } }, icon('chev-right', 18))),
+    h('div', { class: 'tiles', style: 'margin:4px 0 6px;grid-template-columns:repeat(4,1fr)' },
+      tile(m.food, 'Gerichte'), tile(m.fresh, 'neu probiert'), tile(m.avg ? fmtAvg(m.avg) : '–', 'Ø Sterne'), tile(m.tasks, 'Aufgaben')),
+    line('trophy', 'Lieblingsgericht', m.top ? m.top[0] + ' (' + m.top[1] + '×)' : '–'),
+    line('star', 'Bestbewertet', m.best ? m.best[0] + ' (' + fmtAvg(m.best[1]) + ')' : '–'),
+    m.people.map(x => h('div', { class: 'mline' }, avatar(x.p.id, 18), h('span', { class: 'grow' }, x.p.name),
+      h('span', { class: 'meta', style: 'margin:0' }, x.wishes + ' Wünsche · ' + x.cooked + '× gekocht · ' + x.tasks + ' Aufgaben'))),
+    line('trash', 'Weggeworfen / aufgebraucht', m.waste + ' / ' + m.used),
+    h('button', { class: 'btn ghost block', onclick: () => shareMonth(m) }, icon('share', 18), 'Als Bild teilen'));
+}
+async function shareMonth(m){
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e85d3f';
+  const base = safeColor(acc) || '#e85d3f';
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, base); g.addColorStop(1, hexMix(base, '#000000', 0.45));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const F = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  x.font = '600 44px ' + F; x.globalAlpha = .85; x.fillText('Wir zwei · Rückblick', W / 2, 130); x.globalAlpha = 1;
+  x.font = '800 96px ' + F; x.fillText(m.label, W / 2, 245);
+  const tiles = [[m.food, 'Gerichte'], [m.fresh, 'neu probiert'], [m.avg ? fmtAvg(m.avg) : '–', 'Ø Sterne'], [m.tasks, 'Aufgaben']];
+  tiles.forEach(([v, l], i) => {
+    const cx = 75 + (i % 2) * 480, cy = 320 + Math.floor(i / 2) * 230;
+    x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.roundRect(cx, cy, 450, 200, 36); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 92px ' + F; x.fillText(String(v), cx + 225, cy + 115);
+    x.font = '500 38px ' + F; x.globalAlpha = .9; x.fillText(l, cx + 225, cy + 168); x.globalAlpha = 1;
+  });
+  x.textAlign = 'left';
+  const rows = [['🏆 Lieblingsgericht', m.top ? m.top[0] + ' (' + m.top[1] + '×)' : '–'], ['⭐ Bestbewertet', m.best ? m.best[0] + ' (' + fmtAvg(m.best[1]) + ')' : '–'],
+    ...m.people.map(p => ['👩‍🍳 ' + p.p.name, p.cooked + '× gekocht · ' + p.wishes + ' Wünsche']), ['🌱 Weggeworfen', String(m.waste)]];
+  let y = 820;
+  const step = Math.min(110, 470 / Math.max(1, rows.length - 1));
+  rows.forEach(([a, b]) => {
+    x.font = '500 34px ' + F; x.globalAlpha = .85; x.fillText(a, 90, y); x.globalAlpha = 1;
+    x.font = '700 42px ' + F; const t = b.length > 36 ? b.slice(0, 35) + '…' : b; x.fillText(t, 90, y + 50); y += step;
+  });
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const fname = 'wir-zwei-' + m.key + '.png';
+  try {
+    const file = new File([blob], fname, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], title: 'Unser ' + m.label }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = h('a', { href: URL.createObjectURL(blob), download: fname }); document.body.append(a); a.click(); a.remove();
+  toast('Bild gespeichert');
 }
 
 // ---------- Lieblings-Kombis ----------
@@ -2273,11 +2396,13 @@ function settingsSheet(){
         toggle('order', 'Neue Bestellungen & Antworten'), toggle('status', 'Essens-Status (angenommen, kocht, fertig)'),
         toggle('task', 'Neue Aufgaben für mich'), toggle('remind', 'Aufgaben-Erinnerungen mit Uhrzeit'),
         toggle('daily', 'Morgen-Übersicht'), toggle('pantry', 'Vorrat läuft bald ab'),
-        toggle('rating', 'Bewertungen (Erinnerung & aufgedeckt)'), toggle('weekly', 'Wochenrückblick'), toggle('birthday', 'Geburtstage'),
+        toggle('rating', 'Bewertungen (Erinnerung & aufgedeckt)'), toggle('streak', 'Serie reißt ab (abends)'),
+        toggle('weekly', 'Wochenrückblick'), toggle('monthly', 'Monats-Rückblick'), toggle('birthday', 'Geburtstage'),
         quietT, quietBox),
       h('div', { class: 'swlist', style: 'margin-top:10px' },
         h('div', { class: 'swrow' }, h('span', { class: 'grow' }, 'Morgen-Übersicht um'), timeIn('daily_time', '08:00')),
         h('div', { class: 'swrow' }, h('span', { class: 'grow' }, 'Bewertungs-Erinnerung um'), timeIn('rating_time', '20:30')),
+        h('div', { class: 'swrow' }, h('span', { class: 'grow' }, 'Serien-Erinnerung um'), timeIn('streak_time', '19:00')),
         h('div', { class: 'swrow' }, h('span', { class: 'grow' }, 'Wochenrückblick um'), timeIn('weekly_time', '18:00')),
         h('div', { style: 'padding:4px 0 2px' }, h('div', { class: 'meta' }, 'Wochenrückblick am'), wday))),
     group('Profil',

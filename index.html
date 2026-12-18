@@ -358,6 +358,55 @@ details.help[open] .chev{transform:rotate(90deg)}
 .task.justdone .title{text-decoration:line-through;opacity:.6;transition:opacity .3s}
 .task.donetoday .title{opacity:.55}
 .okc{color:var(--ok)!important;font-weight:600}
+.cathead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;margin:6px 0 0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);font-weight:650;font-size:15.5px;color:var(--ink)}
+.cathead .cemo{font-size:19px;width:24px;text-align:center}
+.cathead .ccount{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:10px;padding:2px 9px;font-weight:650}
+.cathead .chev{color:var(--muted);transition:transform .2s}
+.cathead.open .chev{transform:rotate(90deg)}
+.cathead.open{border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.wdot{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:#fff;background:var(--warn,#f59e0b);border-radius:10px;padding:1px 7px}
+.wdot.red{background:var(--late)}
+.catbody{padding:6px 0 4px 10px;border-left:3px solid color-mix(in srgb,var(--accent) 35%,transparent);margin:2px 0 4px 8px}
+.qtytap{font:inherit;color:inherit;padding:1px 8px;margin:-1px -2px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.qtytap.on{background:var(--accent);color:#fff}
+.tgroup{display:flex;align-items:center;gap:6px;margin:16px 2px 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tgroup span{margin-left:auto;font-weight:650;background:var(--card);border-radius:10px;padding:1px 8px;letter-spacing:0}
+.tgroup.over{color:var(--late)}
+.prio{color:var(--late)!important;font-weight:700}
+.tag[style*="--tc"]{color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,transparent)}
+.mrow{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:12px;background:var(--card);margin-bottom:6px}
+.mrow.faded{opacity:.5}
+.mrow .lead{width:30px;display:grid;place-items:center;font-size:20px;color:var(--accent)}
+.mrow .title{font-weight:650}
+.mrow .meta{margin:2px 0 0}
+.mbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--ink);flex:none}
+.mbtn[disabled]{opacity:.3}
+.cdot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.icopick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.icopick button{aspect-ratio:1;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+.icopick button.on{background:var(--accent);color:#fff}
+.colpick{display:flex;flex-wrap:wrap;gap:10px}
+.colpick button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
+.colpick button.on{border-color:var(--ink)}
+.amtrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:10px}
+.amtrow b{min-width:34px;text-align:center;font-size:17px}
+.seglite{display:flex;gap:4px}
+.seglite button{padding:6px 9px;border-radius:9px;font-size:12.5px;font-weight:650;background:var(--bg);color:var(--muted)}
+.seglite button.on{color:#fff;background:var(--accent)}
+.seglite button.on.l-wenig{background:var(--warn,#f59e0b)}
+.seglite button.on.l-leer{background:var(--late)}
+.dtags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.dtags span{font-size:11px;font-weight:650;padding:2px 7px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.chip.sm{padding:5px 10px;font-size:12.5px}
+.stack{display:flex;flex-direction:column;gap:6px}
+.range{width:100%;accent-color:var(--accent);margin:12px 0}
+.splitlbl{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.splitlbl span{display:inline-flex;align-items:center;gap:6px}
+.clhead{display:flex;align-items:center;gap:10px;margin:4px 2px 6px}
+.clhead b{font-size:16.5px}
+.clv{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:3px 9px;white-space:nowrap}
+.clist{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.4}
+.clist li::marker{color:var(--accent)}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -392,7 +441,7 @@ details.help[open] .chev{transform:rotate(90deg)}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '10.2';
+const APP_VERSION = '1.1';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -452,6 +501,14 @@ const ICONS = {
   sparkles: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
   message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  'chev-up': '<path d="m18 15-6-6-6 6"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+  volume: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/>',
   paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
   wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
@@ -507,14 +564,17 @@ const norm = str => String(str || '').toLowerCase().normalize('NFKD').replace(/[
 const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
 const safeImg = u => /^https:\/\//.test(u || '') ? u : null;
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : null);
-const vibe = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+const vibe = ms => { try { if (navigator.vibrate && local('vibe', true)) navigator.vibrate(ms); } catch (e) {} };
 function dayLabel(str){
   if (!str) return '';
   const diff = dayDiff(str), d = parseD(str);
   if (diff === 0) return 'Heute';
   if (diff === 1) return 'Morgen';
   if (diff === -1) return 'Gestern';
-  if (diff > 1 && diff < 7) return d.toLocaleDateString('de-DE', { weekday: 'long' });
+  if (local('reldates', true)){
+    if (diff > 1 && diff <= 30) return 'in ' + diff + ' Tagen';
+    if (diff < -1 && diff >= -30) return 'vor ' + (-diff) + ' Tagen';
+  } else if (diff > 1 && diff < 7) return d.toLocaleDateString('de-DE', { weekday: 'long' });
   return fmtShort(d);
 }
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -609,6 +669,7 @@ function splitLines(text){
   return text.split(/\r?\n|,(?=\s)/).map(x => x.replace(/^\s*(?:[-*•·▢☐□]|\[\s?[xX]?\s?\]|\d+[.)])\s+/, '').trim()).filter(Boolean);
 }
 function confetti(n = 130){
+  sound('party');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dpr = window.devicePixelRatio || 1;
   const c = h('canvas', { class: 'confetti' }); document.body.append(c);
@@ -818,15 +879,15 @@ const statusOf = o => o.status === 'abgelehnt' ? REJECTED : (STATUS.find(x => x.
 const REPEAT = { none: 'Nie', daily: 'Täglich', every2: 'Alle 2 Tage', weekly: 'Wöchentlich', weekdays: 'Wochentage', monthly: 'Monatlich' };
 const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const CATS = [['Haushalt', 'home'], ['Einkauf', 'cart'], ['Tiere', 'paw'], ['Date-Ideen', 'heart'], ['Sonstiges', 'tag']];
-const catIcon = c => (CATS.find(x => x[0] === c) || [0, 'tag'])[1];
+const catIcon = c => (tcat(c) || { icon: 'tag' }).icon;
 const DISH_EMOJIS = ['🍝','🍕','🍔','🌮','🍣','🍜','🥗','🍲','🥘','🍛','🥩','🍗','🐟','🥞','🥪','🍳','🌯','🥟','🍰','🍦','🥐','🍿','🥙','🍱'];
 const UNITS = ['Stk', 'g', 'kg', 'ml', 'l', 'Pck', 'Dose', 'Fl', 'Glas'];
 const COUNT_UNITS = ['Stk', 'Pck', 'Dose', 'Fl', 'Glas'];
 const LEVELS = { voll: 'Voll', wenig: 'Wenig', leer: 'Leer' };
 const NEXT_LEVEL = { voll: 'wenig', wenig: 'leer', leer: 'voll' };
-const LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorratsschrank', 'archive'], ['Küche', 'utensils'], ['Abstellkammer', 'package'], ['Bad', 'droplet'], ['Sonstiges', 'tag']];
+const DEF_LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorratsschrank', 'archive'], ['Küche', 'utensils'], ['Abstellkammer', 'package'], ['Bad', 'droplet'], ['Sonstiges', 'tag']];
 const CAT_NAMES = () => CATEGORIES.map(c => c[0]).concat(['Sonstiges']);
-const locIcon = l => (LOCS.find(x => x[0] === l) || [0, 'package'])[1];
+const locIcon = l => (LOCS_().find(x => x[0] === l) || [0, 'package'])[1];
 const CATEGORIES = [
   ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', 'tk', 'eis', 'pizza', 'eiscreme', 'speiseeis', 'gefroren', 'pommes', 'kroketten', 'fischstäbchen', 'tiefkühlpizza', 'rahmspinat', 'frozen', 'tiefkühlprodukte']],
   ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'eier', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'kefir', 'buttermilch', 'frischkäse', 'mascarpone', 'ricotta', 'halloumi', 'gouda', 'emmentaler', 'parmesan', 'camembert', 'margarine', 'milchprodukte', 'dairies', 'milchreis']],
@@ -864,17 +925,21 @@ function bestMatch(list, keysOf, text, min = 1, modOf = () => false, capOf = () 
   return best;
 }
 function categoryOf(name, extra){
+  const pc = pantryCats(), hidden = new Set(pc.filter(c => c.hidden).map(c => c.id));
+  const kwc = pc.filter(c => !c.hidden && Array.isArray(c.kw) && c.kw.length);
+  if (kwc.length){ const m = bestMatch(kwc, x => x.kw, name); if (m) return m.id; }
+  if (hidden.size){ const c = bestMatch(CATEGORIES.filter(x => !hidden.has(x[0])), x => x[2], name) || bestMatch(CATEGORIES.filter(x => !hidden.has(x[0])), x => x[2], extra); return c ? c[0] : 'Sonstiges'; }
   const c = bestMatch(CATEGORIES, x => x[2], name) || bestMatch(CATEGORIES, x => x[2], extra);
   return c ? c[0] : 'Sonstiges';
 }
 // Kategorie eines Vorrats-Eintrags: eigene Wahl > nur für Tiere > Erkennung
 function categoryFor(p){
-  if (p.category) return p.category;
+  if (p.category && pcat(p.category) && !pcat(p.category).hidden) return p.category;
   const fw = forWhom(p);
-  if (!fw.includes('menschen') || petFor(p.name)) return 'Tierbedarf';
+  if ((!fw.includes('menschen') || petFor(p.name)) && !(pcat('Tierbedarf') || {}).hidden) return 'Tierbedarf';
   return categoryOf(p.name);
 }
-const catDefaultLoc = c => (CATEGORIES.find(x => x[0] === c) || [])[1] || null;
+const catDefaultLoc = c => { const x = pcat(c); const l = x ? x.loc : null; return l && LOCS_().some(y => y[0] === l) ? l : null; };
 // open = Richtwert in Tagen nach dem Öffnen · mod = darf als Wort-Vorderteil zählen (Hähnchen-brustfilet) · useBy = Verbrauchsdatum
 const SHELF = [
   // Tiefkühl & Fertiges zuerst (sonst wird „Chicken Nuggets“ zu rohem Geflügel)
@@ -965,13 +1030,13 @@ function expiryLabel(e){
   if (d < 7) return 'noch ' + d + ' Tage';
   return 'bis ' + fmtDate(e);
 }
-const expiryClass = e => { const d = dayDiff(e); return d <= 1 ? 'late' : d <= 3 ? 'warnc' : ''; };
+const expiryClass = e => { const d = dayDiff(e); return d <= 1 ? 'late' : d <= (Number(cfg('expiry_days', 3)) || 3) ? 'warnc' : ''; };
 const fmtQty = p => p.qty == null ? '' : String(Number(p.qty)).replace('.', ',') + (p.unit ? ' ' + p.unit : '');
 
 // ---------- Zustand ----------
 const state = { user: null, ready: false, tab: HOME, essenView: 'wuensche', taskFilter: 'alle', showDone: false, weekOffset: 0,
   pantryQuery: '', loc: 'alle', pushState: null, bannerHidden: false,
-  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], trash: [], sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
 const TABS = [
   { k: 'heute',    l: 'Heute',    i: 'sun',          t: 'Heute' },
   { k: 'essen',    l: 'Essen',    i: 'utensils',     t: 'Essen' },
@@ -1017,9 +1082,10 @@ const LOAD = {
   feedings:   () => sb.from('feedings').select('*').gte('day', ymd(addDays(new Date(), -40))),
   expenses:   () => sb.from('expenses').select('*').order('day', { ascending: false }).limit(3000),
   contracts:  () => sb.from('contracts').select('*').order('created_at'),
-  trash:      () => sb.from('trash').select('*').order('created_at', { ascending: false }).limit(300)
+  trash:      () => sb.from('trash').select('*').order('created_at', { ascending: false }).limit(300),
+  app_settings: () => sb.from('app_settings').select('*')
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash' };
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows' };
 const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
 const cacheKey = () => 'wz-data-' + me();
 let saveTimer;
@@ -1040,7 +1106,7 @@ async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
   let failed = false, net = false;
   res.forEach((r, i) => {
-    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (tables[i] !== 'trash') toast('Fehler beim Laden: ' + r.error.message); }
+    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
     else state[KEY[tables[i]]] = r.data || [];
   });
   state.offline = net;
@@ -1269,7 +1335,7 @@ async function boot(){
     return renderNameSetup();
   }
   state.ready = true;
-  if (!window.__pull){ window.__pull = 1; setupPull(); setTimeout(purgeTrash, 4000); }
+  if (!window.__pull){ window.__pull = 1; setupPull(); setTimeout(purgeTrash, 4000); setTimeout(ensureFixedCosts, 3000); }
   subscribe();
   render();
   checkUpdate();
@@ -1520,6 +1586,7 @@ function orderSheet(pre = {}, existing = null){
   const date = h('input', { type: 'date', value: o.wish_date || '' });
   const dq = (l, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { date.value = fn(); } }, l);
   const note = h('textarea', { rows: 2, placeholder: 'Extrawünsche? z. B. extra Käse 🧀', value: o.note || '' });
+  const tpl = wishTemplates(note);
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     const name = dish.value.trim(); if (!name) return dish.focus();
     const match = menuId || (state.menu.find(m => m.name.toLowerCase() === name.toLowerCase()) || {}).id || null;
@@ -1535,7 +1602,7 @@ function orderSheet(pre = {}, existing = null){
   const close = openSheet(title, [
     field('Gericht', dish, quick),
     field('Wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('Egal', () => ''))),
-    field('Notiz', note), save, del]);
+    field('Notiz', note, tpl), save, del]);
 }
 
 // ---------- Rezepte, Zutaten-Check, Kochmodus ----------
@@ -1605,6 +1672,7 @@ function cookSheet(m){
   const ings = Array.isArray(m.ingredients) ? m.ingredients : [];
   if (!steps.length){ toast('Noch keine Kochanleitung – trag sie beim Gericht ein'); menuSheet(m); return; }
   let i = ings.length ? -1 : 0, wake = null;
+  const base = Number(m.servings) || 2; let pers = base;
   try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); } catch (e) {}
   const body = h('div', { class: 'cook' });
   const prev = h('button', { class: 'btn ghost', style: 'flex:1', onclick: () => { i--; draw(); } }, icon('chev-left', 18), 'Zurück');
@@ -1613,7 +1681,9 @@ function cookSheet(m){
   const draw = () => {
     bar.replaceChildren(...steps.map((_, k) => h('i', { class: k <= i ? 'on' : '' })));
     if (i < 0) body.replaceChildren(h('div', { class: 'stepn' }, 'Zutaten bereitlegen'),
-      h('div', { style: 'margin-top:8px' }, ings.map(x => { const st = ingStatus(x).st; return h('div', { class: 'ing' }, icon(st === 'da' || st === 'knapp' ? 'check-circle' : 'x-circle', 19, st === 'da' || st === 'knapp' ? 'ok' : 'no'), h('span', { class: 'grow' }, x)); })));
+      h('div', { class: 'amtrow', style: 'margin-top:10px' }, h('span', { class: 'grow' }, icon('users', 16), ' Für ', h('b', {}, String(pers)), pers === 1 ? ' Person' : ' Personen'),
+        h('button', { class: 'qbtn', onclick: () => { if (pers > 1){ pers--; draw(); } } }, '−'), h('button', { class: 'qbtn', onclick: () => { if (pers < 12){ pers++; draw(); } } }, '+')),
+      h('div', { style: 'margin-top:8px' }, ings.map(x => { const st = ingStatus(x).st; return h('div', { class: 'ing' }, icon(st === 'da' || st === 'knapp' ? 'check-circle' : 'x-circle', 19, st === 'da' || st === 'knapp' ? 'ok' : 'no'), h('span', { class: 'grow' }, scaleIng(x, pers / base))); })));
     else body.replaceChildren(h('div', { class: 'stepn' }, 'Schritt ' + (i + 1) + ' von ' + steps.length), h('div', { class: 'stept' }, steps[i]));
     prev.disabled = i <= (ings.length ? -1 : 0);
     next.replaceChildren(i < 0 ? 'Los geht’s' : i >= steps.length - 1 ? 'Fertig!' : 'Weiter', icon(i >= steps.length - 1 ? 'check' : 'chev-right', 18));
@@ -1762,6 +1832,7 @@ function startTour(){
   draw();
 }
 function maybeTour(){
+  maybeChangelog();
   let seen = false; try { seen = !!localStorage.getItem('wz-tour-' + me()); } catch (e) {}
   if (!seen && !sheetStack.length) setTimeout(() => { if (state.tab === HOME && !document.querySelector('.tour')) startTour(); }, 800);
 }
@@ -2097,6 +2168,8 @@ const fedRow = (p, slot) => state.feedings.find(f => f.pet_id === p.id && f.slot
 const curSlot = () => { const hr = new Date().getHours(); return hr < 11 ? 'morgens' : hr < 16 ? 'mittags' : 'abends'; };
 async function toggleFeed(p, slot){
   const f = fedRow(p, slot);
+  if (f && f.pantry_id){ await unFeed(p, slot, f); return; }
+  if (!f && isCat(p) && !state._groupFeed){ feedPicker([p], slot); return; }
   if (f){
     state.feedings = state.feedings.filter(x => x !== f); render();
     if (await run(sb.from('feedings').delete().eq('id', f.id))) toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen', async () => {
@@ -2105,18 +2178,21 @@ async function toggleFeed(p, slot){
     const row = { pet_id: p.id, slot, day: todayStr(), user_id: me() }; const id = uuid(); if (id) row.id = id;
     state.feedings.push(Object.assign({ created_at: nowIso() }, row)); render(); vibe(15);
     if (await run(sb.from('feedings').insert(row))){ logAct('feed');
+      if (!state._groupFeed && p.kind === 'kaninchen') rabbitCheck();
       if (!state._groupFeed) toast(p.name + ' gefüttert ' + petEmoji(p), async () => { if (await run(sb.from('feedings').delete().eq('pet_id', p.id).eq('slot', slot).eq('day', row.day))) reload('feedings'); }); }
   }
   reload('feedings');
 }
 async function feedGroup(ps, slot){
   const todo = ps.filter(p => (p.feed_times || []).includes(slot) && !fedRow(p, slot));
+  if (todo.length && todo.every(isCat)){ feedPicker(todo, slot); return; }
   state._groupFeed = true;
   for (const p of todo) await toggleFeed(p, slot);
   state._groupFeed = false;
   if (todo.length) toast(todo.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(todo[0]), async () => {
     for (const p of todo) await sb.from('feedings').delete().eq('pet_id', p.id).eq('slot', slot).eq('day', todayStr());
     reload('feedings'); });
+  if (todo.some(p => p.kind === 'kaninchen')) rabbitCheck();
 }
 function feedCard(){
   if (!state.pets.length) return null;
@@ -2130,7 +2206,8 @@ function feedCard(){
       return h('div', { class: 'feedgrp' },
         h('div', { class: 'feedhead' }, h('span', {}, PET_KIND[k][1] + ' ' + PET_KIND[k][2]),
           open ? h('button', { class: 'btn sm ghost', onclick: () => feedGroup(ps, cs) }, icon('check', 14), 'Alle ' + SLOT_L[cs].toLowerCase()) : null),
-        ps.map(p => h('div', { class: 'feedrow' }, petAvatar(p, 30), h('span', { class: 'grow', style: 'font-weight:600' }, p.name),
+        ps.map(p => h('div', { class: 'feedrow' }, petAvatar(p, 30), h('span', { class: 'grow', style: 'font-weight:600' }, p.name,
+            (p.feed_plan || {})[cs] ? h('div', { class: 'meta', style: 'margin:0;font-weight:500' }, p.feed_plan[cs]) : null),
           ['morgens', 'mittags', 'abends'].filter(s => (p.feed_times || []).includes(s)).map(s => {
             const f = fedRow(p, s);
             return h('button', { class: 'feedchip' + (f ? ' on' : ''), onclick: () => toggleFeed(p, s) },
@@ -2162,6 +2239,10 @@ function petSheet(existing = null){
   const color = h('input', { placeholder: 'z. B. grau-weiß gefleckt', value: p.color || '' });
   const bday = h('input', { type: 'date', value: p.birthday || '' });
   const times = multiChip([{ v: 'morgens', l: 'Morgens' }, { v: 'mittags', l: 'Mittags' }, { v: 'abends', l: 'Abends' }], p.feed_times || []);
+  const portion = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'z. B. 0,5', value: p.portion != null ? String(p.portion).replace('.', ',') : '', style: 'width:110px' });
+  const pq = h('div', { class: 'chips', style: 'margin-top:6px' }, [['¼', 0.25], ['½', 0.5], ['1', 1], ['2', 2]].map(([l, v]) => h('button', { type: 'button', class: 'chip', onclick: () => { portion.value = String(v).replace('.', ','); } }, l)));
+  const plan = Object.assign({}, p.feed_plan || {});
+  const planIn = ['morgens', 'mittags', 'abends'].map(sl => [sl, h('input', { placeholder: SLOT_L[sl] + ': z. B. Nassfutter Huhn', value: plan[sl] || '' })]);
   times.get = (() => { const g = times.get; return () => g().slice().sort((a, b) => ['morgens', 'mittags', 'abends'].indexOf(a) - ['morgens', 'mittags', 'abends'].indexOf(b)); })();
   const weights = (Array.isArray(p.weights) ? p.weights : []).slice();
   const wIn = h('input', { type: 'number', inputmode: 'decimal', step: '0.01', min: '0', placeholder: 'kg' });
@@ -2187,20 +2268,27 @@ function petSheet(existing = null){
     if (!name.value.trim()) return name.focus();
     const row = { name: name.value.trim(), kind: kind.get(), sex: sex.get(), color: color.value.trim() || null, birthday: bday.value || null,
       photo, weights, notes: notes.value.trim() || null, feed_times: times.get() };
+    const pv = parseFloat(String(portion.value).replace(',', '.')); row.portion = pv > 0 ? pv : null;
+    row.feed_plan = Object.fromEntries(planIn.map(([sl, inp]) => [sl, inp.value.trim()]).filter(x => x[1]));
     save.disabled = true;
-    if (await run(existing ? sb.from('pets').update(row).eq('id', existing.id) : sb.from('pets').insert(row), 'Gespeichert ' + (row.kind === 'kaninchen' ? '🐰' : '🐱'))){ close(); reload('pets'); }
+    const sendP = r => existing ? sb.from('pets').update(r).eq('id', existing.id) : sb.from('pets').insert(r);
+    let rs = await sendP(row);
+    if (rs.error && /portion|feed_plan|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.portion; delete row.feed_plan; rs = await sendP(row); }
+    if (await run(Promise.resolve(rs), 'Gespeichert ' + (row.kind === 'kaninchen' ? '🐰' : '🐱'))){ close(); reload('pets'); }
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Tier hinzufügen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('pets', existing, existing.name + ' entfernt'); } }, icon('trash', 18), 'Tier entfernen') : null;
   const close = openSheet(existing ? existing.name : 'Neues Tier', [field('Foto', pic), field('Name', name), field('Art', kind), field('Geschlecht', sex),
     field('Aussehen', color), field('Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An dem Tag feiert die App mit 🐾')),
-    field('Fütterung', times), field('Gewicht', h('div', { class: 'addrow', style: 'margin:0' }, wIn, h('button', { type: 'button', 'aria-label': 'Eintragen', onclick: addW }, icon('plus', 20))), wList),
+    field('Fütterung', times),
+    field('Futterplan (steht beim Füttern dabei)', h('div', { class: 'stack' }, planIn.map(x => x[1]))),
+    field('Portion pro Fütterung', h('div', { class: 'row' }, portion, h('span', { class: 'meta', style: 'margin:0' }, 'Dose/Pck/Stück – wird beim Füttern vom Vorrat abgezogen')), pq), field('Gewicht', h('div', { class: 'addrow', style: 'margin:0' }, wIn, h('button', { type: 'button', 'aria-label': 'Eintragen', onclick: addW }, icon('plus', 20))), wList),
     field('Notizen', notes), save, del]);
 }
 
 // ---------- Haushaltsbuch ----------
 const EUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
-const EXP_CATS = [['Lebensmittel', 'cart'], ['Haushalt', 'home'], ['Tiere', 'paw'], ['Wohnen', 'file'], ['Restaurant', 'utensils'], ['Freizeit', 'heart'], ['Sonstiges', 'tag']];
+const EXP_CATS = [['Lebensmittel', 'cart'], ['Fixkosten', 'file'], ['Haushalt', 'home'], ['Tiere', 'paw'], ['Wohnen', 'file'], ['Restaurant', 'utensils'], ['Freizeit', 'heart'], ['Sonstiges', 'tag']];
 const expIcon = c => (EXP_CATS.find(x => x[0] === c) || [0, 'tag'])[1];
 function balances(){
   const b = {}; state.profiles.forEach(p => { b[p.id] = 0; });
@@ -2208,7 +2296,7 @@ function balances(){
     const a = Number(e.amount) || 0, payer = e.paid_by, other = state.profiles.find(p => p.id !== payer);
     if (!payer || !other || b[payer] == null) return;
     if (e.kind === 'settle'){ b[payer] += a; b[other.id] -= a; }
-    else if (e.split !== false){ b[payer] += a / 2; b[other.id] -= a / 2; }
+    else if (e.split !== false){ const owe = a * (1 - (e.split_pct != null ? Number(e.split_pct) : 50) / 100); b[payer] += owe; b[other.id] -= owe; }
   });
   return b;
 }
@@ -2230,21 +2318,22 @@ function viewMoney(){
   };
   return h('div', {},
     other ? h('div', { class: 'card balance' + (Math.abs(bal) < 0.01 ? ' even' : '') },
-      h('div', { class: 'meta' }, 'Kontostand zwischen euch'),
-      h('div', { class: 'bal' }, Math.abs(bal) < 0.01 ? 'Ihr seid quitt 🎉' : bal > 0 ? other.name + ' schuldet dir ' + EUR.format(bal) : 'Du schuldest ' + other.name + ' ' + EUR.format(-bal)),
+      h('div', { class: 'meta', style: 'justify-content:center' }, 'Kontostand zwischen euch',
+        h('button', { class: 'link', style: 'font-size:12.5px', onclick: splitSheet }, icon('users', 13), splitCfg().pct + '/' + (100 - splitCfg().pct))),
+      h('div', { class: 'bal' }, Math.abs(bal) < 0.01 ? 'Ihr seid quitt 🎉' : bal > 0 ? other.name + ' schuldet dir ' + eur(bal) : 'Du schuldest ' + other.name + ' ' + eur(-bal)),
       Math.abs(bal) >= 0.01 ? h('button', { class: 'btn ghost', style: 'margin-top:8px', onclick: settle }, icon('check', 16), 'Als ausgeglichen markieren') : null) : null,
     h('div', { class: 'weeknav' },
       h('button', { class: 'btn', 'aria-label': 'Vorheriger Monat', onclick: () => { state.moneyOffset--; render(); } }, icon('chev-left', 20)),
-      h('div', { class: 'grow', style: 'text-align:center' }, h('b', {}, label), h('div', { class: 'meta', style: 'justify-content:center' }, 'Ausgaben: ' + EUR.format(total))),
+      h('div', { class: 'grow', style: 'text-align:center' }, h('b', {}, label), h('div', { class: 'meta', style: 'justify-content:center' }, 'Ausgaben: ' + eur(total))),
       h('button', { class: 'btn', 'aria-label': 'Nächster Monat', disabled: state.moneyOffset >= 0 ? true : null, onclick: () => { state.moneyOffset++; render(); } }, icon('chev-right', 20))),
     cats.length ? h('div', { class: 'card' }, cardHead('chart', 'Nach Kategorie'),
-      cats.map(([c, v]) => h('div', { class: 'bar' }, h('span', { class: 'bl' }, icon(expIcon(c), 14), ' ', c), h('div', { class: 'bt' }, h('div', { class: 'bf', style: 'width:' + Math.round(v / cats[0][1] * 100) + '%' })), h('b', { style: 'width:auto;min-width:64px' }, EUR.format(v)))),
+      cats.map(([c, v]) => h('div', { class: 'bar' }, h('span', { class: 'bl' }, icon(expIcon(c), 14), ' ', c), h('div', { class: 'bt' }, h('div', { class: 'bf', style: 'width:' + Math.round(v / cats[0][1] * 100) + '%' })), h('b', { style: 'width:auto;min-width:64px' }, eur(v)))),
       h('div', { class: 'mline' }, icon('users', 15), h('span', { class: 'grow' }, 'Bezahlt'), h('span', { class: 'meta', style: 'margin:0' },
-        state.profiles.map(p => p.name + ' ' + EUR.format(list.filter(e => e.paid_by === p.id).reduce((s, e) => s + Number(e.amount || 0), 0))).join(' · ')))) : null,
+        state.profiles.map(p => p.name + ' ' + eur(list.filter(e => e.paid_by === p.id).reduce((s, e) => s + Number(e.amount || 0), 0))).join(' · ')))) : null,
     list.length ? [h('div', { class: 'section' }, icon('wallet', 15), 'Ausgaben'), list.map(e => longPress(h('div', { class: 'item', onclick: () => expenseSheet(e) },
       h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon(expIcon(e.category), 18)),
       h('div', { class: 'grow' }, h('div', { class: 'title' }, e.title), h('div', { class: 'meta' }, h('span', {}, dayLabel(String(e.day))), e.paid_by ? who(e.paid_by) : null, e.split === false ? h('span', {}, 'nicht geteilt') : null)),
-      h('b', {}, EUR.format(Number(e.amount || 0)))), () => rowMenu('expenses', e, e.title, () => expenseSheet(e))))]
+      h('b', {}, eur(Number(e.amount || 0)))), () => rowMenu('expenses', e, e.title, () => expenseSheet(e))))]
       : empty('wallet', 'Noch keine Ausgaben', 'Trag mit + ein, was ihr ausgebt. Geteilte Ausgaben werden 50/50 verrechnet.'));
 }
 function expenseSheet(existing = null, pre = {}){
@@ -2259,9 +2348,13 @@ function expenseSheet(existing = null, pre = {}){
     const a = parseFloat(String(amount.value).replace(/[^\d,.-]/g, '').replace(',', '.'));
     if (!(a > 0)) return amount.focus();
     if (!title.value.trim()) return title.focus();
-    const row = { amount: Math.round(a * 100) / 100, title: title.value.trim(), category: cat.get(), paid_by: payer.get(), day: day.value || todayStr(), split: split.checked, kind: 'expense' };
+    const row = { amount: Math.round(a * 100) / 100, title: title.value.trim(), category: cat.get(), paid_by: payer.get(), day: day.value || todayStr(), split: split.checked, kind: 'expense', split_pct: Math.round(shareOf(payer.get()) * 100) };
     save.disabled = true;
-    if (await run(existing ? sb.from('expenses').update(row).eq('id', existing.id) : sb.from('expenses').insert(row), 'Gespeichert')){ close(); reload('expenses'); }
+    if (existing && existing.split_pct != null) row.split_pct = existing.split_pct;
+    const sendE = r => existing ? sb.from('expenses').update(r).eq('id', existing.id) : sb.from('expenses').insert(r);
+    let rs = await sendE(row);
+    if (rs.error && /split_pct|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.split_pct; rs = await sendE(row); }
+    if (await run(Promise.resolve(rs), 'Gespeichert')){ close(); reload('expenses'); }
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Ausgabe eintragen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('expenses', existing, 'Ausgabe gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
@@ -2303,12 +2396,12 @@ function viewContracts(){
   const m = list.reduce((s, c) => s + monthlyCost(c), 0);
   return h('div', {},
     list.length ? h('div', { class: 'tiles', style: 'grid-template-columns:repeat(2,1fr)' },
-      h('div', { class: 'tile' }, h('b', {}, EUR.format(m)), h('span', {}, 'Fixkosten pro Monat')),
-      h('div', { class: 'tile' }, h('b', {}, EUR.format(m * 12)), h('span', {}, 'pro Jahr'))) : null,
+      h('div', { class: 'tile' }, h('b', {}, eur(m)), h('span', {}, 'Fixkosten pro Monat')),
+      h('div', { class: 'tile' }, h('b', {}, eur(m * 12)), h('span', {}, 'pro Jahr'))) : null,
     list.length ? list.map(c => longPress(h('div', { class: 'item', onclick: () => contractSheet(c) },
       h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon('file', 18)),
       h('div', { class: 'grow' }, h('div', { class: 'title' }, c.name), h('div', { class: 'meta' }, c.provider ? h('span', {}, c.provider) : null, contractLine(c))),
-      c.cost ? h('div', { style: 'text-align:right' }, h('b', {}, EUR.format(Number(c.cost))), h('div', { class: 'meta', style: 'justify-content:flex-end;margin:0' }, (INTERVALS.find(x => x[0] === c.cost_interval) || INTERVALS[0])[1].toLowerCase())) : null), () => rowMenu('contracts', c, c.name, () => contractSheet(c))))
+      c.cost ? h('div', { style: 'text-align:right' }, h('b', {}, eur(Number(c.cost))), h('div', { class: 'meta', style: 'justify-content:flex-end;margin:0' }, (INTERVALS.find(x => x[0] === c.cost_interval) || INTERVALS[0])[1].toLowerCase())) : null), () => rowMenu('contracts', c, c.name, () => contractSheet(c))))
       : empty('file', 'Noch keine Verträge', 'Miete, Strom, Handy, Versicherungen, Abos … Die App erinnert euch rechtzeitig an Kündigungsfristen.'),
     list.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:12px' }, 'Erinnerung per Push 30, 14, 7, 3 und 1 Tag vor Ablauf der Kündigungsfrist.') : null);
 }
@@ -2325,6 +2418,11 @@ function contractSheet(existing = null){
   const renew = chipSelect([{ v: 0, l: 'Keine' }, { v: 1, l: '1 Monat' }, { v: 12, l: '12 Monate' }, { v: 24, l: '24 Monate' }], c.renew_months != null ? Number(c.renew_months) : 12, () => upd());
   const preview = h('div', { class: 'effline' });
   const notes = h('textarea', { rows: 2, placeholder: 'Kundennummer, Kündigungsweg …', value: c.notes || '' });
+  const auto = h('input', { type: 'checkbox', class: 'switch', checked: c.auto_expense ? true : null });
+  const cpay = chipSelect(state.profiles.map(pp => ({ v: pp.id, l: [avatar(pp.id, 18), pp.name] })), c.paid_by || me());
+  const csplit = h('input', { type: 'checkbox', class: 'switch', checked: c.split !== false ? true : null });
+  const autoBox = h('div', { style: auto.checked ? '' : 'display:none' }, field('Wer zahlt?', cpay), h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch teilen'), csplit)));
+  auto.addEventListener('change', () => { autoBox.style.display = auto.checked ? '' : 'none'; });
   const upd = () => { const ci = contractInfo({ end_date: end.value || null, notice_value: Number(nval.value) || 0, notice_unit: nunit.get(), renew_months: renew.get() });
     preview.replaceChildren(...(ci.deadline ? [icon('clock', 16), ci.over ? 'Vertrag ist beendet' : 'Kündbar bis ' + fmtDate(ci.deadline) + ' (' + (ci.left < 0 ? 'Frist verpasst' : 'noch ' + ci.left + ' Tage') + ')'] : [])); };
   end.addEventListener('change', upd); end.addEventListener('input', upd); nval.addEventListener('input', upd); upd();
@@ -2332,15 +2430,21 @@ function contractSheet(existing = null){
     if (!name.value.trim()) return name.focus();
     const cv = parseFloat(String(cost.value).replace(/[^\d,.-]/g, '').replace(',', '.'));
     const row = { name: name.value.trim(), provider: provider.value.trim() || null, category: cat.get(), cost: cv > 0 ? Math.round(cv * 100) / 100 : null, cost_interval: ival.get(),
-      end_date: end.value || null, notice_value: Number(nval.value) || 0, notice_unit: nunit.get(), renew_months: renew.get(), notes: notes.value.trim() || null };
+      end_date: end.value || null, notice_value: Number(nval.value) || 0, notice_unit: nunit.get(), renew_months: renew.get(), notes: notes.value.trim() || null,
+      auto_expense: auto.checked, paid_by: auto.checked ? cpay.get() : null, split: csplit.checked };
     save.disabled = true;
-    if (await run(existing ? sb.from('contracts').update(row).eq('id', existing.id) : sb.from('contracts').insert(row), 'Gespeichert')){ close(); reload('contracts'); }
+    const sendC = r => existing ? sb.from('contracts').update(r).eq('id', existing.id) : sb.from('contracts').insert(r);
+    let rs = await sendC(row);
+    if (rs.error && /auto_expense|paid_by|split|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.auto_expense; delete row.paid_by; delete row.split; rs = await sendC(row); }
+    if (await run(Promise.resolve(rs), 'Gespeichert')){ close(); reload('contracts'); setTimeout(ensureFixedCosts, 800); }
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Vertrag anlegen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('contracts', existing, 'Vertrag gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
   const close = openSheet(existing ? 'Vertrag bearbeiten' : 'Neuer Vertrag', [field('Name', name, provider), field('Kategorie', cat),
     field('Kosten', cost, ival), field('Vertragsende (aktuelle Laufzeit)', end), field('Kündigungsfrist', nval, nunit),
-    field('Verlängert sich automatisch um', renew), preview, field('Notizen', notes), save, del]);
+    field('Verlängert sich automatisch um', renew), preview,
+    h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Kosten automatisch ins Haushaltsbuch'), auto)), autoBox,
+    field('Notizen', notes), save, del]);
 }
 
 // ---------- Zuhause-Bereich ----------
@@ -2378,6 +2482,7 @@ const HELP = [
     ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
     ['Status', 'Ein Wunsch läuft durch: bestellt → angenommen → in Arbeit → fertig. Bei „fertig“ gibt es Konfetti. Jeder Statuswechsel lässt sich mit „Rückgängig“ zurücknehmen.'],
     ['Ablehnen & Gegenvorschlag', 'Wer kocht, kann einen Wunsch ablehnen, mit kurzer Begründung und einem Gegenvorschlag. Der andere kann den Vorschlag mit einem Tipp annehmen.'],
+    ['Wunsch-Vorlagen', 'Beim Bestellen Extrawünsche wie „ohne Zwiebeln“ mit einem Tipp einfügen. Mit dem Stift bearbeitest du die Vorlagen.'],
     ['Bewertungen', 'Jeder bewertet für sich mit 1–5 Sternen. Der Durchschnitt erscheint erst, wenn beide bewertet haben, damit sich niemand beeinflussen lässt.']]],
   ['calendar', 'Essen → Woche', [
     ['Wochenplan', 'Zeigt für jeden Tag der Woche, was geplant ist. Mit den Pfeilen blätterst du zwischen den Wochen.'],
@@ -2387,6 +2492,8 @@ const HELP = [
     ['Rezept-Import', 'Beim Anlegen einen Rezept-Link (z. B. Chefkoch) einfügen – Name, Zutaten und Schritte werden übernommen. Du kannst auch aus dem Browser über „Teilen“ → Unser Zuhause einen Link schicken.'],
     ['Zutaten-Check', 'Unter jedem Gericht steht „Alles da“ oder wie viele Zutaten im Vorrat fehlen. Antippen zeigt die Liste und setzt Fehlendes auf die Einkaufsliste.'],
     ['Kochanleitung', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen.'],
+    ['Tags', 'Gerichte mit Tags wie „Schnell“ oder „Vegetarisch“ versehen und oben in der Karte danach filtern.'],
+    ['Portionen', 'Im Gericht einstellen, für wie viele Personen das Rezept ist. In der Kochanleitung mit − / + umrechnen.'],
     ['Glücksrad', 'Wenn ihr euch nicht entscheiden könnt: Rad drehen, es wählt ein Gericht von der Karte.'],
     ['Lieblings-Kombis', 'Mehrere Gerichte als Paket speichern (z. B. „Filmabend“) und mit einem Tipp zusammen wünschen.']]],
   ['chart', 'Essen → Statistik', [
@@ -2400,21 +2507,32 @@ const HELP = [
     ['Lagerort & für wen', 'Kühlschrank, Gefrierfach, Vorratsschrank usw. werden automatisch vorgeschlagen. Unter „Für wen?“ wählst du euch, Kaninchen oder Katzen – oben kannst du danach filtern.'],
     ['Nachkaufen', 'Alles Leere oder Knappe steht oben als Einkaufsliste. „Gekauft“ setzt es wieder auf voll, „Teilen“ schickt die Liste z. B. per WhatsApp.'],
     ['Wischen', 'Nach rechts = aufgebraucht, nach links = weggeworfen. Beim Wegwerfen fragt die App kurz nach dem Grund.'],
+    ['Kategorien auf- und zuklappen', 'Unter „Im Haus“ sind die Sachen nach Kategorien sortiert und zugeklappt. Antippen öffnet die Liste. Die Zahl zeigt, wie viel drin ist; ein oranger Punkt heißt „wird knapp“, ein roter mit Uhr „läuft bald ab“. „Alle auf/zu“ und die Sortierung (Name, Ablaufdatum, Füllstand, zuletzt geändert) findest du rechts daneben.'],
+    ['Menge ändern', 'Auf die Menge (z. B. „2 Pck“) tippen – dann erscheinen − und +.'],
+    ['Eigene Kategorien & Orte', 'Einstellungen → Kategorien & Lagerorte: eigene anlegen, umbenennen, Emoji wählen, Reihenfolge ändern und eigene Stichwörter festlegen, damit Produkte automatisch richtig landen.'],
     ['Oft gebraucht', 'Beim Hinzufügen erscheinen häufige Sachen als Vorschlag. Ein 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.']]],
   ['check-circle', 'Aufgaben', [
     ['Aufgabe anlegen', 'Mit + : Titel, Kategorie, wer (du, der andere oder beide), Datum und optional Uhrzeit für eine Push-Erinnerung.'],
     ['Wiederholen', 'Täglich, alle 2 Tage, wöchentlich, monatlich oder an bestimmten Wochentagen. Beim Abhaken springt die Aufgabe automatisch zum nächsten Termin.'],
     ['Checklisten', 'Unterpunkte zum Abhaken, z. B. für den Wocheneinkauf oder den Großputz.'],
     ['Tier-Aufgaben', 'Tiere auswählen (z. B. „Stall ausmisten“ für Klaus & Emmy) – sie erscheinen dann auch unter Zuhause → Tiere.'],
-    ['Wischen & Filter', 'Nach rechts = erledigt, nach links = löschen. Oben filterst du nach „Meine“, „Alle“ usw.']]],
+    ['Wischen & Filter', 'Nach rechts = erledigt, nach links = löschen. Oben filterst du nach „Meine“, „Wichtig“ oder Kategorie.'],
+    ['Wichtig', 'Beim Anlegen „Wichtig“ einschalten – die Aufgabe bekommt eine Fahne und steht oben.'],
+    ['Nach Tagen sortiert', 'Offene Aufgaben stehen in Abschnitten: Überfällig, Heute, Morgen, Diese Woche, Später, Ohne Datum.'],
+    ['Eigene Kategorien', 'Unter Einstellungen → Kategorien & Lagerorte → Aufgaben legst du Kategorien mit Farbe und Symbol an.']]],
   ['paw', 'Zuhause → Tiere', [
     ['Tierprofil', 'Foto, Art, Geschlecht, Aussehen, Geburtstag, Fütterungszeiten, Gewichtsverlauf (mit Zu- und Abnahme) und Notizen.'],
     ['Geburtstag', 'Am Geburtstag eines Tieres feiert die App mit Deko und Push-Nachricht.'],
-    ['Fütterungs-Erinnerung', 'Ist zu einer Zeit noch nicht gefüttert, kommt eine Push-Nachricht (Uhrzeiten in den Einstellungen).']]],
+    ['Fütterungs-Erinnerung', 'Ist zu einer Zeit noch nicht gefüttert, kommt eine Push-Nachricht (Uhrzeiten in den Einstellungen).'],
+    ['Futterplan', 'Im Tierprofil pro Uhrzeit eintragen, was es gibt – es steht dann beim Füttern dabei.'],
+    ['Futter aus dem Vorrat', 'Beim Füttern der Katzen fragt die App, welche Sorte es gab, und zieht die Portion (im Tierprofil einstellbar, z. B. ½) vom Vorrat ab. Rückgängig bucht es zurück. Bei den Kaninchen fragt sie einmal am Tag, ob Heu & Gemüse noch reichen.'],
+    ['Futter wird knapp', 'Reicht das Katzenfutter nur noch für ca. 2 Tage oder ist es alle, kommt eine Push-Nachricht.']]],
   ['wallet', 'Zuhause → Finanzen', [
     ['Haushaltsbuch', 'Ausgaben mit Betrag, Kategorie, wer bezahlt hat und Datum. Pro Monat siehst du die Summe und die Aufteilung nach Kategorien.'],
     ['Wer schuldet wem', 'Geteilte Ausgaben werden 50/50 verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt alles auf null.'],
-    ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.']]],
+    ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.'],
+    ['Aufteilung', 'Neben „Kontostand“ auf 50/50 tippen, um z. B. 60/40 einzustellen. Gilt für neue Ausgaben.'],
+    ['Fixkosten automatisch', 'Im Vertrag „Kosten automatisch ins Haushaltsbuch“ einschalten – dann wird der Betrag jeden Abrechnungsmonat als Ausgabe eingetragen.']]],
   ['file', 'Zuhause → Verträge', [
     ['Vertrag anlegen', 'Name, Anbieter, Kosten (monatlich bis jährlich), Vertragsende, Kündigungsfrist und automatische Verlängerung.'],
     ['Fristen', 'Die App rechnet aus, bis wann du kündigen musst, auch über Verlängerungen hinweg, und erinnert 30, 14, 7, 3 und 1 Tag vorher sowie am letzten Tag.'],
@@ -2428,7 +2546,9 @@ const HELP = [
     ['Aktualisieren', 'Ganz oben die Seite nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
     ['Offline', 'Ohne Internet siehst du die zuletzt geladenen Daten. Speichern klappt wieder, sobald du online bist.'],
     ['Zurück-Taste', 'Die Zurück-Geste von Android schließt Fenster und springt zurück zur Startseite, statt die App zu verlassen.'],
-    ['Updates', 'Gibt es eine neue Version, erscheint ein Banner „Neue Version verfügbar“ – antippen und fertig.']]],
+    ['Updates', 'Gibt es eine neue Version, erscheint ein Banner „Neue Version verfügbar“ – antippen und fertig. Danach zeigt „Was ist neu?“, was sich geändert hat.'],
+    ['Was ist neu?', 'In den Einstellungen oder per Tipp auf die Versionsnummer siehst du alle Neuerungen – auch die der älteren Versionen.'],
+    ['Dieses Handy', 'Vibration, Töne und relative Datumsanzeige („in 3 Tagen“) stellst du in den Einstellungen pro Handy ein.']]],
   ['bell', 'Push-Nachrichten', [
     ['Aktivieren', 'Auf der Startseite oder in den Einstellungen auf „Aktivieren“ tippen und erlauben. Gilt pro Handy.'],
     ['Arten', 'Neue Wünsche, Antworten, Status, Aufgaben-Erinnerungen, Tagesüberblick, Bewerten, Serien, Tiere füttern, Kündigungsfristen, Wochen- und Monatsrückblick und Geburtstage – alles einzeln an- und ausschaltbar.'],
@@ -2458,6 +2578,440 @@ function helpSheet(){
   q.addEventListener('input', draw); draw();
   openSheet('Hilfe & alle Funktionen', [h('div', { class: 'addrow' }, q), box], null, { full: true });
 }
+
+// ---------- Changelog ----------
+const CHANGELOG = [
+  ['1.1', 'Anpassungen & Futter aus dem Vorrat', [
+    'Vorrat: Kategorien zuklappbar mit Anzahl und Warnpunkten, „Alle auf/zu“, Sortierung wählbar',
+    'Vorrat: − / + erscheinen erst beim Antippen der Menge',
+    'Eigene Vorrat-Kategorien (Name, Emoji, Reihenfolge, Stichwörter), eigene Lagerorte',
+    'Aufgaben: eigene Kategorien mit Farbe & Symbol, „Wichtig“-Markierung, Gruppen nach Tag',
+    'Tiere: Futterplan und Portion pro Tier',
+    'Futter aus dem Vorrat: beim Füttern Sorte wählen, Portion wird abgezogen',
+    'Kaninchen: tägliche Frage „Heu & Gemüse noch genug?“',
+    'Push, wenn Katzenfutter knapp wird oder alle ist',
+    'Gerichte: Tags mit Filter, Portionen umrechnen, Wunsch-Vorlagen',
+    'Haushaltsbuch: Aufteilung einstellbar (z. B. 60/40), Fixkosten aus Verträgen automatisch',
+    'Vibration und Töne pro Handy, Datum relativ („in 3 Tagen“), „Bald ablaufend“ einstellbar, Beträge ohne Cent',
+    'Verspielte Push-Nachrichten mit wechselnden Texten',
+    'Dieses „Was ist neu?“-Fenster mit allen bisherigen Versionen']],
+  ['1.0', 'Rückgängig, Papierkorb & Bedienung', [
+    'Rückgängig nach fast jeder Aktion, Papierkorb für 7 Tage',
+    'Wegwerf-Liste mit Rückgängig und Wegwerf-Grund',
+    'Lange drücken für Schnellaktionen, Mehrfachauswahl, globale Suche',
+    '„Oft gebraucht“-Vorschläge, Menge − / +, Ziehen zum Aktualisieren',
+    '1.0.1: Hilfe-Seite mit allen Funktionen, Logo fest eingebaut',
+    '1.0.2: Haken bei wiederkehrenden Aufgaben, Vorrat-Kategorie selbst wählen, Küche & Abstellkammer, bessere Erkennung']],
+  ['0.9', 'Unser Zuhause', [
+    'Neuer Name und neues Icon',
+    'Tiere: Profile für Mailo, Judy, Klaus & Emmy, Fütterungs-Check mit Erinnerung, Tier-Aufgaben',
+    'Vorrat aufgeteilt nach euch, Kaninchen und Katzen',
+    'Haushaltsbuch mit „wer schuldet wem“, Verträge & Kündigungsfristen',
+    'Neue Navigation mit Bereich „Zuhause“',
+    '0.9.1: Haltbarkeits-Empfehlungen überarbeitet',
+    '0.9.2: Gescannte Namen werden gekürzt, Fütterung mittags']],
+  ['0.8', 'Tour & Feinschliff', [
+    'Willkommens-Tour', 'Woche → Einkaufsliste', 'Design überarbeitet',
+    '0.8.1: Kategorie-Erkennung korrigiert']],
+  ['0.7', 'Deko-Themes', [
+    'Dezente Sticker und blasses Muster statt bewegter Hintergründe', '14 Deko-Stile, jeder sein eigenes',
+    'Anlässe: Feiertage, Jahreszeiten, eure Tage, lustige Tage', 'Jahrestag', 'Farbwelten']],
+  ['0.6', 'Serien & Rückblick', ['Serien (Tage am Stück)', 'Monats-Rückblick, teilbar als Bild']],
+  ['0.5', 'Mehr Anpassung', [
+    'Freie Farbwahl, Schriftgröße, Ecken-Stil', 'Saison-Themes und Geburtstage',
+    'Push-Arten einzeln, Ruhezeit, Uhrzeiten', 'Lieblings-Kombis', 'Erfolge mit Stufen und viele neue Erfolge']],
+  ['0.4', 'Updates & Rezepte', ['Update-Anzeige', 'Offline-Modus', 'Backup', 'Rezept-Import per Link', 'Erfolge', 'Wochenrückblick']],
+  ['0.3', 'Neues Aussehen', [
+    'Linien-Icons statt Emojis', 'Bewertung einzeln mit Durchschnitt', 'Zurück-Knöpfe und Zurück-Taste', 'Heute-Seite',
+    'Ablehnen mit Gegenvorschlag', 'Statistik', 'Kochanleitung', 'Aufgaben: alle 2 Tage, Wochentage, Erinnerung, Checklisten',
+    'Lagerorte, Kategorien, Wegwerf-Statistik']],
+  ['0.2', 'Push & Vorrat', [
+    'Push-Nachrichten', 'Farben wählbar', 'Vorrat statt Einkaufsliste',
+    'Barcode-Scanner, MHD per Foto, Haltbarkeits-Tipps', 'Glücksrad, Rezepte, Wochenplan']],
+  ['0.1', 'Der Anfang', ['Anmeldung mit Benutzername', 'Essenswünsche als Bestellung', 'Speisekarte, Status und Bewertung', 'Aufgaben mit Zuweisung, Datum und Kategorien', 'Einkaufsliste']]
+];
+function changelogSheet(tab = 'neu'){
+  setLocal('seenver', APP_VERSION);
+  const box = h('div', {});
+  const list = items => h('ul', { class: 'clist' }, items.map(t => h('li', {}, t)));
+  const draw = () => {
+    const [v, title, items] = CHANGELOG[0];
+    box.replaceChildren(segmented([['neu', 'Neu in ' + v], ['alt', 'Ältere Versionen']], tab, x => { tab = x; draw(); }),
+      ...(tab === 'neu'
+        ? [h('div', { class: 'clhead' }, h('span', { class: 'clv' }, 'Version ' + v), h('b', {}, title)), list(items)]
+        : CHANGELOG.slice(1).map(([v2, t2, it2]) => h('details', { class: 'help' },
+            h('summary', {}, h('span', { class: 'clv' }, v2), h('span', { class: 'grow' }, t2), icon('chev-right', 16, 'chev')),
+            h('div', { style: 'padding:0 16px 10px' }, list(it2))))));
+  };
+  draw();
+  const close = openSheet('Was ist neu? ✨', [box, h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: () => close() }, 'Alles klar!')]);
+}
+function maybeChangelog(){
+  let tourSeen = false; try { tourSeen = !!localStorage.getItem('wz-tour-' + me()); } catch (e) {}
+  if (!tourSeen){ setLocal('seenver', APP_VERSION); return; }
+  if (local('seenver', '') === APP_VERSION) return;
+  setTimeout(() => { if (!sheetStack.length && !document.querySelector('.tour')) changelogSheet(); }, 1200);
+}
+
+// ===================== Version 1.1: Anpassungen =====================
+// ---------- Gemeinsame Einstellungen ----------
+function cfgMap(){
+  if (state._cfgSrc !== state.cfgRows){ state._cfgSrc = state.cfgRows; state._cfg = Object.fromEntries((state.cfgRows || []).map(r => [r.key, r.value])); }
+  return state._cfg || {};
+}
+const cfg = (k, d) => { const v = cfgMap()[k]; return v === undefined || v === null ? d : v; };
+async function setCfg(k, v, msg){
+  state.cfgRows = (state.cfgRows || []).filter(r => r.key !== k).concat([{ key: k, value: v }]); render();
+  const r = await sb.from('app_settings').upsert({ key: k, value: v, updated_at: nowIso() });
+  if (r.error){ toast('Konnte nicht gespeichert werden – Update 11 in Supabase ausgeführt?'); return false; }
+  if (msg) toast(msg);
+  reload('app_settings'); return true;
+}
+// Lokale Geräte-Einstellungen
+const local = (k, d) => { try { const v = localStorage.getItem('wz-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const setLocal = (k, v) => { try { localStorage.setItem('wz-' + k, JSON.stringify(v)); } catch (e) {} };
+
+// ---------- Vorrat-Kategorien ----------
+const CAT_EMOJI = { 'Tiefkühl': '🧊', 'Milchprodukte & Eier': '🥛', 'Fleisch & Fisch': '🥩', 'Obst & Gemüse': '🥕', 'Brot & Backwaren': '🍞', 'Frühstück & Aufstriche': '🍯',
+  'Nudeln, Reis & Co.': '🍝', 'Konserven & Saucen': '🥫', 'Gewürze & Öle': '🧂', 'Snacks & Süßes': '🍫', 'Getränke': '🥤', 'Tierbedarf': '🐾', 'Drogerie & Haushalt': '🧴', 'Sonstiges': '📦' };
+function pantryCats(){
+  const base = CATEGORIES.map(c => ({ id: c[0], name: c[0], emoji: CAT_EMOJI[c[0]] || '📦', loc: c[1], kw: [] })).concat([{ id: 'Sonstiges', name: 'Sonstiges', emoji: '📦', loc: null, kw: [] }]);
+  const saved = cfg('pantry_cats', []), out = [], seen = new Set();
+  (Array.isArray(saved) ? saved : []).forEach(s => { if (!s || !s.id || seen.has(s.id)) return; const b = base.find(x => x.id === s.id);
+    out.push(Object.assign({ kw: [] }, b || {}, s, { builtin: !!b })); seen.add(s.id); });
+  base.forEach(b => { if (!seen.has(b.id)) out.push(Object.assign({ builtin: true }, b)); });
+  return out;
+}
+const pcat = id => pantryCats().find(c => c.id === id);
+const catLabel = id => { const c = pcat(id); return c ? c.emoji + ' ' + c.name : id; };
+const visibleCats = () => pantryCats().filter(c => !c.hidden);
+// ---------- Lagerorte ----------
+function locs(){ const s = cfg('locations', null); return Array.isArray(s) && s.length ? s : DEF_LOCS.map(([name, ic]) => ({ name, icon: ic })); }
+const LOCS_ = () => locs().map(l => [l.name, l.icon]);
+// ---------- Aufgaben-Kategorien ----------
+const DEF_TCATS = [['Haushalt', 'home', '#e8774f'], ['Einkauf', 'cart', '#3b82f6'], ['Tiere', 'paw', '#a16207'], ['Date-Ideen', 'heart', '#e11d74'], ['Sonstiges', 'tag', '#6b7280']];
+function taskCats(){ const s = cfg('task_cats', null); return Array.isArray(s) && s.length ? s : DEF_TCATS.map(([name, ic, color]) => ({ name, icon: ic, color })); }
+const tcat = n => taskCats().find(c => c.name === n);
+const catColor = n => (tcat(n) || {}).color || null;
+const PICK_ICONS = ['home', 'cart', 'paw', 'heart', 'tag', 'star', 'sparkles', 'utensils', 'book', 'package', 'archive', 'fridge', 'snowflake', 'droplet', 'sun', 'moon', 'flame', 'bell', 'wallet', 'file', 'users', 'gift', 'leaf', 'wrench', 'car', 'shirt', 'trophy', 'clock'];
+const PICK_COLORS = ['#e8774f', '#e11d74', '#8b5cf6', '#3b82f6', '#0ea5e9', '#14b8a6', '#22c55e', '#a16207', '#f59e0b', '#6b7280'];
+
+function iconPicker(cur, onPick){
+  const el = h('div', { class: 'icopick' });
+  const draw = () => el.replaceChildren(...PICK_ICONS.map(ic => h('button', { type: 'button', class: ic === cur ? 'on' : '', onclick: () => { cur = ic; draw(); onPick(ic); } }, icon(ic, 20))));
+  draw(); return el;
+}
+function colorPicker(cur, onPick){
+  const el = h('div', { class: 'colpick' });
+  const draw = () => el.replaceChildren(...PICK_COLORS.map(c => h('button', { type: 'button', class: c === cur ? 'on' : '', style: 'background:' + c, 'aria-label': c, onclick: () => { cur = c; draw(); onPick(c); } })));
+  draw(); return el;
+}
+
+// ---------- Verwaltung: Kategorien & Orte ----------
+function catsManager(tab = 'vorrat'){
+  const box = h('div', {});
+  let close;
+  const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return arr; const a = arr.slice(); [a[i], a[j]] = [a[j], a[i]]; return a; };
+  const row = (lead, title, sub, i, n, onMove, onEdit, faded) => h('div', { class: 'mrow' + (faded ? ' faded' : '') },
+    h('span', { class: 'lead' }, lead), h('div', { class: 'grow', onclick: onEdit }, h('div', { class: 'title' }, title), sub ? h('div', { class: 'meta' }, sub) : null),
+    h('button', { class: 'mbtn', 'aria-label': 'Nach oben', disabled: i === 0 ? true : null, onclick: () => onMove(-1) }, icon('chev-up', 18)),
+    h('button', { class: 'mbtn', 'aria-label': 'Nach unten', disabled: i === n - 1 ? true : null, onclick: () => onMove(1) }, icon('chev-down', 18)),
+    h('button', { class: 'mbtn', 'aria-label': 'Bearbeiten', onclick: onEdit }, icon('pencil', 16)));
+  const draw = () => {
+    let body;
+    if (tab === 'vorrat'){
+      const list = pantryCats();
+      const save = l => setCfg('pantry_cats', l.map(c => { const o = { id: c.id, name: c.name, emoji: c.emoji, loc: c.loc || null }; if (c.hidden) o.hidden = true; if (c.kw && c.kw.length) o.kw = c.kw; return o; })).then(draw);
+      body = [h('p', { class: 'hint' }, 'Reihenfolge = Reihenfolge im Vorrat. Antippen zum Umbenennen, Emoji ändern oder eigene Stichwörter für die Erkennung.'),
+        ...list.map((c, i) => row(c.emoji, c.name + (c.hidden ? ' (ausgeblendet)' : ''), [c.loc ? '📍 ' + c.loc : null, c.kw && c.kw.length ? '🔎 ' + c.kw.join(', ') : null, c.builtin ? null : 'eigene'].filter(Boolean).join(' · '),
+          i, list.length, d => save(move(list, i, d)), () => pcatSheet(c, list, save), c.hidden)),
+        h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => pcatSheet(null, list, save) }, icon('plus', 18), 'Eigene Kategorie')];
+    } else if (tab === 'orte'){
+      const list = locs();
+      const save = l => setCfg('locations', l).then(draw);
+      body = [h('p', { class: 'hint' }, 'Eure Lagerorte für den Vorrat.'),
+        ...list.map((l, i) => row(icon(l.icon, 20), l.name, state.pantry.filter(p => p.location === l.name).length + ' Sachen', i, list.length, d => save(move(list, i, d)), () => locSheet(l, list, save))),
+        h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => locSheet(null, list, save) }, icon('plus', 18), 'Neuer Ort')];
+    } else {
+      const list = taskCats();
+      const save = l => setCfg('task_cats', l).then(draw);
+      body = [h('p', { class: 'hint' }, 'Kategorien für Aufgaben mit Farbe und Symbol.'),
+        ...list.map((c, i) => row(h('span', { class: 'cdot', style: 'background:' + c.color }, icon(c.icon, 15)), c.name, state.tasks.filter(t => t.category === c.name && !t.done).length + ' offen', i, list.length, d => save(move(list, i, d)), () => tcatSheet(c, list, save))),
+        h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => tcatSheet(null, list, save) }, icon('plus', 18), 'Neue Kategorie')];
+    }
+    box.replaceChildren(segmented([['vorrat', 'Vorrat'], ['orte', 'Lagerorte'], ['aufgaben', 'Aufgaben']], tab, v => { tab = v; draw(); }), ...body);
+  };
+  draw();
+  close = openSheet('Kategorien & Orte', [box]);
+}
+function pcatSheet(c, list, save){
+  const isNew = !c; c = c || { id: 'c_' + Date.now().toString(36), name: '', emoji: '📦', loc: null, kw: [], builtin: false };
+  const name = h('input', { placeholder: 'z. B. Kaninchen-Gemüse', value: c.name });
+  const emo = h('input', { placeholder: 'Emoji', value: c.emoji, maxlength: 4, style: 'width:80px;text-align:center;font-size:22px' });
+  const quick = h('div', { class: 'chips' }, ['🥕', '🥬', '🧀', '🍞', '🥫', '🍫', '🥤', '🧂', '🐾', '🐰', '🐱', '🧴', '🧊', '🍝', '🍯', '🎂', '🍷', '🧁', '🌶️', '📦'].map(e =>
+    h('button', { type: 'button', class: 'chip', onclick: () => { emo.value = e; } }, e)));
+  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS_().map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), c.loc || null);
+  const kw = h('input', { placeholder: 'z. B. knusperkissen, schleckies', value: (c.kw || []).join(', ') });
+  const hide = h('input', { type: 'checkbox', class: 'switch', checked: c.hidden ? true : null });
+  const sv = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!name.value.trim()) return name.focus();
+    const n = Object.assign({}, c, { name: name.value.trim(), emoji: emo.value.trim() || '📦', loc: loc.get(), kw: kw.value.split(',').map(x => x.trim().toLowerCase()).filter(Boolean), hidden: hide.checked || undefined });
+    const l = isNew ? list.concat([n]) : list.map(x => x.id === c.id ? n : x);
+    cl(); await save(l);
+  } }, isNew ? 'Anlegen' : 'Speichern');
+  const del = !isNew && !c.builtin ? h('button', { class: 'btn danger block', onclick: async () => {
+    cl(); await save(list.filter(x => x.id !== c.id));
+    const used = state.pantry.filter(p => p.category === c.id);
+    if (used.length) await sb.from('pantry').update({ category: null }).eq('category', c.id);
+    reload('pantry');
+  } }, icon('trash', 18), 'Kategorie löschen') : null;
+  const cl = openSheet(isNew ? 'Neue Kategorie' : c.name, [field('Name', name), field('Emoji', h('div', { class: 'row' }, emo), quick),
+    field('Standard-Lagerort', loc),
+    field('Eigene Stichwörter', kw, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Kommagetrennt. Produkte mit diesen Wörtern im Namen landen automatisch hier.')),
+    c.builtin ? h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Ausblenden (wird nicht mehr vorgeschlagen)'), hide)) : null,
+    sv, del]);
+}
+function locSheet(l, list, save){
+  const isNew = !l; l = l || { name: '', icon: 'package' };
+  let ic = l.icon;
+  const name = h('input', { placeholder: 'z. B. Keller, Balkon', value: l.name });
+  const sv = h('button', { class: 'btn primary block', onclick: async () => {
+    const n = name.value.trim(); if (!n) return name.focus();
+    if (list.some(x => x !== l && x.name.toLowerCase() === n.toLowerCase())){ toast('Den Ort gibt es schon'); return; }
+    const nl = { name: n, icon: ic };
+    cl(); await save(isNew ? list.concat([nl]) : list.map(x => x === l ? nl : x));
+    if (!isNew && l.name !== n){ await sb.from('pantry').update({ location: n }).eq('location', l.name); reload('pantry'); }
+  } }, isNew ? 'Anlegen' : 'Speichern');
+  const del = !isNew ? h('button', { class: 'btn danger block', onclick: async () => {
+    cl(); await save(list.filter(x => x !== l));
+    await sb.from('pantry').update({ location: null }).eq('location', l.name); reload('pantry');
+  } }, icon('trash', 18), 'Ort löschen') : null;
+  const cl = openSheet(isNew ? 'Neuer Lagerort' : l.name, [field('Name', name), field('Symbol', iconPicker(ic, v => { ic = v; })), sv, del]);
+}
+function tcatSheet(c, list, save){
+  const isNew = !c; c = c || { name: '', icon: 'tag', color: PICK_COLORS[2] };
+  let ic = c.icon, col = c.color;
+  const name = h('input', { placeholder: 'z. B. Garten, Auto, Papierkram', value: c.name });
+  const sv = h('button', { class: 'btn primary block', onclick: async () => {
+    const n = name.value.trim(); if (!n) return name.focus();
+    const nc = { name: n, icon: ic, color: col };
+    cl(); await save(isNew ? list.concat([nc]) : list.map(x => x === c ? nc : x));
+    if (!isNew && c.name !== n){ await sb.from('tasks').update({ category: n }).eq('category', c.name); reload('tasks'); }
+  } }, isNew ? 'Anlegen' : 'Speichern');
+  const del = !isNew ? h('button', { class: 'btn danger block', onclick: async () => { cl(); await save(list.filter(x => x !== c)); } }, icon('trash', 18), 'Kategorie löschen') : null;
+  const cl = openSheet(isNew ? 'Neue Kategorie' : c.name, [field('Name', name), field('Farbe', colorPicker(col, v => { col = v; })), field('Symbol', iconPicker(ic, v => { ic = v; })), sv, del]);
+}
+
+// ---------- Vorrat: Gruppen, Sortierung ----------
+const SORTS = [['name', 'Name A–Z', 'list'], ['ablauf', 'Ablaufdatum', 'clock'], ['stand', 'Füllstand', 'package'], ['neu', 'Zuletzt geändert', 'refresh']];
+function sortPantry(arr){
+  const s = local('psort', 'name'), lv = { leer: 0, wenig: 1, voll: 2 };
+  return arr.slice().sort((a, b) =>
+    s === 'ablauf' ? (effExpiry(a) || '9999').localeCompare(effExpiry(b) || '9999') || coll.compare(a.name, b.name)
+    : s === 'stand' ? (lv[a.level] - lv[b.level]) || coll.compare(a.name, b.name)
+    : s === 'neu' ? String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || ''))
+    : coll.compare(a.name, b.name));
+}
+function sortSheet(){
+  const cur = local('psort', 'name');
+  actionSheet('Sortieren nach', SORTS.map(([v, l, ic]) => ({ icon: ic, l: l + (cur === v ? ' ✓' : ''), fn: () => { setLocal('psort', v); render(); } })));
+}
+function catGroup(id, items, forceOpen){
+  const c = pcat(id) || { emoji: '📦', name: id };
+  const open = forceOpen || state.openCats.has(id);
+  const wenig = items.filter(p => p.level === 'wenig').length;
+  const exp = items.filter(p => { const e = effExpiry(p); return e && dayDiff(e) <= 7; }).length;
+  return [h('button', { class: 'cathead' + (open ? ' open' : ''), onclick: () => { open ? state.openCats.delete(id) : state.openCats.add(id); render(); } },
+    h('span', { class: 'cemo' }, c.emoji), h('span', { class: 'grow' }, c.name),
+    exp ? h('span', { class: 'wdot red', title: exp + ' laufen bald ab' }, icon('clock', 11), exp) : null,
+    wenig ? h('span', { class: 'wdot', title: wenig + ' wird knapp' }, wenig) : null,
+    h('span', { class: 'ccount' }, String(items.length)), icon('chev-right', 17, 'chev')),
+    open ? h('div', { class: 'catbody' }, sortPantry(items).map(pantryRow)) : null];
+}
+
+// ---------- Futter aus Vorrat ----------
+const isCat = p => p.kind === 'katze';
+const portionOf = p => p.portion != null && p.portion !== '' ? Number(p.portion) : 1;
+const fmtNum = v => { const n = Math.round(Number(v) * 100) / 100; return String(n).replace('.', ','); };
+const unitPl = (u, q) => !u ? '' : Number(q) === 1 ? u : ({ Dose: 'Dosen', Glas: 'Gläser', Fl: 'Flaschen' }[u] || u);
+function catFoods(){
+  const last = {};
+  state.feedings.filter(f => f.pantry_id).forEach(f => { if (!last[f.pantry_id] || String(f.created_at) > last[f.pantry_id]) last[f.pantry_id] = String(f.created_at); });
+  return state.pantry.filter(p => forWhom(p).includes('katzen') && p.level !== 'leer' && !/streu|spielzeug|kratz|catsan/i.test(p.name))
+    .sort((a, b) => (last[b.id] || '').localeCompare(last[a.id] || '') || coll.compare(a.name, b.name));
+}
+function feedPicker(pets, slot){
+  const foods = catFoods();
+  let amount = Math.round(pets.reduce((s, p) => s + portionOf(p), 0) * 100) / 100;
+  const amt = h('b', {}, fmtNum(amount));
+  const step = d => { amount = Math.max(0.25, Math.round((amount + d) * 4) / 4); amt.textContent = fmtNum(amount); };
+  const plan = pets.map(p => (p.feed_plan || {})[slot] ? p.name + ': ' + p.feed_plan[slot] : null).filter(Boolean);
+  let close;
+  const pick = async food => { close(); await doFeed(pets, slot, food, food ? amount : null); };
+  close = openSheet(pets.map(p => p.name).join(' & ') + ' · ' + SLOT_L[slot], [
+    plan.length ? h('div', { class: 'note', style: 'margin:0 0 12px' }, icon('clipboard', 16), h('span', {}, 'Futterplan: ' + plan.join(' · '))) : null,
+    h('div', { class: 'meta', style: 'margin:0 0 8px' }, 'Was gab es? Wird vom Vorrat abgezogen:'),
+    h('div', { class: 'amtrow' }, h('span', { class: 'grow' }, 'Menge'), h('button', { class: 'qbtn', onclick: () => step(-0.25) }, '−'), amt, h('button', { class: 'qbtn', onclick: () => step(0.25) }, '+')),
+    foods.length ? h('div', { class: 'actlist' }, foods.map(f => h('button', { class: 'actbtn', onclick: () => pick(f) },
+      thumb(f), h('span', {}, f.name), h('span', { class: 'sub' }, f.qty != null ? 'noch ' + fmtNum(f.qty) + ' ' + unitPl(f.unit, f.qty) : (LEVELS[f.level] || ''))))) 
+      : h('p', { class: 'hint' }, 'Noch kein Katzenfutter im Vorrat. Leg es im Vorrat an und wähle bei „Für wen?“ die Katzen.'),
+    h('button', { class: 'btn ghost block', style: 'margin-top:10px', onclick: () => pick(null) }, icon('check', 17), 'Gefüttert, ohne abzuziehen')]);
+}
+async function doFeed(pets, slot, food, amount){
+  const day = todayStr(), per = food && amount ? pets.map(p => portionOf(p)) : [];
+  const sumP = per.reduce((a, b) => a + b, 0) || 1;
+  const rows = pets.map((p, i) => { const r = { pet_id: p.id, slot, day, user_id: me() }; const id = uuid(); if (id) r.id = id;
+    if (food){ r.pantry_id = food.id; r.amount = Math.round(amount * per[i] / sumP * 100) / 100; } return r; });
+  state.feedings.push(...rows.map(r => Object.assign({ created_at: nowIso() }, r))); render(); vibe(15); sound('done');
+  let res = await sb.from('feedings').insert(rows);
+  if (res.error && /column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){
+    res = await sb.from('feedings').insert(rows.map(r => { const c = Object.assign({}, r); delete c.pantry_id; delete c.amount; return c; }));
+  }
+  if (res.error){ toast('Fehler: ' + res.error.message); reload('feedings'); return; }
+  rows.forEach(() => logAct('feed'));
+  let prevQty = null;
+  if (food && amount && food.qty != null){
+    prevQty = { qty: food.qty, level: food.level };
+    const q = Math.max(0, Math.round((Number(food.qty) - amount) * 100) / 100);
+    const ch = { qty: q, updated_at: nowIso() }; if (q === 0) ch.level = 'leer'; else if (food.level === 'voll' && q <= 2) ch.level = 'wenig';
+    Object.assign(food, ch);
+    await sb.from('pantry').update(ch).eq('id', food.id);
+  }
+  reload('feedings', 'pantry');
+  const msg = pets.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(pets[0]) + (food && amount ? ' · −' + fmtNum(amount) + ' ' + unitPl(food.unit, amount) + ' ' + food.name : '');
+  toast(msg, async () => {
+    for (const r of rows) await sb.from('feedings').delete().eq('pet_id', r.pet_id).eq('slot', slot).eq('day', day);
+    if (prevQty) await sb.from('pantry').update(prevQty).eq('id', food.id);
+    reload('feedings', 'pantry');
+  });
+  if (pets.some(p => p.kind === 'kaninchen')) rabbitCheck();
+}
+async function unFeed(p, slot, f){
+  state.feedings = state.feedings.filter(x => x !== f); render();
+  if (!await run(sb.from('feedings').delete().eq('id', f.id))) return;
+  const food = f.pantry_id && f.amount ? state.pantry.find(x => x.id === f.pantry_id) : null;
+  if (food && food.qty != null){ const q = Math.round((Number(food.qty) + Number(f.amount)) * 100) / 100; await sb.from('pantry').update({ qty: q, level: food.level === 'leer' ? 'wenig' : food.level }).eq('id', food.id); }
+  reload('feedings', 'pantry');
+  toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen' + (food ? ' · Futter zurückgebucht' : ''));
+}
+function rabbitCheck(){
+  if (local('rabbitcheck', '') === todayStr()) return;
+  const items = state.pantry.filter(p => forWhom(p).includes('kaninchen') && p.level !== 'leer');
+  if (!items.length) return;
+  setLocal('rabbitcheck', todayStr());
+  let tries = 0;
+  const show = () => {
+    if (document.querySelector('.toast') || sheetStack.length){ if (++tries < 8) setTimeout(show, 2500); return; }
+    const t = h('div', { class: 'toast reason' },
+      h('div', { class: 'rhead' }, h('span', { class: 'grow' }, '🐰 Heu & Gemüse noch genug da?')),
+      h('div', { class: 'rchips' },
+        h('button', { onclick: () => { t.remove(); toast('Super 🥕'); } }, '👍 Ja, passt'),
+        h('button', { onclick: () => { t.remove(); rabbitSheet(); } }, '🛒 Wird knapp')));
+    document.body.append(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 9000);
+  };
+  setTimeout(show, 3000);
+}
+function rabbitSheet(){
+  const box = h('div', {});
+  const draw = () => box.replaceChildren(...state.pantry.filter(p => forWhom(p).includes('kaninchen')).sort((a, b) => coll.compare(a.name, b.name)).map(p =>
+    h('div', { class: 'item' }, thumb(p), h('div', { class: 'grow' }, h('div', { class: 'title' }, p.name)),
+      h('div', { class: 'seglite' }, ['voll', 'wenig', 'leer'].map(l => h('button', { class: p.level === l ? 'on l-' + l : '', onclick: async () => {
+        p.level = l; draw(); await sb.from('pantry').update({ level: l, updated_at: nowIso() }).eq('id', p.id); reload('pantry'); } }, LEVELS[l]))))));
+  draw();
+  openSheet('🐰 Was wird knapp?', [h('p', { class: 'hint' }, 'Wenig oder leer landet auf der Einkaufsliste.'), box]);
+}
+
+// ---------- Essen: Tags, Portionen, Wunsch-Vorlagen ----------
+const DEF_TAGS = ['Schnell', 'Vegetarisch', 'Gesund', 'Deftig', 'Süß', 'Lieblings', 'Günstig', 'Aufwendig', 'Party'];
+const allTags = () => [...new Set(DEF_TAGS.concat(cfg('dish_tags', [])).concat(state.menu.flatMap(m => Array.isArray(m.tags) ? m.tags : [])))];
+function tagPicker(sel){
+  const set = new Set(sel || []);
+  const el = h('div', {});
+  const add = h('input', { placeholder: 'Eigenen Tag hinzufügen …' });
+  const draw = () => el.replaceChildren(h('div', { class: 'chips' }, [...new Set(allTags().concat([...set]))].map(t =>
+    h('button', { type: 'button', class: 'chip' + (set.has(t) ? ' on' : ''), onclick: () => { set.has(t) ? set.delete(t) : set.add(t); draw(); } }, t))),
+    h('div', { class: 'addrow', style: 'margin:8px 0 0' }, add, h('button', { type: 'button', 'aria-label': 'Hinzufügen', onclick: () => { const v = add.value.trim(); if (!v) return; set.add(v); add.value = ''; draw(); } }, icon('plus', 20))));
+  draw(); el.get = () => [...set]; return el;
+}
+const FRAC = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+function scaleIng(line, f){
+  if (f === 1) return line;
+  return String(line).replace(/^(\s*)(\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?|\d+\/\d+|[½¼¾⅓⅔])/, (m, sp, num) => {
+    const conv = x => { x = x.trim(); if (FRAC[x] != null) return FRAC[x]; if (/^\d+\/\d+$/.test(x)){ const [a, b] = x.split('/'); return a / b; } return parseFloat(x.replace(',', '.')); };
+    const out = num.split(/\s*[-–]\s*/).map(x => { const v = conv(x) * f; const r = v >= 10 ? Math.round(v) : Math.round(v * 4) / 4; return fmtNum(r); }).join('–');
+    return sp + out;
+  });
+}
+const DEF_WISH_TPL = ['ohne Zwiebeln', 'extra scharf 🌶️', 'wenig Knoblauch', 'mit Salat 🥗', 'große Portion', 'kleine Portion', 'extra Käse 🧀'];
+function wishTemplates(note){
+  const el = h('div', { class: 'chips', style: 'margin-top:8px' });
+  const draw = () => el.replaceChildren(...cfg('wish_templates', DEF_WISH_TPL).map(t => h('button', { type: 'button', class: 'chip sm', onclick: () => {
+    const v = note.value.trim(); note.value = v ? v.replace(/[,;]\s*$/, '') + ', ' + t : t; } }, '+ ' + t)),
+    h('button', { type: 'button', class: 'chip sm', 'aria-label': 'Vorlagen bearbeiten', onclick: () => tplSheet(draw) }, icon('pencil', 13)));
+  draw(); return el;
+}
+function tplSheet(after){
+  let list = cfg('wish_templates', DEF_WISH_TPL).slice();
+  const box = h('div', {}), add = h('input', { placeholder: 'Neue Vorlage, z. B. ohne Pilze' });
+  const draw = () => box.replaceChildren(...list.map((t, i) => h('div', { class: 'mrow' }, h('span', { class: 'grow' }, t),
+    h('button', { class: 'mbtn', 'aria-label': 'Entfernen', onclick: () => { list.splice(i, 1); draw(); } }, icon('x', 16)))));
+  draw();
+  openSheet('Wunsch-Vorlagen', [h('p', { class: 'hint' }, 'Kurze Extrawünsche, die ihr beim Bestellen mit einem Tipp einfügt.'), box,
+    h('div', { class: 'addrow', style: 'margin-top:8px' }, add, h('button', { 'aria-label': 'Hinzufügen', onclick: () => { const v = add.value.trim(); if (v){ list.push(v); add.value = ''; draw(); } } }, icon('plus', 20))),
+    h('button', { class: 'btn primary block', onclick: async () => { await setCfg('wish_templates', list, 'Vorlagen gespeichert'); goBack(); if (after) after(); } }, 'Speichern')]);
+}
+
+// ---------- Finanzen: Aufteilung, Fixkosten ----------
+function splitCfg(){ const s = cfg('split', null); const a = state.profiles[0]; return s && s.uid ? s : { uid: a ? a.id : null, pct: 50 }; }
+const shareOf = uid => { const s = splitCfg(); return uid === s.uid ? s.pct / 100 : 1 - s.pct / 100; };
+function splitSheet(){
+  const s = splitCfg(), a = state.profiles.find(p => p.id === s.uid) || state.profiles[0], b = state.profiles.find(p => p !== a);
+  if (!a || !b) return;
+  const rng = h('input', { type: 'range', min: '0', max: '100', step: '5', value: s.pct, class: 'range' });
+  const lbl = h('div', { class: 'splitlbl' });
+  const upd = () => lbl.replaceChildren(h('span', {}, avatar(a.id, 22), a.name + ' ', h('b', {}, rng.value + ' %')), h('span', {}, h('b', {}, (100 - rng.value) + ' %'), ' ' + b.name, avatar(b.id, 22)));
+  rng.addEventListener('input', upd); upd();
+  const quick = h('div', { class: 'chips' }, [50, 60, 70, 40, 30].map(v => h('button', { type: 'button', class: 'chip', onclick: () => { rng.value = v; upd(); } }, v + '/' + (100 - v))));
+  openSheet('Aufteilung', [h('p', { class: 'hint' }, 'Wie viel von geteilten Ausgaben trägt wer? Gilt für neue Ausgaben, bereits eingetragene behalten ihre Aufteilung.'),
+    lbl, rng, quick, h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: async () => { await setCfg('split', { uid: a.id, pct: Number(rng.value) }, 'Aufteilung gespeichert'); goBack(); } }, 'Speichern')]);
+}
+const IVAL_M = { monatlich: 1, 'vierteljährlich': 3, 'halbjährlich': 6, 'jährlich': 12 };
+let fixRunning = false;
+async function ensureFixedCosts(){
+  if (fixRunning || !state.ready || state.offline) return;
+  fixRunning = true;
+  try {
+    const now = today0(), period = ymd(now).slice(0, 7), mi = now.getFullYear() * 12 + now.getMonth();
+    for (const c of state.contracts){
+      if (!c.auto_expense || !(Number(c.cost) > 0)) continue;
+      const ci = contractInfo(c); if (ci.over) continue;
+      const n = IVAL_M[c.cost_interval] || 1;
+      const anchor = parseD(c.end_date || localDay(c.created_at)), ai = anchor.getFullYear() * 12 + anchor.getMonth();
+      if (((mi - ai) % n + n) % n !== 0) continue;
+      if (state.expenses.some(e => e.contract_id === c.id && e.period === period)) continue;
+      const payer = c.paid_by || me();
+      const row = { title: c.name, amount: Number(c.cost), category: 'Fixkosten', paid_by: payer, day: period + '-01', split: c.split !== false, kind: 'expense', contract_id: c.id, period, split_pct: Math.round(shareOf(payer) * 100) };
+      const r = await sb.from('expenses').insert(row);
+      if (r.error && !/duplicate|23505|unique/i.test((r.error.message || '') + (r.error.code || ''))) break;
+    }
+  } finally { fixRunning = false; }
+  reload('expenses');
+}
+
+// ---------- Ton & Vibration ----------
+let actx = null;
+function sound(kind){
+  if (!local('sound', false)) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === 'done' ? [660, 880] : kind === 'party' ? [523, 659, 784, 1047] : [520];
+    notes.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f;
+      const t = actx.currentTime + i * 0.09; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25); });
+  } catch (e) {}
+}
+const eur = v => { const n = Number(v) || 0; return Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString('de-DE') + ' €' : EUR.format(n); };
+const warnDays = () => Number(cfg('expiry_days', 3)) || 3;
 
 // ===================== QoL (Version 10) =====================
 // ---------- Aktionsmenü (lange drücken) ----------
@@ -2581,7 +3135,7 @@ async function batchGone(rows, action){
 }
 function moveSheet(rows){
   const close = openSheet(rows.length === 1 ? rows[0].name + ' verschieben' : rows.length + ' Sachen verschieben', [h('div', { class: 'actlist' },
-    [[null, '–', 'x']].concat(LOCS.map(l => [l[0], l[0], l[1]])).map(([v, l, ic]) => h('button', { class: 'actbtn', onclick: () => { close();
+    [[null, '–', 'x']].concat(LOCS_().map(l => [l[0], l[0], l[1]])).map(([v, l, ic]) => h('button', { class: 'actbtn', onclick: () => { close();
       setTimeout(() => rows.length === 1 ? changeRow('pantry', rows[0], { location: v }, 'Jetzt: ' + l) : batchChange('pantry', rows, { location: v }, rows.length + ' nach ' + l + ' verschoben'), 180); } },
       icon(ic, 19), h('span', {}, l))))]);
 }
@@ -2710,7 +3264,7 @@ function searchSheet(){
       ['package', 'Vorrat', state.pantry.filter(x => m(x.name + ' ' + (x.brand || ''))).map(x => ['📦', x.name, (LEVELS[x.level] || x.level) + (x.location ? ' · ' + x.location : ''), go(() => itemSheet(x))])],
       ['check-circle', 'Aufgaben', state.tasks.filter(x => m(x.title + ' ' + (x.category || ''))).map(x => [x.done ? '✅' : '⬜', x.title, x.done ? 'erledigt' : (x.due_date ? dayLabel(x.due_date) : 'offen'), go(() => taskSheet(x))])],
       ['utensils', 'Wünsche', state.orders.filter(x => m(x.dish)).slice(0, 8).map(x => ['🍽️', x.dish, statusOf(x).l + (x.wish_date ? ' · ' + dayLabel(x.wish_date) : ''), go(() => { state.essenView = 'wuensche'; setTab('essen'); })])],
-      ['wallet', 'Ausgaben', state.expenses.filter(x => x.kind !== 'settle' && m(x.title + ' ' + (x.category || ''))).map(x => ['💶', x.title, EUR.format(Number(x.amount || 0)) + ' · ' + dayLabel(String(x.day)), go(() => expenseSheet(x))])],
+      ['wallet', 'Ausgaben', state.expenses.filter(x => x.kind !== 'settle' && m(x.title + ' ' + (x.category || ''))).map(x => ['💶', x.title, eur(Number(x.amount || 0)) + ' · ' + dayLabel(String(x.day)), go(() => expenseSheet(x))])],
       ['file', 'Verträge', state.contracts.filter(x => m(x.name + ' ' + (x.provider || ''))).map(x => ['📄', x.name, x.provider || '', go(() => contractSheet(x))])],
       ['paw', 'Tiere', state.pets.filter(x => m(x.name)).map(x => [petEmoji(x), x.name, PET_KIND[x.kind] ? PET_KIND[x.kind][0] : '', go(() => petSheet(x))])]
     ].filter(g => g[2].length);
@@ -2840,12 +3394,16 @@ function comboOrderSheet(c){
 // ---------- Speisekarte ----------
 function viewMenu(){
   if (!state.menu.length) return empty('book', 'Eure Speisekarte ist noch leer', 'Leg mit + eure Lieblingsgerichte an. Danach reicht ein Tipp zum Bestellen.');
+  const usedTags = [...new Set(state.menu.flatMap(m => Array.isArray(m.tags) ? m.tags : []))];
+  if (state.tagFilter && !usedTags.includes(state.tagFilter)) state.tagFilter = null;
   return h('div', {},
     h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad')),
     combosRow(),
     h('div', { class: 'section' }, icon('book', 15), 'Alle Gerichte'),
+    usedTags.length ? h('div', { class: 'filters' }, h('button', { class: 'chip' + (!state.tagFilter ? ' on' : ''), onclick: () => { state.tagFilter = null; render(); } }, 'Alle'),
+      usedTags.map(t => h('button', { class: 'chip' + (state.tagFilter === t ? ' on' : ''), onclick: () => { state.tagFilter = state.tagFilter === t ? null : t; render(); } }, t))) : null,
     h('p', { class: 'hint' }, 'Tipp auf ein Gericht, um es zu bestellen.'),
-    h('div', { class: 'grid' }, state.menu.map(m => {
+    h('div', { class: 'grid' }, state.menu.filter(m => !state.tagFilter || (Array.isArray(m.tags) && m.tags.includes(state.tagFilter))).map(m => {
       const n = state.orders.filter(o => o.menu_item_id === m.id && o.status === 'fertig').length;
       const avg = dishAvg(m), rs = recipeStatus(m);
       return longPress(h('div', { class: 'dish', onclick: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
@@ -2853,6 +3411,7 @@ function viewMenu(){
         Array.isArray(m.steps) && m.steps.length ? h('button', { class: 'cookb', 'aria-label': 'Kochanleitung', onclick: e => { e.stopPropagation(); cookSheet(m); } }, icon('book', 15)) : null,
         h('div', { class: 'big' }, m.emoji || '🍽️'), h('div', { class: 'title' }, m.name),
         h('div', { class: 'meta' }, h('span', {}, n ? n + '× gegessen' : 'noch nie gegessen'), avg ? avgEl(avg) : null),
+        Array.isArray(m.tags) && m.tags.length ? h('div', { class: 'dtags' }, m.tags.slice(0, 3).map(t => h('span', {}, t))) : null,
         rs.total ? h('div', { class: 'recipe ' + (rs.missing.length ? 'miss' : 'ok'), onclick: e => { e.stopPropagation(); recipeSheet(m); } },
           icon(rs.missing.length ? 'cart' : 'check', 13), rs.missing.length ? rs.missing.length + ' Zutat' + (rs.missing.length > 1 ? 'en fehlen' : ' fehlt') : 'Alles da') : null), () => dishMenu(m));
     })),
@@ -2887,6 +3446,8 @@ function menuSheet(existing = null, importUrl = null){
   const note = h('textarea', { rows: 2, placeholder: 'Optional: Rezept-Link, Hinweise …', value: m.note || '' });
   const ings = h('textarea', { rows: 5, placeholder: 'Eine Zutat pro Zeile, z. B.\n500 g Nudeln\nPassata\nParmesan', value: (Array.isArray(m.ingredients) ? m.ingredients : []).join('\n') });
   const steps = h('textarea', { rows: 5, placeholder: 'Ein Schritt pro Zeile, z. B.\nZwiebeln würfeln und anbraten\nHack dazugeben und krümelig braten\n…', value: (Array.isArray(m.steps) ? m.steps : []).join('\n') });
+  const tags = tagPicker(m.tags);
+  const serv = chipSelect([1, 2, 3, 4, 6].map(v => ({ v, l: v + (v === 1 ? ' Person' : ' Pers.') })), m.servings || 2);
   const custom = h('input', { placeholder: 'oder eigenes Emoji', value: DISH_EMOJIS.includes(emo) ? '' : emo, oninput: () => { emo = custom.value.trim() || emo; draw(); } });
   const emos = h('div', { class: 'emojis' });
   const draw = () => emos.replaceChildren(...DISH_EMOJIS.map(e => h('button', { type: 'button', class: e === emo ? 'on' : '', onclick: () => { emo = e; custom.value = ''; draw(); } }, e)));
@@ -2894,9 +3455,12 @@ function menuSheet(existing = null, importUrl = null){
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     if (!name.value.trim()) return name.focus();
     const stepList = steps.value.split(/\r?\n/).map(x => x.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
-    const row = { name: name.value.trim(), emoji: emo, note: note.value.trim() || null, ingredients: splitLines(ings.value), steps: stepList };
+    const row = { name: name.value.trim(), emoji: emo, note: note.value.trim() || null, ingredients: splitLines(ings.value), steps: stepList, tags: tags.get(), servings: serv.get() };
     save.disabled = true;
-    if (await run(existing ? sb.from('menu_items').update(row).eq('id', existing.id) : sb.from('menu_items').insert(row), 'Gespeichert')){ if (!existing) logAct(imported ? 'import' : 'dish'); close(); reload('menu_items'); }
+    const sendM = r => existing ? sb.from('menu_items').update(r).eq('id', existing.id) : sb.from('menu_items').insert(r);
+    let rs = await sendM(row);
+    if (rs.error && /tags|servings|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.tags; delete row.servings; rs = await sendM(row); }
+    if (await run(Promise.resolve(rs), 'Gespeichert')){ if (!existing) logAct(imported ? 'import' : 'dish'); close(); reload('menu_items'); }
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Zur Karte hinzufügen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('menu_items', existing, existing.name + ' entfernt'); } }, icon('trash', 18), 'Von der Karte nehmen') : null;
@@ -2912,6 +3476,7 @@ function menuSheet(existing = null, importUrl = null){
       if (r.name && !name.value.trim()) name.value = r.name;
       if (r.ingredients && r.ingredients.length) ings.value = r.ingredients.join('\n');
       if (r.steps && r.steps.length) steps.value = r.steps.join('\n');
+      const yn = parseInt(String(r.yield || ''), 10); if (yn > 0) serv.set([1, 2, 3, 4, 6].includes(yn) ? yn : yn > 4 ? 6 : yn);
       if (!note.value.trim()) note.value = u;
       const g = guessEmoji(r.name || name.value); if (g && !existing){ emo = g; custom.value = ''; draw(); }
       imported = true;
@@ -2923,23 +3488,25 @@ function menuSheet(existing = null, importUrl = null){
   if (importUrl) setTimeout(() => imp.click(), 300);
   const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [
     field('Rezept per Link importieren', h('div', { class: 'addrow', style: 'margin:0' }, link, imp), linkInfo),
-    field('Name', name), field('Emoji', emos, custom),
-    field('Zutaten (für den Vorrat-Check)', ings), field('Kochanleitung', steps), field('Notiz', note), save, del]);
+    field('Name', name), field('Emoji', emos, custom), field('Tags', tags),
+    field('Zutaten (für den Vorrat-Check)', ings), field('Rezept ist für', serv), field('Kochanleitung', steps), field('Notiz', note), save, del]);
 }
 
 // ---------- Vorrat ----------
 function thumb(p){ const u = safeImg(p.image_url); return u ? h('img', { class: 'thumb', src: u, alt: '', loading: 'lazy' }) : null; }
 function viewPantry(){
   const q = norm(state.pantryQuery);
-  const usedLocs = LOCS.filter(l => state.pantry.some(p => p.location === l[0]));
+  const usedLocs = LOCS_().filter(l => state.pantry.some(p => p.location === l[0]));
   if (state.loc !== 'alle' && !usedLocs.some(l => l[0] === state.loc)) state.loc = 'alle';
   const list = state.pantry.filter(p => (!q || norm(p.name + ' ' + (p.brand || '')).includes(q)) && (state.loc === 'alle' || p.location === state.loc) && (state.forWho === 'alle' || forWhom(p).includes(state.forWho)));
   const buy = list.filter(p => p.level !== 'voll').sort((a, b) => (a.level === 'leer' ? 0 : 1) - (b.level === 'leer' ? 0 : 1) || coll.compare(a.name, b.name));
-  const soon = list.filter(p => { const e = p.level !== 'leer' && effExpiry(p); return e && dayDiff(e) <= 3; }).sort((a, b) => effExpiry(a).localeCompare(effExpiry(b)));
+  const soon = list.filter(p => { const e = p.level !== 'leer' && effExpiry(p); return e && dayDiff(e) <= warnDays(); }).sort((a, b) => effExpiry(a).localeCompare(effExpiry(b)));
   const rest = list.filter(p => p.level !== 'leer' && !soon.includes(p));
   const groups = {};
   rest.forEach(p => { const c = categoryFor(p); (groups[c] = groups[c] || []).push(p); });
-  const order = CATEGORIES.map(c => c[0]).concat(['Sonstiges']);
+  const order = pantryCats().map(c => c.id).concat(Object.keys(groups).filter(k => !pcat(k)));
+  const allOpen = order.filter(c => groups[c]).every(c => state.openCats.has(c));
+  const sortL = (SORTS.find(x => x[0] === local('psort', 'name')) || SORTS[0])[1];
   const month = todayStr().slice(0, 7);
   const wThis = state.plog.filter(l => l.action === 'weggeworfen' && localDay(l.created_at).slice(0, 7) === month).length;
   const search = h('input', { id: 'pantry-search', type: 'search', placeholder: 'Im Vorrat suchen …', value: state.pantryQuery, oninput: e => { state.pantryQuery = e.target.value; render(); } });
@@ -2955,9 +3522,10 @@ function viewPantry(){
     !state.pantry.length ? empty('package', 'Noch nichts im Vorrat', 'Scann einen Barcode oder trag mit + etwas ein. Was leer ist, landet automatisch unter „Nachkaufen“.') : null,
     buy.length ? [h('div', { class: 'section' }, icon('cart', 15), 'Nachkaufen (' + buy.length + ')', h('button', { class: 'btn', onclick: () => shareList(buy) }, icon('share', 15), 'Teilen')), buy.map(buyRow)] : null,
     soon.length ? [h('div', { class: 'section' }, icon('clock', 15), 'Bald verbrauchen'), soon.map(pantryRow)] : null,
-    rest.length ? [h('div', { class: 'section' }, icon('home', 15), 'Im Haus (' + rest.length + ')'),
-      order.filter(c => groups[c]).map(c => [h('div', { class: 'hint', style: 'margin:10px 2px 6px;font-weight:650' }, c),
-        groups[c].sort((a, b) => coll.compare(a.name, b.name)).map(pantryRow)])] : null,
+    rest.length ? [h('div', { class: 'section' }, icon('home', 15), 'Im Haus (' + rest.length + ')',
+        h('button', { class: 'btn', onclick: sortSheet }, icon('list', 15), sortL),
+        h('button', { class: 'btn', onclick: () => { state.openCats = allOpen ? new Set() : new Set(order.filter(c => groups[c])); render(); } }, icon(allOpen ? 'chev-up' : 'chev-down', 15), allOpen ? 'Alle zu' : 'Alle auf')),
+      order.filter(c => groups[c]).map(c => catGroup(c, groups[c], !!q))] : null,
     state.pantry.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:16px' }, 'Tipp: nach rechts wischen = aufgebraucht, nach links = weggeworfen') : null,
     (q || state.loc !== 'alle') && !list.length ? empty('search', 'Nichts gefunden', '') : null);
 }
@@ -2978,12 +3546,12 @@ function pantryRow(p){
   const row = h('div', { class: 'item' }, thumb(p),
     h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
       h('div', { class: 'meta' },
-        p.qty != null ? h('span', {}, fmtQty(p)) : null,
+        p.qty != null ? h('button', { class: 'qtytap' + (state.qtyOpen === p.id ? ' on' : ''), onclick: ev => { ev.stopPropagation(); state.qtyOpen = state.qtyOpen === p.id ? null : p.id; render(); } }, fmtQty(p)) : null,
         e ? h('span', { class: expiryClass(e) }, icon('clock', 13), expiryLabel(e)) : null,
         p.opened_at ? h('span', {}, icon('unlock', 13), 'offen') : null,
         p.location && state.loc === 'alle' ? h('span', {}, icon(locIcon(p.location), 13)) : null,
         forWhom(p).some(w => w !== 'menschen') ? h('span', {}, forWhom(p).map(w => (WHO().find(x => x[0] === w) || [0, 0, ''])[2]).join('')) : null)),
-    p.qty != null && !selOn('pantry') ? h('div', { class: 'qpm' },
+    p.qty != null && !selOn('pantry') && state.qtyOpen === p.id ? h('div', { class: 'qpm' },
       h('button', { class: 'qbtn', 'aria-label': 'Weniger', onclick: () => bumpQty(p, -1) }, '−'),
       h('button', { class: 'qbtn', 'aria-label': 'Mehr', onclick: () => bumpQty(p, 1) }, '+')) : null,
     h('button', { class: 'lvl l-' + p.level, onclick: () => cycleLevel(p) }, LEVELS[p.level] || p.level));
@@ -3047,11 +3615,11 @@ function itemSheet(existing = null, pre = {}, restock = false){
   let whoSync = false;
   const whoSel = multiChip(WHO().map(([v, l, e]) => ({ v, l: e + ' ' + l })), forWhom(p), () => { if (whoSync) return; whoTouched = true; upd(); });
   whoSel.get = () => { const v = [...whoSel.querySelectorAll('.chip.on')].map(b => WHO()[[...whoSel.children].indexOf(b)][0]); return v.length ? v : ['menschen']; };
-  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS.map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; upd(); });
+  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS_().map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; upd(); });
   const catLine = h('button', { type: 'button', class: 'catline', onclick: () => { catPick.style.display = catPick.style.display === 'none' ? '' : 'none'; } });
   let catManual = p.category || null;
   const catPick = h('div', { class: 'chips', style: 'display:none;margin-top:8px' });
-  const drawCatPick = () => catPick.replaceChildren(...[[null, '✨ Automatisch']].concat(CAT_NAMES().map(c => [c, c])).map(([v, l]) =>
+  const drawCatPick = () => catPick.replaceChildren(...[[null, '✨ Automatisch']].concat(visibleCats().map(c => [c.id, c.emoji + ' ' + c.name])).map(([v, l]) =>
     h('button', { type: 'button', class: 'chip' + (catManual === v ? ' on' : ''), onclick: () => { catManual = v; drawCatPick(); catPick.style.display = 'none'; if (!locTouched && v) loc.set(catDefaultLoc(v)); upd(); } }, l)));
   drawCatPick();
   const bb = h('input', { type: 'date', value: p.best_before || '' });
@@ -3068,7 +3636,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
     const cat = catManual || autoX;
     if (!locTouched) loc.set(catDefaultLoc(cat));
     const sh = shelfFor(name.value, p._cats, loc.get());
-    catLine.replaceChildren(icon('tag', 14), h('span', {}, 'Kategorie: ', h('b', {}, cat), catManual ? '' : ' (automatisch)', sh ? ' · ' + sh.l : ''), h('span', { class: 'chg' }, 'ändern'));
+    catLine.replaceChildren(icon('tag', 14), h('span', {}, 'Kategorie: ', h('b', {}, catLabel(cat)), catManual ? '' : ' (automatisch)', sh ? ' · ' + sh.l : ''), h('span', { class: 'chg' }, 'ändern'));
     if (!keepTouched) keep.value = sh && sh.open ? sh.open : '';
     const out = [];
     if (sh){
@@ -3325,14 +3893,20 @@ const repeatLabel = t => t.repeat === 'weekdays' ? (t.repeat_days || []).map(i =
 function viewTasks(){
   const cats = [...new Set(state.tasks.map(t => t.category).filter(Boolean))];
   const f = state.taskFilter;
-  const match = t => f === 'alle' ? true : f === 'meine' ? (t.assignee === me() || !t.assignee) : t.category === f;
+  const match = t => f === 'alle' ? true : f === 'meine' ? (t.assignee === me() || !t.assignee) : f === 'wichtig' ? !!t.priority : t.category === f;
   const list = state.tasks.filter(match);
-  const open = list.filter(t => !t.done).sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
+  const open = list.filter(t => !t.done).sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
+  const td = todayStr(), tm = ymd(addDays(new Date(), 1)), wk = ymd(addDays(new Date(), 7));
+  const isDoneToday = t => t.repeat && t.repeat !== 'none' && t.done_at && localDay(t.done_at) === td && t.due_date > td;
+  const bucket = t => isDoneToday(t) ? 'heute' : !t.due_date ? 'ohne' : t.due_date < td ? 'over' : t.due_date === td ? 'heute' : t.due_date === tm ? 'morgen' : t.due_date <= wk ? 'woche' : 'spaeter';
+  const BUCKETS = [['over', 'Überfällig', 'alert'], ['heute', 'Heute', 'sun'], ['morgen', 'Morgen', 'calendar'], ['woche', 'Diese Woche', 'calendar'], ['spaeter', 'Später', 'clock'], ['ohne', 'Ohne Datum', 'list']];
+  const grouped = BUCKETS.map(([k, l, ic]) => [k, l, ic, open.filter(t => bucket(t) === k).sort((a, b) => (isDoneToday(a) ? 1 : 0) - (isDoneToday(b) ? 1 : 0))]).filter(g => g[3].length);
   const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
   const chip = (v, l, ic) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, ic ? icon(ic, 15) : null, l);
   return h('div', {},
-    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), cats.map(c => chip(c, c, catIcon(c)))),
-    open.length ? open.map(t => taskRow(t)) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
+    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), chip('wichtig', 'Wichtig', 'flag'),
+      taskCats().map(c => c.name).filter(c => cats.includes(c)).concat(cats.filter(c => !tcat(c))).map(c => chip(c, c, catIcon(c)))),
+    open.length ? grouped.map(([k, l, ic, ts]) => [h('div', { class: 'tgroup' + (k === 'over' ? ' over' : '') }, icon(ic, 14), l, h('span', {}, String(ts.length))), ts.map(t => taskRow(t))]) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
     done.length ? [
       h('button', { class: 'section', style: 'width:100%', onclick: () => { state.showDone = !state.showDone; render(); } }, icon(state.showDone ? 'chev-down' : 'chev-right', 15), 'Erledigt (' + done.length + ')'),
       state.showDone ? done.slice(0, 50).map(t => taskRow(t)) : null] : null,
@@ -3352,7 +3926,8 @@ function taskRow(t, plain){
     h('div', { class: 'grow', onclick: () => taskSheet(t) },
       h('div', { class: 'title' }, t.title),
       h('div', { class: 'meta' },
-        t.category ? h('span', { class: 'tag' }, icon(catIcon(t.category), 12), t.category) : null,
+        t.priority ? h('span', { class: 'prio' }, icon('flag', 12), 'Wichtig') : null,
+        t.category ? h('span', { class: 'tag', style: catColor(t.category) ? '--tc:' + catColor(t.category) : null }, icon(catIcon(t.category), 12), t.category) : null,
         t.assignee ? who(t.assignee) : h('span', {}, icon('users', 14), 'Beide'),
         doneToday ? h('span', { class: 'okc' }, icon('check', 13), 'heute erledigt · nächstes Mal ' + dayLabel(t.due_date)) :
         t.due_date ? h('span', { class: late ? 'late' : '' }, icon('calendar', 13), dayLabel(t.due_date)) : null,
@@ -3375,23 +3950,24 @@ async function toggleTask(t){
     const next = nextDue(t);
     if (next){
       const cl = Array.isArray(t.checklist) ? t.checklist.map(c => ({ t: c.t, d: false })) : [];
-      vibe(20); logAct('task_done'); if (new Date().getHours() < 9) logAct('task_early');
+      vibe(20); sound('done'); logAct('task_done'); if (new Date().getHours() < 9) logAct('task_early');
       await changeRow('tasks', t, { due_date: ymd(next), done_at: now, checklist: cl, reminded_on: null }, 'Erledigt ✓ Nächstes Mal: ' + dayLabel(ymd(next)));
       return;
     }
   }
-  if (!t.done){ logAct('task_done'); if (new Date().getHours() < 9) logAct('task_early'); vibe(20); const openMine = state.tasks.filter(x => !x.done && x.id !== t.id && x.due_date && x.due_date <= todayStr() && (x.assignee === me() || !x.assignee)); if (!openMine.length && t.due_date && t.due_date <= todayStr()) confetti(80); }
+  if (!t.done){ logAct('task_done'); if (new Date().getHours() < 9) logAct('task_early'); vibe(20); sound('done'); const openMine = state.tasks.filter(x => !x.done && x.id !== t.id && x.due_date && x.due_date <= todayStr() && (x.assignee === me() || !x.assignee)); if (!openMine.length && t.due_date && t.due_date <= todayStr()) confetti(80); }
   await changeRow('tasks', t, { done: !t.done, done_at: t.done ? null : now }, t.done ? 'Wieder offen' : 'Erledigt ✓');
 }
 function taskSheet(existing = null, pre = {}){
   const t = existing || pre;
   const title = h('input', { placeholder: 'z. B. Bad putzen', value: t.title || '' });
   const cat = h('input', { placeholder: 'Eigene Kategorie …', value: t.category || '' });
-  const allCats = [...new Set(CATS.map(c => c[0]).concat(state.tasks.map(x => x.category).filter(Boolean)))];
+  const allCats = [...new Set(taskCats().map(c => c.name).concat(state.tasks.map(x => x.category).filter(Boolean)))];
   const catChips = h('div', { class: 'chips' });
   const drawCats = () => catChips.replaceChildren(...allCats.map(c =>
     h('button', { type: 'button', class: 'chip' + (cat.value === c ? ' on' : ''), onclick: () => { cat.value = cat.value === c ? '' : c; drawCats(); } }, icon(catIcon(c), 15), c)));
   cat.addEventListener('input', drawCats); drawCats();
+  const prio = h('input', { type: 'checkbox', class: 'switch', checked: t.priority ? true : null });
   const petIds = new Set(Array.isArray(t.pet_ids) ? t.pet_ids : []);
   const petSel = h('div', { class: 'chips' });
   const drawPets = () => petSel.replaceChildren(...state.pets.map(pt => h('button', { type: 'button', class: 'chip' + (petIds.has(pt.id) ? ' on' : ''), onclick: () => { petIds.has(pt.id) ? petIds.delete(pt.id) : petIds.add(pt.id); if (petIds.size && !cat.value){ cat.value = 'Tiere'; drawCats(); } drawPets(); } }, petEmoji(pt) + ' ' + pt.name)));
@@ -3422,7 +3998,7 @@ function taskSheet(existing = null, pre = {}){
     if (!due && r === 'weekdays') due = ymd(firstWeekday(rd));
     else if (!due && r !== 'none') due = todayStr();
     const row = { title: title.value.trim(), category: cat.value.trim() || null, assignee: whoSel.get(), due_date: due, repeat: r,
-      repeat_days: r === 'weekdays' ? rd : null, remind_time: time.value || null, checklist, pet_ids: [...petIds] };
+      repeat_days: r === 'weekdays' ? rd : null, remind_time: time.value || null, checklist, pet_ids: [...petIds], priority: prio.checked };
     if (existing && (row.remind_time !== (existing.remind_time ? String(existing.remind_time).slice(0, 5) : null) || row.due_date !== existing.due_date)) row.reminded_on = null;
     save.disabled = true;
     if (await run(existing ? sb.from('tasks').update(row).eq('id', existing.id) : sb.from('tasks').insert(row), 'Gespeichert')){ close(); reload('tasks'); }
@@ -3430,7 +4006,8 @@ function taskSheet(existing = null, pre = {}){
   } }, existing ? 'Speichern' : 'Aufgabe anlegen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('tasks', existing, 'Aufgabe gelöscht'); } }, icon('trash', 18), 'Aufgabe löschen') : null;
   const close = openSheet(existing ? 'Aufgabe bearbeiten' : 'Neue Aufgabe', [
-    field('Was?', title), field('Kategorie', catChips, cat), field('Wer?', whoSel),
+    field('Was?', title, h('label', { class: 'swrow', style: 'padding:10px 2px 0' }, h('span', { class: 'grow' }, icon('flag', 15), ' Wichtig (oben anzeigen)'), prio)),
+    field('Kategorie', catChips, cat), field('Wer?', whoSel),
     state.pets.length ? field('Für welche Tiere?', petSel) : null,
     field('Bis wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('In 1 Woche', () => plusDays(7)), dq('Kein Datum', () => ''))),
     field('Wiederholen', rep, daysBox),
@@ -3550,13 +4127,15 @@ function settingsSheet(){
   const close = openSheet('Einstellungen', [
     h('button', { class: 'helpbtn', onclick: () => { close(); setTimeout(helpSheet, 200); } }, icon('book', 22),
       h('span', { class: 'grow' }, h('b', {}, 'Hilfe & alle Funktionen'), h('span', {}, 'Was kann die App? Alles einfach erklärt')), icon('chev-right', 18)),
+    h('button', { class: 'helpbtn', onclick: () => { close(); setTimeout(changelogSheet, 200); } }, icon('sparkles', 22),
+      h('span', { class: 'grow' }, h('b', {}, 'Was ist neu?'), h('span', {}, 'Version ' + APP_VERSION + ' und alle früheren Versionen')), icon('chev-right', 18)),
     group('Push-Nachrichten', pushBox,
       h('div', { class: 'swlist' },
         toggle('order', 'Neue Bestellungen & Antworten'), toggle('status', 'Essens-Status (angenommen, kocht, fertig)'),
         toggle('task', 'Neue Aufgaben für mich'), toggle('remind', 'Aufgaben-Erinnerungen mit Uhrzeit'),
         toggle('daily', 'Morgen-Übersicht'), toggle('pantry', 'Vorrat läuft bald ab'),
         toggle('rating', 'Bewertungen (Erinnerung & aufgedeckt)'), toggle('streak', 'Serie reißt ab (abends)'),
-        toggle('feed', 'Tiere füttern (falls noch offen)'), toggle('contract', 'Kündigungsfristen'),
+        toggle('feed', 'Tiere füttern (falls noch offen)'), toggle('petfood', 'Katzenfutter wird knapp'), toggle('contract', 'Kündigungsfristen'),
         toggle('weekly', 'Wochenrückblick'), toggle('monthly', 'Monats-Rückblick'), toggle('birthday', 'Geburtstage'),
         quietT, quietBox),
       h('div', { class: 'swlist', style: 'margin-top:10px' },
@@ -3583,6 +4162,17 @@ function settingsSheet(){
       field('Ecken', shape),
       field('Hintergrund', bg),
       field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
+    group('Anpassen',
+      h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => catsManager(), 200); } }, icon('tag', 18), 'Kategorien & Lagerorte'),
+      h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => tplSheet(), 200); } }, icon('message', 18), 'Wunsch-Vorlagen'),
+      h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(splitSheet, 200); } }, icon('wallet', 18), 'Aufteilung im Haushaltsbuch (' + splitCfg().pct + '/' + (100 - splitCfg().pct) + ')'),
+      field('„Bald ablaufend“ ab', chipSelect([1, 2, 3, 5, 7].map(v => ({ v, l: v + (v === 1 ? ' Tag' : ' Tage') })), warnDays(), v => setCfg('expiry_days', v, 'Gespeichert')),
+        h('div', { class: 'meta', style: 'margin-top:4px' }, 'Gilt für euch beide – in der App und für die Push-Nachricht.'))),
+    group('Dieses Handy',
+      h('div', { class: 'swlist' },
+        h('label', { class: 'swrow' }, h('span', { class: 'grow' }, icon('phone', 16), ' Vibration'), h('input', { type: 'checkbox', class: 'switch', checked: local('vibe', true) ? true : null, onchange: e => { setLocal('vibe', e.target.checked); if (e.target.checked) vibe(30); } })),
+        h('label', { class: 'swrow' }, h('span', { class: 'grow' }, icon('volume', 16), ' Töne beim Abhaken & Feiern'), h('input', { type: 'checkbox', class: 'switch', checked: local('sound', false) ? true : null, onchange: e => { setLocal('sound', e.target.checked); if (e.target.checked) sound('done'); } })),
+        h('label', { class: 'swrow' }, h('span', { class: 'grow' }, icon('calendar', 16), ' Datum relativ („in 3 Tagen“)'), h('input', { type: 'checkbox', class: 'switch', checked: local('reldates', true) ? true : null, onchange: e => { setLocal('reldates', e.target.checked); render(); } })))),
     group('Daten & App',
       h('button', { class: 'btn ghost block', style: 'background:var(--card);margin-top:8px', onclick: () => { close(); setTab(HOME); setTimeout(startTour, 350); } }, icon('sparkles', 18), 'App-Tour nochmal ansehen'),
       h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(trashSheet, 200); } }, icon('trash', 18), 'Papierkorb' + (state.trash.length ? ' (' + state.trash.length + ')' : '')),
@@ -3590,7 +4180,7 @@ function settingsSheet(){
       h('div', { class: 'note', style: 'margin:0' }, 'Speichert alle Wünsche, Bewertungen, Rezepte, Aufgaben und den Vorrat als Datei.',
         h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: backup }, icon('download', 18), 'Backup herunterladen')),
       h('div', { class: 'note' }, 'iPhone: In Safari auf „Teilen“ → „Zum Home-Bildschirm“.\nAndroid: In Chrome auf ⋮ → „App installieren“.'),
-      h('div', { class: 'meta', style: 'justify-content:center;margin-top:14px' }, 'Unser Zuhause · Version ' + APP_VERSION + ' · ' + syncLabel(),
+      h('div', { class: 'meta', style: 'justify-content:center;margin-top:14px' }, h('button', { style: 'color:inherit;text-decoration:underline', onclick: () => { close(); setTimeout(changelogSheet, 200); } }, 'Version ' + APP_VERSION), ' · ' + syncLabel(),
         h('button', { style: 'color:var(--accent);font-weight:600', onclick: async () => { await checkUpdate(); if (!state.updateReady) toast('Du hast die neueste Version ✓'); else close(); } }, 'Nach Updates suchen'))),
     h('button', { class: 'btn danger block', onclick: async () => { close(); await signOut(); } }, icon('logout', 18), 'Abmelden')]);
 }

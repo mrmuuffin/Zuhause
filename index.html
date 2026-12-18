@@ -336,6 +336,20 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 .ptr .ptri{display:grid;color:var(--accent)}
 .ptr.spin .ptri{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.helpbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin:0 0 14px;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--ink)}
+.helpbtn>.ico:first-child{color:var(--accent)}
+.helpbtn b{display:block;font-size:15.5px}
+.helpbtn span span{font-size:13px;color:var(--muted)}
+details.help{background:var(--card);border-radius:var(--r);margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+details.help summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;font-weight:700;font-size:15.5px;cursor:pointer}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary>.ico:first-child{color:var(--accent)}
+details.help .cnt{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg);border-radius:10px;padding:2px 8px}
+details.help .chev{color:var(--muted);transition:transform .2s}
+details.help[open] .chev{transform:rotate(90deg)}
+.hitem{padding:0 16px 12px 44px}
+.hitem b{font-size:14.5px}
+.hitem p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -370,7 +384,8 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '10.0';
+const APP_VERSION = '10.1';
+const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
 const app = document.getElementById('app');
@@ -1225,7 +1240,7 @@ function renderLogin(){
     btn.disabled = false;
     if (error) err.textContent = 'Benutzername oder Passwort stimmt nicht.';
   } }, user, pw, err, btn);
-  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, h('img', { src: 'icon-192.png', alt: '', style: 'width:96px;height:96px;border-radius:24px' })), h('h1', {}, 'Unser Zuhause'), h('p', {}, 'Essen, Vorrat & Aufgaben'), form));
+  app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, h('img', { src: LOGO, alt: '', style: 'width:96px;height:96px;border-radius:24px' })), h('h1', {}, 'Unser Zuhause'), h('p', {}, 'Essen, Vorrat, Aufgaben & Tiere'), form));
 }
 async function boot(){
   const had = loadCache();
@@ -2334,6 +2349,99 @@ function petFor(name, extra){
   return null;
 }
 
+// ---------- Hilfe: alle Funktionen erklärt ----------
+const HELP = [
+  ['sun', 'Heute', [
+    ['Überblick', 'Die Startseite zeigt alles, was heute wichtig ist: was auf den Tisch kommt, offene Wünsche an dich, Antworten auf deine Wünsche, fällige Aufgaben, Sachen, die bald ablaufen, und was nachgekauft werden muss.'],
+    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für Morgens, Mittags und Abends. Antippen = gefüttert, der kleine Kreis zeigt, wer es war. „Alle morgens/mittags/abends“ hakt alle Katzen bzw. Kaninchen auf einmal ab. Nochmal tippen macht es wieder offen.'],
+    ['Serien', 'Zählt, wie viele Tage am Stück ihr euch etwas gewünscht, Aufgaben erledigt oder zusammen gegessen habt. Der Rekord wird gespeichert. Am Abend kann eine Push-Erinnerung kommen, damit die Serie nicht reißt.'],
+    ['Kündigungsfristen', 'Läuft bei einem Vertrag in den nächsten 30 Tagen die Kündigungsfrist ab, erscheint er hier.'],
+    ['Bewerten', 'Gerichte der letzten 7 Tage, die du noch nicht bewertet hast, tauchen auf der Startseite auf.']]],
+  ['utensils', 'Essen → Wünsche', [
+    ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
+    ['Status', 'Ein Wunsch läuft durch: bestellt → angenommen → in Arbeit → fertig. Bei „fertig“ gibt es Konfetti. Jeder Statuswechsel lässt sich mit „Rückgängig“ zurücknehmen.'],
+    ['Ablehnen & Gegenvorschlag', 'Wer kocht, kann einen Wunsch ablehnen, mit kurzer Begründung und einem Gegenvorschlag. Der andere kann den Vorschlag mit einem Tipp annehmen.'],
+    ['Bewertungen', 'Jeder bewertet für sich mit 1–5 Sternen. Der Durchschnitt erscheint erst, wenn beide bewertet haben, damit sich niemand beeinflussen lässt.']]],
+  ['calendar', 'Essen → Woche', [
+    ['Wochenplan', 'Zeigt für jeden Tag der Woche, was geplant ist. Mit den Pfeilen blätterst du zwischen den Wochen.'],
+    ['Zutaten für die Woche einkaufen', 'Sammelt alle Zutaten der geplanten Gerichte, gleicht sie mit dem Vorrat ab und setzt Fehlendes auf „Nachkaufen“.']]],
+  ['book', 'Essen → Karte', [
+    ['Speisekarte', 'Eure Lieblingsgerichte mit Emoji, Zutaten und Kochanleitung. Antippen = wünschen, Stift = bearbeiten, lange drücken = mehr Optionen (z. B. duplizieren).'],
+    ['Rezept-Import', 'Beim Anlegen einen Rezept-Link (z. B. Chefkoch) einfügen – Name, Zutaten und Schritte werden übernommen. Du kannst auch aus dem Browser über „Teilen“ → Unser Zuhause einen Link schicken.'],
+    ['Zutaten-Check', 'Unter jedem Gericht steht „Alles da“ oder wie viele Zutaten im Vorrat fehlen. Antippen zeigt die Liste und setzt Fehlendes auf die Einkaufsliste.'],
+    ['Kochanleitung', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen.'],
+    ['Glücksrad', 'Wenn ihr euch nicht entscheiden könnt: Rad drehen, es wählt ein Gericht von der Karte.'],
+    ['Lieblings-Kombis', 'Mehrere Gerichte als Paket speichern (z. B. „Filmabend“) und mit einem Tipp zusammen wünschen.']]],
+  ['chart', 'Essen → Statistik', [
+    ['Monats-Rückblick', 'Gerichte, neu Probiertes, Durchschnittssterne, Lieblingsgericht und was jeder gemacht hat. Mit den Pfeilen blättern, mit „Als Bild teilen“ als hübsches Bild verschicken.'],
+    ['Weggeworfen / aufgebraucht', 'Antippen öffnet die Liste aller weggeworfenen und aufgebrauchten Sachen mit Grund, Person und Datum. Jeder Eintrag kann rückgängig gemacht werden.'],
+    ['Erfolge', 'Abzeichen mit Stufen (z. B. 5×, 10×, 25× gewünscht). Bei jeder neuen Stufe gibt es eine kleine Feier.']]],
+  ['package', 'Vorrat', [
+    ['Barcode scannen', 'Kamera auf den Strichcode halten. Name, Marke, Menge, Bild und Kategorie kommen aus der freien Datenbank Open Food Facts; lange Händlertexte werden automatisch gekürzt.'],
+    ['Haltbarkeit', 'Das MHD eintragen, per Foto vom Datum erkennen lassen oder mit +3 Tage / +1 Woche / +1 Monat. Bei „Geöffnet am“ schlägt die App vor, wie lange es offen hält, mit Tipps zur Lagerung.'],
+    ['Füllstand & Menge', 'Der Knopf rechts wechselt zwischen voll, wenig und leer. Mit − und + änderst du die Menge direkt; bei 0 landet es unter „Nachkaufen“.'],
+    ['Lagerort & für wen', 'Kühlschrank, Gefrierfach, Vorratsschrank usw. werden automatisch vorgeschlagen. Unter „Für wen?“ wählst du euch, Kaninchen oder Katzen – oben kannst du danach filtern.'],
+    ['Nachkaufen', 'Alles Leere oder Knappe steht oben als Einkaufsliste. „Gekauft“ setzt es wieder auf voll, „Teilen“ schickt die Liste z. B. per WhatsApp.'],
+    ['Wischen', 'Nach rechts = aufgebraucht, nach links = weggeworfen. Beim Wegwerfen fragt die App kurz nach dem Grund.'],
+    ['Oft gebraucht', 'Beim Hinzufügen erscheinen häufige Sachen als Vorschlag. Ein 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.']]],
+  ['check-circle', 'Aufgaben', [
+    ['Aufgabe anlegen', 'Mit + : Titel, Kategorie, wer (du, der andere oder beide), Datum und optional Uhrzeit für eine Push-Erinnerung.'],
+    ['Wiederholen', 'Täglich, alle 2 Tage, wöchentlich, monatlich oder an bestimmten Wochentagen. Beim Abhaken springt die Aufgabe automatisch zum nächsten Termin.'],
+    ['Checklisten', 'Unterpunkte zum Abhaken, z. B. für den Wocheneinkauf oder den Großputz.'],
+    ['Tier-Aufgaben', 'Tiere auswählen (z. B. „Stall ausmisten“ für Klaus & Emmy) – sie erscheinen dann auch unter Zuhause → Tiere.'],
+    ['Wischen & Filter', 'Nach rechts = erledigt, nach links = löschen. Oben filterst du nach „Meine“, „Alle“ usw.']]],
+  ['paw', 'Zuhause → Tiere', [
+    ['Tierprofil', 'Foto, Art, Geschlecht, Aussehen, Geburtstag, Fütterungszeiten, Gewichtsverlauf (mit Zu- und Abnahme) und Notizen.'],
+    ['Geburtstag', 'Am Geburtstag eines Tieres feiert die App mit Deko und Push-Nachricht.'],
+    ['Fütterungs-Erinnerung', 'Ist zu einer Zeit noch nicht gefüttert, kommt eine Push-Nachricht (Uhrzeiten in den Einstellungen).']]],
+  ['wallet', 'Zuhause → Finanzen', [
+    ['Haushaltsbuch', 'Ausgaben mit Betrag, Kategorie, wer bezahlt hat und Datum. Pro Monat siehst du die Summe und die Aufteilung nach Kategorien.'],
+    ['Wer schuldet wem', 'Geteilte Ausgaben werden 50/50 verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt alles auf null.'],
+    ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.']]],
+  ['file', 'Zuhause → Verträge', [
+    ['Vertrag anlegen', 'Name, Anbieter, Kosten (monatlich bis jährlich), Vertragsende, Kündigungsfrist und automatische Verlängerung.'],
+    ['Fristen', 'Die App rechnet aus, bis wann du kündigen musst, auch über Verlängerungen hinweg, und erinnert 30, 14, 7, 3 und 1 Tag vorher sowie am letzten Tag.'],
+    ['Fixkosten', 'Oben stehen eure Fixkosten pro Monat und pro Jahr.']]],
+  ['sparkles', 'Überall nützlich', [
+    ['Lange drücken', 'Auf Vorrat, Aufgaben, Gerichte, Ausgaben und Verträge lange drücken öffnet ein Menü mit Schnellaktionen wie Duplizieren, Verschieben oder Weitergeben.'],
+    ['Mehrfachauswahl', 'Im Lang-drücken-Menü „Mehrere auswählen“: Einträge antippen und dann gemeinsam erledigen, verschieben oder löschen. Das X oder die Zurück-Taste beendet die Auswahl.'],
+    ['Suche', 'Die Lupe oben durchsucht Gerichte, Vorrat, Aufgaben, Wünsche, Ausgaben, Verträge und Tiere.'],
+    ['Rückgängig', 'Nach fast jeder Aktion erscheint oben für ein paar Sekunden „Rückgängig“.'],
+    ['Papierkorb', 'Gelöschtes bleibt 7 Tage im Papierkorb (Einstellungen → Daten & App) und kann wiederhergestellt werden.'],
+    ['Aktualisieren', 'Ganz oben die Seite nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
+    ['Offline', 'Ohne Internet siehst du die zuletzt geladenen Daten. Speichern klappt wieder, sobald du online bist.'],
+    ['Zurück-Taste', 'Die Zurück-Geste von Android schließt Fenster und springt zurück zur Startseite, statt die App zu verlassen.'],
+    ['Updates', 'Gibt es eine neue Version, erscheint ein Banner „Neue Version verfügbar“ – antippen und fertig.']]],
+  ['bell', 'Push-Nachrichten', [
+    ['Aktivieren', 'Auf der Startseite oder in den Einstellungen auf „Aktivieren“ tippen und erlauben. Gilt pro Handy.'],
+    ['Arten', 'Neue Wünsche, Antworten, Status, Aufgaben-Erinnerungen, Tagesüberblick, Bewerten, Serien, Tiere füttern, Kündigungsfristen, Wochen- und Monatsrückblick und Geburtstage – alles einzeln an- und ausschaltbar.'],
+    ['Uhrzeiten & Ruhezeit', 'Für die meisten Erinnerungen kannst du die Uhrzeit wählen. In der Ruhezeit (z. B. 22–7 Uhr) wird nichts geschickt; Wichtiges kommt danach gesammelt.']]],
+  ['heart', 'Aussehen & Profil', [
+    ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
+    ['Farben', 'Akzentfarbe aus der Liste oder ganz frei wählen, dazu Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
+    ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.']]],
+  ['download', 'Daten & App', [
+    ['Backup', 'Speichert alle Daten als Datei auf dem Handy.'],
+    ['App-Tour', 'Zeigt die Einführung nochmal.'],
+    ['Installieren', 'Android: in Chrome ⋮ → „App installieren“. iPhone: in Safari Teilen → „Zum Home-Bildschirm“.']]]
+];
+function helpSheet(){
+  const q = h('input', { type: 'search', placeholder: 'Funktion suchen …' });
+  const box = h('div', {});
+  const draw = () => {
+    const t = norm(q.value);
+    const secs = HELP.map(([ic, title, items]) => [ic, title, t ? items.filter(([a, b]) => norm(title + ' ' + a + ' ' + b).includes(t)) : items]).filter(x => x[2].length);
+    box.replaceChildren(...(secs.length ? secs.map(([ic, title, items]) => {
+      const d = h('details', { class: 'help' }, h('summary', {}, icon(ic, 18), h('span', { class: 'grow' }, title), h('span', { class: 'cnt' }, String(items.length)), icon('chev-right', 16, 'chev')),
+        items.map(([a, b]) => h('div', { class: 'hitem' }, h('b', {}, a), h('p', {}, b))));
+      if (t) d.open = true;
+      return d;
+    }) : [empty('search', 'Nichts gefunden', 'Versuch ein anderes Wort.')]));
+  };
+  q.addEventListener('input', draw); draw();
+  openSheet('Hilfe & alle Funktionen', [h('div', { class: 'addrow' }, q), box], null, { full: true });
+}
+
 // ===================== QoL (Version 10) =====================
 // ---------- Aktionsmenü (lange drücken) ----------
 function actionSheet(title, actions){
@@ -3402,6 +3510,8 @@ function settingsSheet(){
   drawPush();
   const group = (title, ...kids) => h('div', { class: 'sgroup' }, h('div', { class: 'sgt' }, title), kids);
   const close = openSheet('Einstellungen', [
+    h('button', { class: 'helpbtn', onclick: () => { close(); setTimeout(helpSheet, 200); } }, icon('book', 22),
+      h('span', { class: 'grow' }, h('b', {}, 'Hilfe & alle Funktionen'), h('span', {}, 'Was kann die App? Alles einfach erklärt')), icon('chev-right', 18)),
     group('Push-Nachrichten', pushBox,
       h('div', { class: 'swlist' },
         toggle('order', 'Neue Bestellungen & Antworten'), toggle('status', 'Essens-Status (angenommen, kocht, fertig)'),

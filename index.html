@@ -108,7 +108,7 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .addrow{display:flex;gap:8px;margin-bottom:10px}
 .addrow>button{background:var(--accent);color:var(--accent-ink);border-radius:calc(12px*var(--rk,1));padding:0 15px;display:grid;place-items:center}
 .item,.task{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:calc(14px*var(--rk,1));padding:9px 11px;margin-bottom:6px;box-shadow:var(--shadow)}
-.check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;transition:background .15s,border-color .15s}
+.check{width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);flex:none;display:grid;place-items:center;color:#fff;transition:background .15s,border-color .15s}
 .check.on{background:var(--ok);border-color:var(--ok);animation:pop .25s}
 .check.sm{width:22px;height:22px}
 .task.done .title{text-decoration:line-through;color:var(--muted);font-weight:500}
@@ -350,6 +350,14 @@ details.help[open] .chev{transform:rotate(90deg)}
 .hitem{padding:0 16px 12px 44px}
 .hitem b{font-size:14.5px}
 .hitem p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.catline{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;color:var(--muted);text-align:left;width:100%;flex-wrap:wrap}
+.catline b{color:var(--ink)}
+.catline .chg{margin-left:auto;color:var(--accent);font-weight:650}
+.check.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.task.justdone .title{text-decoration:line-through;opacity:.6;transition:opacity .3s}
+.task.donetoday .title{opacity:.55}
+.okc{color:var(--ok)!important;font-weight:600}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -384,7 +392,7 @@ details.help[open] .chev{transform:rotate(90deg)}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '10.1';
+const APP_VERSION = '10.2';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -816,21 +824,23 @@ const UNITS = ['Stk', 'g', 'kg', 'ml', 'l', 'Pck', 'Dose', 'Fl', 'Glas'];
 const COUNT_UNITS = ['Stk', 'Pck', 'Dose', 'Fl', 'Glas'];
 const LEVELS = { voll: 'Voll', wenig: 'Wenig', leer: 'Leer' };
 const NEXT_LEVEL = { voll: 'wenig', wenig: 'leer', leer: 'voll' };
-const LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorratsschrank', 'archive'], ['Bad', 'droplet'], ['Sonstiges', 'package']];
+const LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vorratsschrank', 'archive'], ['Küche', 'utensils'], ['Abstellkammer', 'package'], ['Bad', 'droplet'], ['Sonstiges', 'tag']];
+const CAT_NAMES = () => CATEGORIES.map(c => c[0]).concat(['Sonstiges']);
 const locIcon = l => (LOCS.find(x => x[0] === l) || [0, 'package'])[1];
 const CATEGORIES = [
-  ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', ' tk ', ' eis', 'eiscreme', 'gefroren']],
-  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'eier']],
-  ['Fleisch & Fisch', 'Kühlschrank', ['hack', 'hähnchen', 'huhn', 'pute', 'rind', 'schwein', 'wurst', 'salami', 'schinken', 'speck', 'lachs', 'fisch', 'thunfisch', 'garnele', 'aufschnitt', 'fleisch', 'steak']],
-  ['Obst & Gemüse', null, ['apfel', 'äpfel', 'banane', 'birne', 'tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'beere', 'zitrone', 'limette', 'avocado', 'pilz', 'champignon', 'obst', 'gemüse', 'rucola', 'lauch', 'ingwer', 'orange', 'traube', 'mango', 'aubergine']],
-  ['Brot & Backwaren', null, ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel']],
-  ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'haferflocken', 'müsli', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagneplatten', 'cornflakes', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche']],
-  ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'essiggurke', 'gewürzgurke', 'cornichon', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'marmelade', 'konfitüre', 'honig', 'nutella']],
-  ['Gewürze & Öle', 'Vorratsschrank', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'öl', 'essig', 'sojasauce', 'zimt']],
-  ['Snacks & Süßes', 'Vorratsschrank', ['schokolade', 'schoko', 'chips', 'keks', 'gummibär', 'süßigkeit', 'snack', 'nüsse', 'popcorn', 'riegel', 'kuchen']],
-  ['Getränke', 'Vorratsschrank', ['wasser', 'saft', 'cola', 'limo', 'bier', 'wein', 'sekt', 'kaffee', ' tee', 'smoothie', 'sprudel', 'mate', 'eistee']],
-  ['Tierbedarf', 'Sonstiges', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenstreu', 'streu', 'heu', 'stroh', 'leckerli', 'nager', 'kaninchenfutter', 'whiskas', 'sheba', 'kitekat', 'catsan', 'einstreu', 'katzengras']],
-  ['Drogerie & Haushalt', 'Bad', ['klopapier', 'toilettenpapier', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'deo', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'zewa', 'zahnbürste', 'rasier']]
+  ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', 'tk', 'eis', 'pizza', 'eiscreme', 'speiseeis', 'gefroren', 'pommes', 'kroketten', 'fischstäbchen', 'tiefkühlpizza', 'rahmspinat', 'frozen', 'tiefkühlprodukte']],
+  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'eier', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'kefir', 'buttermilch', 'frischkäse', 'mascarpone', 'ricotta', 'halloumi', 'gouda', 'emmentaler', 'parmesan', 'camembert', 'margarine', 'milchprodukte', 'dairies', 'milchreis']],
+  ['Fleisch & Fisch', 'Kühlschrank', ['hack', 'hackfleisch', 'hähnchen', 'hühnchen', 'huhn', 'pute', 'puten', 'truthahn', 'ente', 'rind', 'rinder', 'schwein', 'schweine', 'lamm', 'wurst', 'würstchen', 'wiener', 'salami', 'schinken', 'speck', 'lachs', 'fisch', 'garnele', 'shrimp', 'aufschnitt', 'fleisch', 'steak', 'schnitzel', 'filet', 'gulasch', 'braten', 'frikadelle', 'bratwurst', 'leberkäse', 'mett', 'kassler', 'geflügel', 'fleischwaren', 'meats', 'seafood']],
+  ['Obst & Gemüse', null, ['apfel', 'äpfel', 'banane', 'birne', 'tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'beere', 'zitrone', 'limette', 'avocado', 'pilz', 'champignon', 'obst', 'gemüse', 'rucola', 'lauch', 'porree', 'ingwer', 'orange', 'traube', 'mango', 'aubergine', 'rote bete', 'kohlrabi', 'sellerie', 'fenchel', 'radieschen', 'pastinake', 'kohl', 'kürbis', 'süßkartoffel', 'kiwi', 'ananas', 'melone', 'pfirsich', 'nektarine', 'pflaume', 'kirsche', 'mandarine', 'clementine', 'feldsalat', 'chicorée', 'mangold', 'petersilie', 'schnittlauch', 'dill', 'kräuter', 'fruits', 'vegetables']],
+  ['Brot & Backwaren', 'Küche', ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel', 'laugen', 'ciabatta', 'knäckebrot', 'zwieback', 'aufback', 'semmel', 'backwaren', 'breads']],
+  ['Frühstück & Aufstriche', 'Vorratsschrank', ['marmelade', 'konfitüre', 'fruchtaufstrich', 'honig', 'nutella', 'nussnougat', 'aufstrich', 'erdnussbutter', 'müsli', 'cornflakes', 'haferflocken', 'granola', 'porridge', 'cerealien', 'frühstück', 'sirup', 'breakfast']],
+  ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagne', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche', 'grieß', 'stärke', 'backmischung', 'kartoffelpüree', 'polenta', 'schupfnudel', 'ravioli', 'pastas', 'cereals']],
+  ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'essiggurke', 'gewürzgurke', 'cornichon', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'mayonnaise', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'bouillon', 'fond', 'suppe', 'eintopf', 'oliven', 'kapern', 'konserve', 'remoulade', 'dressing', 'chutney', 'hollandaise', 'fertiggericht', 'thunfisch', 'sardinen', 'konserven', 'saucen', 'sauces']],
+  ['Gewürze & Öle', 'Küche', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'öl', 'essig', 'sojasauce', 'zimt', 'muskat', 'kurkuma', 'kreuzkümmel', 'chili', 'vanille', 'balsamico', 'olivenöl', 'rapsöl', 'thymian', 'rosmarin', 'gewürze', 'spices', 'oils']],
+  ['Snacks & Süßes', 'Vorratsschrank', ['schokolade', 'schoko', 'chips', 'keks', 'gummibär', 'süßigkeit', 'snack', 'nüsse', 'nuss', 'popcorn', 'riegel', 'kuchen', 'praline', 'bonbon', 'lakritz', 'waffel', 'cracker', 'salzstangen', 'flips', 'mandeln', 'cashew', 'studentenfutter', 'trockenobst', 'süßwaren', 'kaugummi', 'muffin', 'snacks', 'sweets']],
+  ['Getränke', 'Abstellkammer', ['wasser', 'saft', 'cola', 'limo', 'limonade', 'bier', ' wein ', 'rotwein', 'weißwein', 'sekt', 'kaffee', 'tee', 'smoothie', 'sprudel', 'mate', 'eistee', 'schorle', 'nektar', 'energy', 'espresso', 'kakao', 'prosecco', 'likör', 'gin', 'vodka', 'rum', 'whisky', 'getränke', 'beverages', 'kapseln']],
+  ['Tierbedarf', 'Abstellkammer', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenstreu', 'streu', 'heu', 'stroh', 'leckerli', 'nager', 'kaninchenfutter', 'whiskas', 'sheba', 'kitekat', 'catsan', 'einstreu', 'katzengras', 'katzenmilch', 'felix', 'animonda', 'miamor', 'häppchen', 'tiernahrung', 'katzennahrung', 'tierfutter', 'kratzbaum', 'katzenspielzeug']],
+  ['Drogerie & Haushalt', 'Bad', ['klopapier', 'toilettenpapier', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'deo', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'tabs', 'zewa', 'zahnbürste', 'rasier', 'weichspüler', 'reiniger', 'entkalker', 'alufolie', 'frischhaltefolie', 'backpapier', 'batterien', 'creme', 'lotion', 'tampons', 'binden', 'wattepads', 'glühbirne', 'kerzen', 'gefrierbeutel', 'drogerie']]
 ];
 const kwText = v => ' ' + String(v || '').toLowerCase().replace(/[-,.;:/()]+/g, ' ').replace(/\s+/g, ' ') + ' ';
 // Treffer bewerten: deutsches Hauptwort steht am Wortende („Hühnereier-Spätzle“ ist Spätzle, kein Huhn)
@@ -856,6 +866,13 @@ function bestMatch(list, keysOf, text, min = 1, modOf = () => false, capOf = () 
 function categoryOf(name, extra){
   const c = bestMatch(CATEGORIES, x => x[2], name) || bestMatch(CATEGORIES, x => x[2], extra);
   return c ? c[0] : 'Sonstiges';
+}
+// Kategorie eines Vorrats-Eintrags: eigene Wahl > nur für Tiere > Erkennung
+function categoryFor(p){
+  if (p.category) return p.category;
+  const fw = forWhom(p);
+  if (!fw.includes('menschen') || petFor(p.name)) return 'Tierbedarf';
+  return categoryOf(p.name);
 }
 const catDefaultLoc = c => (CATEGORIES.find(x => x[0] === c) || [])[1] || null;
 // open = Richtwert in Tagen nach dem Öffnen · mod = darf als Wort-Vorderteil zählen (Hähnchen-brustfilet) · useBy = Verbrauchsdatum
@@ -2344,7 +2361,7 @@ const WHO = () => [['menschen', state.profiles.map(p => p.name).join(' & ') || '
 const forWhom = p => Array.isArray(p.for_whom) && p.for_whom.length ? p.for_whom : ['menschen'];
 function petFor(name, extra){
   const t = kwText(name) + kwText(extra);
-  if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch'].some(k => t.includes(k))) return ['katzen'];
+  if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch', 'häppchen', 'katzennahrung', 'animonda', 'miamor', 'gourmet gold', 'perfect fit', 'cat food'].some(k => t.includes(k))) return ['katzen'];
   if (['kaninchen', ' heu ', 'heu ', ' stroh ', 'nager', 'einstreu', 'knabber', 'kleintier'].some(k => t.includes(k))) return ['kaninchen'];
   return null;
 }
@@ -2921,7 +2938,7 @@ function viewPantry(){
   const soon = list.filter(p => { const e = p.level !== 'leer' && effExpiry(p); return e && dayDiff(e) <= 3; }).sort((a, b) => effExpiry(a).localeCompare(effExpiry(b)));
   const rest = list.filter(p => p.level !== 'leer' && !soon.includes(p));
   const groups = {};
-  rest.forEach(p => { const c = categoryOf(p.name); (groups[c] = groups[c] || []).push(p); });
+  rest.forEach(p => { const c = categoryFor(p); (groups[c] = groups[c] || []).push(p); });
   const order = CATEGORIES.map(c => c[0]).concat(['Sonstiges']);
   const month = todayStr().slice(0, 7);
   const wThis = state.plog.filter(l => l.action === 'weggeworfen' && localDay(l.created_at).slice(0, 7) === month).length;
@@ -3023,14 +3040,20 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const syncShort = () => { shortBtn.style.display = name.value.length > 28 && shortName(name.value, p.brand) !== name.value ? '' : 'none'; };
   name.addEventListener('input', syncShort); syncShort();
   const qty = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', placeholder: 'Menge (optional)', value: p.qty != null ? p.qty : '' });
-  const unit = chipSelect([{ v: null, l: '–' }].concat(UNITS.map(u => ({ v: u, l: u }))), p.unit || null, null, 'scroll');
+  const unit = chipSelect([{ v: null, l: '–' }].concat(UNITS.map(u => ({ v: u, l: u }))), p.unit || null);
   const level = chipSelect([{ v: 'voll', l: 'Voll' }, { v: 'wenig', l: 'Wenig' }, { v: 'leer', l: 'Leer' }], p.level || 'voll');
   let locTouched = !!p.location;
   let whoTouched = !!(existing && existing.for_whom);
-  const whoSel = multiChip(WHO().map(([v, l, e]) => ({ v, l: e + ' ' + l })), forWhom(p), () => { whoTouched = true; });
+  let whoSync = false;
+  const whoSel = multiChip(WHO().map(([v, l, e]) => ({ v, l: e + ' ' + l })), forWhom(p), () => { if (whoSync) return; whoTouched = true; upd(); });
   whoSel.get = () => { const v = [...whoSel.querySelectorAll('.chip.on')].map(b => WHO()[[...whoSel.children].indexOf(b)][0]); return v.length ? v : ['menschen']; };
-  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS.map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; upd(); }, 'scroll');
-  const catLine = h('div', { class: 'meta', style: 'margin-top:6px' });
+  const loc = chipSelect([{ v: null, l: '–' }].concat(LOCS.map(l => ({ v: l[0], l: [icon(l[1], 15), l[0]] }))), p.location || null, () => { locTouched = true; upd(); });
+  const catLine = h('button', { type: 'button', class: 'catline', onclick: () => { catPick.style.display = catPick.style.display === 'none' ? '' : 'none'; } });
+  let catManual = p.category || null;
+  const catPick = h('div', { class: 'chips', style: 'display:none;margin-top:8px' });
+  const drawCatPick = () => catPick.replaceChildren(...[[null, '✨ Automatisch']].concat(CAT_NAMES().map(c => [c, c])).map(([v, l]) =>
+    h('button', { type: 'button', class: 'chip' + (catManual === v ? ' on' : ''), onclick: () => { catManual = v; drawCatPick(); catPick.style.display = 'none'; if (!locTouched && v) loc.set(catDefaultLoc(v)); upd(); } }, l)));
+  drawCatPick();
   const bb = h('input', { type: 'date', value: p.best_before || '' });
   const opened = h('input', { type: 'date', value: p.opened_at || '' });
   let keepTouched = p.keep_days != null;
@@ -3038,12 +3061,14 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const advice = h('div', { class: 'advice' });
   const effLine = h('div', { class: 'effline' });
   const upd = () => {
-    const cat = categoryOf(name.value, p._cats);
+    if (!whoTouched){ const pf = petFor(name.value, p._cats); const want = pf || ['menschen'];
+      whoSync = true; [...whoSel.children].forEach((b, i) => { const on = want.includes(WHO()[i][0]); if (b.classList.contains('on') !== on) b.click(); }); whoSync = false; }
+    const auto = categoryFor({ name: name.value, for_whom: whoSel.get() });
+    const autoX = auto === 'Sonstiges' && p._cats ? categoryOf('', p._cats) : auto;
+    const cat = catManual || autoX;
     if (!locTouched) loc.set(catDefaultLoc(cat));
     const sh = shelfFor(name.value, p._cats, loc.get());
-    catLine.replaceChildren(icon('tag', 13), ' Kategorie: ' + cat + (sh ? ' · erkannt als ' + sh.l : ''));
-    if (!whoTouched){ const pf = petFor(name.value, p._cats); const want = pf || ['menschen'];
-      [...whoSel.children].forEach((b, i) => { const on = want.includes(WHO()[i][0]); if (b.classList.contains('on') !== on) b.click(); }); whoTouched = false; }
+    catLine.replaceChildren(icon('tag', 14), h('span', {}, 'Kategorie: ', h('b', {}, cat), catManual ? '' : ' (automatisch)', sh ? ' · ' + sh.l : ''), h('span', { class: 'chg' }, 'ändern'));
     if (!keepTouched) keep.value = sh && sh.open ? sh.open : '';
     const out = [];
     if (sh){
@@ -3071,10 +3096,13 @@ function itemSheet(existing = null, pre = {}, restock = false){
     let qv = qty.value === '' ? null : Number(String(qty.value).replace(',', '.'));
     if (qv != null && isNaN(qv)) qv = null;
     let lv = level.get(); if (qv === 0) lv = 'leer';
-    const row = { name: n, brand: p.brand || null, barcode: p.barcode || null, image_url: safeImg(p.image_url), qty: qv, unit: unit.get(), level: lv, for_whom: whoSel.get(), location: loc.get(),
+    const row = { name: n, brand: p.brand || null, barcode: p.barcode || null, image_url: safeImg(p.image_url), qty: qv, unit: unit.get(), level: lv, for_whom: whoSel.get(), category: catManual, location: loc.get(),
       best_before: bb.value || null, opened_at: opened.value || null, keep_days: keep.value === '' ? null : parseInt(keep.value, 10), updated_at: nowIso() };
     save.disabled = true;
-    const ok = await run(existing ? sb.from('pantry').update(row).eq('id', existing.id) : sb.from('pantry').insert(row), restock ? 'Aufgefüllt ✓' : 'Gespeichert');
+    const send = r => existing ? sb.from('pantry').update(r).eq('id', existing.id) : sb.from('pantry').insert(r);
+    let res = await send(row);
+    if (res.error && /category|column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){ delete row.category; res = await send(row); }
+    const ok = await run(Promise.resolve(res), restock ? 'Aufgefüllt ✓' : 'Gespeichert');
     if (ok){ close(); reload('pantry'); } else save.disabled = false;
   } }, restock ? [icon('check', 18), 'Gekauft & eingeräumt'] : existing ? 'Speichern' : 'In den Vorrat');
   const gone = existing && !restock && existing.level !== 'leer' ? h('div', { class: 'btnrow', style: 'margin-top:10px' },
@@ -3091,7 +3119,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
       name.value = r.name; name.dispatchEvent(new Event('input')); recentBox.remove(); } }, r.p && r.p.level === 'leer' ? '🛒 ' + r.name : r.name)))) : null;
   const scanBtn = !existing && !p.barcode ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); startScan(); } }, icon('scan', 18), 'Barcode scannen statt eintippen') : null;
   const close = openSheet(restock ? 'Gekauft: ' + p.name : existing ? 'Vorrat bearbeiten' : 'Neu im Vorrat', [
-    scanBtn, recentBox, head, field('Was?', name, shortBtn, catLine), field('Menge', qty, unit),
+    scanBtn, recentBox, head, field('Was?', name, shortBtn, catLine, catPick), field('Menge', qty, unit),
     restock ? null : field('Füllstand', level),
     state.pets.length ? field('Für wen?', whoSel) : null,
     field('Lagerort', loc),
@@ -3311,15 +3339,22 @@ function viewTasks(){
     state.tasks.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:16px' }, 'Tipp: nach rechts wischen = erledigt, nach links = löschen') : null);
 }
 function taskRow(t, plain){
+  const doneToday = !t.done && t.repeat && t.repeat !== 'none' && t.done_at && localDay(t.done_at) === todayStr() && t.due_date > todayStr();
   const late = !t.done && t.due_date && t.due_date < todayStr();
   const cl = Array.isArray(t.checklist) ? t.checklist : [];
-  const row = h('div', { class: 'task' + (t.done ? ' done' : '') },
-    h('button', { class: 'check' + (t.done ? ' on' : ''), 'aria-label': 'Erledigt', onclick: () => toggleTask(t) }, t.done ? icon('check', 15) : ''),
+  const row = h('div', { class: 'task' + (t.done ? ' done' : '') + (doneToday ? ' donetoday' : '') },
+    h('button', { class: 'check' + (t.done || doneToday ? ' on' : ''), 'aria-label': 'Erledigt', onclick: e => {
+      const b = e.currentTarget;
+      if (doneToday){ undoRepeatDone(t); return; }
+      if (!t.done){ b.classList.add('on', 'pop'); b.replaceChildren(icon('check', 17)); row.classList.add('justdone'); vibe(20); setTimeout(() => toggleTask(t), 420); }
+      else toggleTask(t);
+    } }, t.done || doneToday ? icon('check', 17) : ''),
     h('div', { class: 'grow', onclick: () => taskSheet(t) },
       h('div', { class: 'title' }, t.title),
       h('div', { class: 'meta' },
         t.category ? h('span', { class: 'tag' }, icon(catIcon(t.category), 12), t.category) : null,
         t.assignee ? who(t.assignee) : h('span', {}, icon('users', 14), 'Beide'),
+        doneToday ? h('span', { class: 'okc' }, icon('check', 13), 'heute erledigt · nächstes Mal ' + dayLabel(t.due_date)) :
         t.due_date ? h('span', { class: late ? 'late' : '' }, icon('calendar', 13), dayLabel(t.due_date)) : null,
         t.remind_time ? h('span', {}, icon('bell', 13), String(t.remind_time).slice(0, 5)) : null,
         t.repeat && t.repeat !== 'none' ? h('span', {}, icon('repeat', 13), repeatLabel(t)) : null,
@@ -3330,6 +3365,9 @@ function taskRow(t, plain){
   return swipeable(row, {
     right: { icon: 'check', label: t.done ? 'Wieder offen' : 'Erledigt', color: 'var(--ok)', fn: () => toggleTask(t) },
     left: plain ? null : { icon: 'trash', label: 'Löschen', color: 'var(--late)', fn: () => deleteRow('tasks', t, 'Aufgabe gelöscht') } });
+}
+async function undoRepeatDone(t){
+  await changeRow('tasks', t, { due_date: localDay(t.done_at) < t.due_date ? localDay(t.done_at) : todayStr(), done_at: null }, 'Wieder offen');
 }
 async function toggleTask(t){
   const now = nowIso();

@@ -303,6 +303,39 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 .tour.center .tour-tip{top:50%;transform:translateY(-50%)}
 .banner.slim{padding:7px 8px 7px 12px;font-size:13.5px;gap:8px}
 .streak .sr{font-size:10.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:.85}
+.mline .lbl{flex:1 0 auto;white-space:nowrap}
+.mline>b{flex:0 1 auto;min-width:0;text-align:right;line-height:1.3;overflow-wrap:anywhere}
+.mline.tap{cursor:pointer}
+.mline.tap>.ico:last-child{color:var(--muted);flex:none;margin-left:-4px}
+.hsearch{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);margin-right:4px}
+.actlist{display:flex;flex-direction:column;gap:4px}
+.actbtn{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:calc(12px*var(--rk,1));background:var(--bg);font-weight:600;font-size:15.5px;text-align:left;color:var(--ink)}
+.actbtn .ico{color:var(--accent)}
+.actbtn .sub{margin-left:auto;color:var(--muted);font-weight:500;font-size:13.5px}
+.actbtn.danger,.actbtn.danger .ico{color:var(--late)}
+.selmode{cursor:pointer}
+.selmode.picked{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.selbox{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}
+.picked .selbox{background:var(--accent);border-color:var(--accent)}
+.selbar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:6;background:var(--card);border-radius:calc(18px*var(--rk,1));box-shadow:0 8px 30px rgba(0,0,0,.25);padding:8px 10px 10px;animation:drop .2s}
+.selhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.selx{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink)}
+.selacts{display:flex;gap:6px}
+.selact{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:calc(12px*var(--rk,1));background:var(--bg);font-size:11.5px;font-weight:650;color:var(--ink)}
+.selact .ico{color:var(--accent)}
+.selact.danger,.selact.danger .ico{color:var(--late)}
+.selact[disabled]{opacity:.4}
+.qpm{display:flex;gap:4px;flex:none}
+.recent{margin:0 0 10px}
+.toast.reason{flex-direction:column;align-items:stretch;gap:8px;width:min(92vw,420px)}
+.toast.reason .rhead{display:flex;align-items:center;gap:10px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchips button{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) - 44px);left:50%;transform:translate(-50%,0);z-index:20;background:var(--card);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.18);border-radius:22px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s}
+.ptr.show{opacity:1}
+.ptr .ptri{display:grid;color:var(--accent)}
+.ptr.spin .ptri{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -337,7 +370,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '9.2';
+const APP_VERSION = '10.0';
 // =============================
 
 const app = document.getElementById('app');
@@ -477,7 +510,7 @@ function toast(msg, undo){
 const sheetStack = [];
 let trap = false, ignorePop = false;
 const HOME = 'heute';
-const needTrap = () => sheetStack.length > 0 || (state.ready && (state.tab !== HOME || (state.tab === 'essen' && state.essenView !== 'wuensche')));
+const needTrap = () => sheetStack.length > 0 || !!state.sel || (state.ready && (state.tab !== HOME || (state.tab === 'essen' && state.essenView !== 'wuensche')));
 function syncTrap(){
   setTimeout(() => {
     if (needTrap()){ if (!trap){ try { history.pushState({ wz: 1 }, ''); trap = true; } catch (e) {} } }
@@ -486,6 +519,7 @@ function syncTrap(){
 }
 function goBack(){
   if (sheetStack.length){ sheetStack[sheetStack.length - 1](); return; }
+  if (state.sel){ endSelect(); return; }
   if (state.tab === 'essen' && state.essenView !== 'wuensche'){ state.essenView = 'wuensche'; render(); syncTrap(); return; }
   if (state.tab === 'zuhause' && state.homeView !== 'tiere'){ state.homeView = 'tiere'; render(); syncTrap(); return; }
   if (state.tab !== HOME) setTab(HOME);
@@ -905,7 +939,7 @@ const fmtQty = p => p.qty == null ? '' : String(Number(p.qty)).replace('.', ',')
 // ---------- Zustand ----------
 const state = { user: null, ready: false, tab: HOME, essenView: 'wuensche', taskFilter: 'alle', showDone: false, weekOffset: 0,
   pantryQuery: '', loc: 'alle', pushState: null, bannerHidden: false,
-  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], homeView: 'tiere', forWho: 'alle' };
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], trash: [], sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
 const TABS = [
   { k: 'heute',    l: 'Heute',    i: 'sun',          t: 'Heute' },
   { k: 'essen',    l: 'Essen',    i: 'utensils',     t: 'Essen' },
@@ -926,7 +960,7 @@ tabFromHash(location.hash.slice(1));
 window.addEventListener('hashchange', () => { if (state.ready && tabFromHash(location.hash.slice(1))){ render(); window.scrollTo(0, 0); syncTrap(); } });
 let lastVK = '';
 function setTab(k){
-  state.tab = k;
+  state.tab = k; state.sel = null;
   if (k === 'essen') state.essenView = state.essenView || 'wuensche';
   try { history.replaceState(history.state, '', '#' + k); } catch (e) {}
   render(); window.scrollTo(0, 0); syncTrap();
@@ -950,9 +984,10 @@ const LOAD = {
   pets:       () => sb.from('pets').select('*').order('created_at'),
   feedings:   () => sb.from('feedings').select('*').gte('day', ymd(addDays(new Date(), -40))),
   expenses:   () => sb.from('expenses').select('*').order('day', { ascending: false }).limit(3000),
-  contracts:  () => sb.from('contracts').select('*').order('created_at')
+  contracts:  () => sb.from('contracts').select('*').order('created_at'),
+  trash:      () => sb.from('trash').select('*').order('created_at', { ascending: false }).limit(300)
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts' };
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash' };
 const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
 const cacheKey = () => 'wz-data-' + me();
 let saveTimer;
@@ -973,10 +1008,11 @@ async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
   let failed = false, net = false;
   res.forEach((r, i) => {
-    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else toast('Fehler beim Laden: ' + r.error.message); }
+    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (tables[i] !== 'trash') toast('Fehler beim Laden: ' + r.error.message); }
     else state[KEY[tables[i]]] = r.data || [];
   });
   state.offline = net;
+  if (!net) state.lastSync = Date.now();
   if (!failed) saveCache();
   if (state.ready) render();
 }
@@ -992,9 +1028,10 @@ async function run(promise, okMsg){
 }
 async function deleteRow(table, row, msg){
   if (!await run(sb.from(table).delete().eq('id', row.id))) return false;
-  reload(table);
-  const clean = {}; for (const [k, v] of Object.entries(row)) if (!k.startsWith('_')) clean[k] = v;
-  toast(msg, async () => { if (await run(sb.from(table).insert(clean), 'Wiederhergestellt')) reload(table); });
+  const clean = cleanRow(row);
+  const tr = await toTrash(table, [clean]);
+  reload(table, 'trash');
+  toast(msg, async () => { if (await run(sb.from(table).insert(clean), 'Wiederhergestellt')){ if (tr.length) await sb.from('trash').delete().in('id', tr); reload(table, 'trash'); } });
   return true;
 }
 async function changeRow(table, row, changes, msg){
@@ -1200,6 +1237,7 @@ async function boot(){
     return renderNameSetup();
   }
   state.ready = true;
+  if (!window.__pull){ window.__pull = 1; setupPull(); setTimeout(purgeTrash, 4000); }
   subscribe();
   render();
   checkUpdate();
@@ -1262,9 +1300,10 @@ function render(){
     h('header', {},
       showBack ? h('button', { class: 'hback', 'aria-label': 'Zurück', onclick: goBack }, icon('arrow-left', 22)) : null,
       h('h1', {}, tab.t),
+      h('button', { class: 'hsearch', 'aria-label': 'Suchen', onclick: searchSheet }, icon('search', 21)),
       h('button', { class: 'meBtn', onclick: settingsSheet, 'aria-label': 'Einstellungen' }, avatar(me(), 36))),
     h('main', { class: anim ? 'anim' : '' }, topBanners(), views[state.tab]()),
-    fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, icon('plus', 26)) : null,
+    state.sel ? selectBar() : fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, icon('plus', 26)) : null,
     h('nav', {}, TABS.map(x => h('button', { class: x.k === state.tab ? 'on' : '', onclick: () => setTab(x.k) },
       h('span', { class: 'i' }, icon(x.i, 21)), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
   );
@@ -1951,7 +1990,8 @@ function monthCard(){
   if (state.monthOffset == null) state.monthOffset = new Date().getDate() <= 7 ? -1 : 0;
   const off = state.monthOffset, m = monthData(off);
   const tile = (v, l) => h('div', { class: 'tile', style: 'box-shadow:none;background:var(--bg);padding:8px 4px' }, h('b', { style: 'font-size:19px' }, String(v)), h('span', {}, l));
-  const line = (ic, label, val) => h('div', { class: 'mline' }, icon(ic, 16), h('span', { class: 'grow' }, label), h('b', {}, val));
+  const line = (ic, label, val, fn) => h('div', { class: 'mline' + (fn ? ' tap' : ''), onclick: fn || null }, icon(ic, 16), h('span', { class: 'lbl' }, label), h('b', {}, val), fn ? icon('chev-right', 16) : null);
+  const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   return h('div', { class: 'card', id: 'monat' },
     h('div', { class: 'weeknav', style: 'margin-bottom:6px' },
       h('button', { class: 'btn', style: 'box-shadow:none;background:var(--bg)', 'aria-label': 'Vorheriger Monat', onclick: () => { state.monthOffset--; render(); } }, icon('chev-left', 18)),
@@ -1962,8 +2002,8 @@ function monthCard(){
     line('trophy', 'Lieblingsgericht', m.top ? m.top[0] + ' (' + m.top[1] + '×)' : '–'),
     line('star', 'Bestbewertet', m.best ? m.best[0] + ' (' + fmtAvg(m.best[1]) + ')' : '–'),
     m.people.map(x => h('div', { class: 'mline' }, avatar(x.p.id, 18), h('span', { class: 'grow' }, x.p.name),
-      h('span', { class: 'meta', style: 'margin:0' }, x.wishes + ' Wünsche · ' + x.cooked + '× gekocht · ' + x.tasks + ' Aufgaben'))),
-    line('trash', 'Weggeworfen / aufgebraucht', m.waste + ' / ' + m.used),
+      h('span', { class: 'meta', style: 'margin:0;text-align:right' }, pl(x.wishes, 'Wunsch', 'Wünsche') + ' · ' + x.cooked + '× gekocht · ' + pl(x.tasks, 'Aufgabe', 'Aufgaben')))),
+    line('trash', 'Weggeworfen / aufgebraucht', m.waste + ' / ' + m.used, m.waste + m.used ? () => plogSheet(m.key) : null),
     h('button', { class: 'btn ghost block', onclick: () => shareMonth(m) }, icon('share', 18), 'Als Bild teilen'));
 }
 async function shareMonth(m){
@@ -2027,18 +2067,24 @@ async function toggleFeed(p, slot){
   const f = fedRow(p, slot);
   if (f){
     state.feedings = state.feedings.filter(x => x !== f); render();
-    await run(sb.from('feedings').delete().eq('id', f.id));
+    if (await run(sb.from('feedings').delete().eq('id', f.id))) toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen', async () => {
+      const r = cleanRow(f); if (await run(sb.from('feedings').insert(r))) reload('feedings'); });
   } else {
     const row = { pet_id: p.id, slot, day: todayStr(), user_id: me() }; const id = uuid(); if (id) row.id = id;
     state.feedings.push(Object.assign({ created_at: nowIso() }, row)); render(); vibe(15);
-    if (await run(sb.from('feedings').insert(row))) logAct('feed');
+    if (await run(sb.from('feedings').insert(row))){ logAct('feed');
+      if (!state._groupFeed) toast(p.name + ' gefüttert ' + petEmoji(p), async () => { if (await run(sb.from('feedings').delete().eq('pet_id', p.id).eq('slot', slot).eq('day', row.day))) reload('feedings'); }); }
   }
   reload('feedings');
 }
 async function feedGroup(ps, slot){
   const todo = ps.filter(p => (p.feed_times || []).includes(slot) && !fedRow(p, slot));
+  state._groupFeed = true;
   for (const p of todo) await toggleFeed(p, slot);
-  if (todo.length) toast(todo.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(todo[0]));
+  state._groupFeed = false;
+  if (todo.length) toast(todo.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(todo[0]), async () => {
+    for (const p of todo) await sb.from('feedings').delete().eq('pet_id', p.id).eq('slot', slot).eq('day', todayStr());
+    reload('feedings'); });
 }
 function feedCard(){
   if (!state.pets.length) return null;
@@ -2146,7 +2192,9 @@ function viewMoney(){
   const bal = Math.round(mine * 100) / 100;
   const settle = async () => {
     const amount = Math.abs(bal), payer = bal < 0 ? me() : other.id;
-    if (await run(sb.from('expenses').insert({ title: 'Ausgleich', amount, paid_by: payer, day: todayStr(), split: false, kind: 'settle', category: 'Ausgleich' }), 'Ausgeglichen – ihr seid quitt 🎉')) reload('expenses');
+    const row = { title: 'Ausgleich', amount, paid_by: payer, day: todayStr(), split: false, kind: 'settle', category: 'Ausgleich' }; const id = uuid(); if (id) row.id = id;
+    if (await run(sb.from('expenses').insert(row))){ reload('expenses');
+      toast('Ausgeglichen – ihr seid quitt 🎉', id ? async () => { if (await run(sb.from('expenses').delete().eq('id', id))) reload('expenses'); } : null); }
   };
   return h('div', {},
     other ? h('div', { class: 'card balance' + (Math.abs(bal) < 0.01 ? ' even' : '') },
@@ -2161,10 +2209,10 @@ function viewMoney(){
       cats.map(([c, v]) => h('div', { class: 'bar' }, h('span', { class: 'bl' }, icon(expIcon(c), 14), ' ', c), h('div', { class: 'bt' }, h('div', { class: 'bf', style: 'width:' + Math.round(v / cats[0][1] * 100) + '%' })), h('b', { style: 'width:auto;min-width:64px' }, EUR.format(v)))),
       h('div', { class: 'mline' }, icon('users', 15), h('span', { class: 'grow' }, 'Bezahlt'), h('span', { class: 'meta', style: 'margin:0' },
         state.profiles.map(p => p.name + ' ' + EUR.format(list.filter(e => e.paid_by === p.id).reduce((s, e) => s + Number(e.amount || 0), 0))).join(' · ')))) : null,
-    list.length ? [h('div', { class: 'section' }, icon('wallet', 15), 'Ausgaben'), list.map(e => h('div', { class: 'item', onclick: () => expenseSheet(e) },
+    list.length ? [h('div', { class: 'section' }, icon('wallet', 15), 'Ausgaben'), list.map(e => longPress(h('div', { class: 'item', onclick: () => expenseSheet(e) },
       h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon(expIcon(e.category), 18)),
       h('div', { class: 'grow' }, h('div', { class: 'title' }, e.title), h('div', { class: 'meta' }, h('span', {}, dayLabel(String(e.day))), e.paid_by ? who(e.paid_by) : null, e.split === false ? h('span', {}, 'nicht geteilt') : null)),
-      h('b', {}, EUR.format(Number(e.amount || 0)))))]
+      h('b', {}, EUR.format(Number(e.amount || 0)))), () => rowMenu('expenses', e, e.title, () => expenseSheet(e))))]
       : empty('wallet', 'Noch keine Ausgaben', 'Trag mit + ein, was ihr ausgebt. Geteilte Ausgaben werden 50/50 verrechnet.'));
 }
 function expenseSheet(existing = null, pre = {}){
@@ -2185,7 +2233,12 @@ function expenseSheet(existing = null, pre = {}){
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Ausgabe eintragen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('expenses', existing, 'Ausgabe gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
-  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [field('Betrag', amount), field('Wofür?', title), field('Kategorie', cat),
+  const recE = !existing && !e.title ? recentExpenses() : [];
+  const recentE = recE.length ? h('div', { class: 'recent' }, h('div', { class: 'meta', style: 'margin:0 0 6px' }, icon('clock', 13), 'Schon mal eingetragen – antippen'),
+    h('div', { class: 'chips scroll' }, recE.map(x => h('button', { type: 'button', class: 'chip', onclick: () => {
+      title.value = x.title; if (x.category) cat.set(x.category); if (!amount.value) amount.value = Number(x.amount).toFixed(2).replace('.', ','); amount.focus(); amount.select && amount.select(); } },
+      icon(expIcon(x.category), 13), x.title)))) : null;
+  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [recentE, field('Betrag', amount), field('Wofür?', title), field('Kategorie', cat),
     field('Wer hat bezahlt?', payer), field('Datum', day),
     h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch 50/50 teilen'), split)), save, del]);
   if (!existing) setTimeout(() => amount.focus(), 250);
@@ -2220,10 +2273,10 @@ function viewContracts(){
     list.length ? h('div', { class: 'tiles', style: 'grid-template-columns:repeat(2,1fr)' },
       h('div', { class: 'tile' }, h('b', {}, EUR.format(m)), h('span', {}, 'Fixkosten pro Monat')),
       h('div', { class: 'tile' }, h('b', {}, EUR.format(m * 12)), h('span', {}, 'pro Jahr'))) : null,
-    list.length ? list.map(c => h('div', { class: 'item', onclick: () => contractSheet(c) },
+    list.length ? list.map(c => longPress(h('div', { class: 'item', onclick: () => contractSheet(c) },
       h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon('file', 18)),
       h('div', { class: 'grow' }, h('div', { class: 'title' }, c.name), h('div', { class: 'meta' }, c.provider ? h('span', {}, c.provider) : null, contractLine(c))),
-      c.cost ? h('div', { style: 'text-align:right' }, h('b', {}, EUR.format(Number(c.cost))), h('div', { class: 'meta', style: 'justify-content:flex-end;margin:0' }, (INTERVALS.find(x => x[0] === c.cost_interval) || INTERVALS[0])[1].toLowerCase())) : null))
+      c.cost ? h('div', { style: 'text-align:right' }, h('b', {}, EUR.format(Number(c.cost))), h('div', { class: 'meta', style: 'justify-content:flex-end;margin:0' }, (INTERVALS.find(x => x[0] === c.cost_interval) || INTERVALS[0])[1].toLowerCase())) : null), () => rowMenu('contracts', c, c.name, () => contractSheet(c))))
       : empty('file', 'Noch keine Verträge', 'Miete, Strom, Handy, Versicherungen, Abos … Die App erinnert euch rechtzeitig an Kündigungsfristen.'),
     list.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:12px' }, 'Erinnerung per Push 30, 14, 7, 3 und 1 Tag vor Ablauf der Kündigungsfrist.') : null);
 }
@@ -2279,6 +2332,329 @@ function petFor(name, extra){
   if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch'].some(k => t.includes(k))) return ['katzen'];
   if (['kaninchen', ' heu ', 'heu ', ' stroh ', 'nager', 'einstreu', 'knabber', 'kleintier'].some(k => t.includes(k))) return ['kaninchen'];
   return null;
+}
+
+// ===================== QoL (Version 10) =====================
+// ---------- Aktionsmenü (lange drücken) ----------
+function actionSheet(title, actions){
+  const close = openSheet(title, [h('div', { class: 'actlist' }, actions.filter(Boolean).map(a =>
+    h('button', { class: 'actbtn' + (a.danger ? ' danger' : ''), onclick: () => { close(); setTimeout(a.fn, 180); } }, icon(a.icon, 19), h('span', {}, a.l), a.sub ? h('span', { class: 'sub' }, a.sub) : null)))]);
+  return close;
+}
+function longPress(el, fn){
+  let tm = null, x0 = 0, y0 = 0, fired = false;
+  const cancel = () => { clearTimeout(tm); tm = null; };
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; fired = false; cancel();
+    tm = setTimeout(() => { tm = null; fired = true; vibe(25); fn(); }, 480); }, { passive: true });
+  el.addEventListener('touchmove', e => { const t = e.touches[0]; if (Math.abs(t.clientX - x0) > 8 || Math.abs(t.clientY - y0) > 8) cancel(); }, { passive: true });
+  el.addEventListener('touchend', cancel); el.addEventListener('touchcancel', cancel);
+  el.addEventListener('contextmenu', e => { e.preventDefault(); if (!fired){ fired = true; fn(); } });
+  el.addEventListener('click', e => { if (fired){ e.stopPropagation(); e.preventDefault(); fired = false; } }, true);
+  return el;
+}
+const dupRow = (row, extra = {}) => { const c = {}; for (const [k, v] of Object.entries(row)) if (!k.startsWith('_') && !['id', 'created_at', 'updated_at', 'created_by'].includes(k)) c[k] = v; return Object.assign(c, extra); };
+async function duplicate(table, row, extra, msg){
+  if (await run(sb.from(table).insert(dupRow(row, extra)), msg || 'Kopie angelegt')) reload(table);
+}
+function pantryMenu(p){
+  actionSheet(p.name, [
+    { icon: 'pencil', l: 'Bearbeiten', fn: () => itemSheet(p) },
+    p.level !== 'leer' ? { icon: 'check', l: 'Aufgebraucht', fn: () => markGone(p, 'verbraucht') } : { icon: 'cart', l: 'Gekauft', fn: () => itemSheet(p, {}, true) },
+    p.level !== 'leer' ? { icon: 'trash', l: 'Weggeworfen', fn: () => markGone(p, 'weggeworfen') } : null,
+    { icon: 'archive', l: 'Lagerort ändern', sub: p.location || '–', fn: () => moveSheet([p]) },
+    { icon: 'plus', l: 'Duplizieren', fn: () => duplicate('pantry', p, { name: p.name + ' (2)' }) },
+    { icon: 'list', l: 'Mehrere auswählen', fn: () => startSelect('pantry', p.id) },
+    { icon: 'x', l: 'Löschen', danger: true, fn: () => deleteRow('pantry', p, p.name + ' gelöscht') }]);
+}
+function taskMenu(t){
+  const other = state.profiles.find(x => x.id !== me());
+  actionSheet(t.title, [
+    { icon: 'pencil', l: 'Bearbeiten', fn: () => taskSheet(t) },
+    { icon: 'check', l: t.done ? 'Wieder öffnen' : 'Erledigt', fn: () => toggleTask(t) },
+    !t.done ? { icon: 'calendar', l: 'Auf morgen verschieben', fn: () => changeRow('tasks', t, { due_date: ymd(addDays(new Date(), 1)) }, 'Auf morgen verschoben') } : null,
+    !t.done && other ? { icon: 'users', l: t.assignee === other.id ? 'Mir zuweisen' : 'An ' + other.name + ' geben', fn: () => changeRow('tasks', t, { assignee: t.assignee === other.id ? me() : other.id }, t.assignee === other.id ? 'Jetzt bei dir' : 'Jetzt bei ' + other.name) } : null,
+    { icon: 'plus', l: 'Duplizieren', fn: () => duplicate('tasks', t, { done: false, done_at: null }) },
+    { icon: 'list', l: 'Mehrere auswählen', fn: () => startSelect('tasks', t.id) },
+    { icon: 'x', l: 'Löschen', danger: true, fn: () => deleteRow('tasks', t, 'Aufgabe gelöscht') }]);
+}
+function dishMenu(m){
+  actionSheet(m.name, [
+    { icon: 'utensils', l: 'Wünschen', fn: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
+    { icon: 'pencil', l: 'Bearbeiten', fn: () => menuSheet(m) },
+    Array.isArray(m.steps) && m.steps.length ? { icon: 'book', l: 'Kochanleitung', fn: () => cookSheet(m) } : null,
+    { icon: 'plus', l: 'Duplizieren', fn: () => duplicate('menu_items', m, { name: m.name + ' (Variante)' }) },
+    { icon: 'x', l: 'Löschen', danger: true, fn: () => deleteRow('menu_items', m, m.name + ' gelöscht') }]);
+}
+function rowMenu(table, row, label, edit){
+  actionSheet(label, [
+    { icon: 'pencil', l: 'Bearbeiten', fn: edit },
+    { icon: 'plus', l: 'Duplizieren', fn: () => duplicate(table, row, table === 'expenses' ? { day: todayStr() } : {}) },
+    { icon: 'x', l: 'Löschen', danger: true, fn: () => deleteRow(table, row, label + ' gelöscht') }]);
+}
+
+// ---------- Mehrfachauswahl ----------
+function startSelect(type, firstId){ state.sel = { type, ids: new Set(firstId ? [firstId] : []) }; render(); syncTrap(); }
+function endSelect(){ state.sel = null; render(); syncTrap(); }
+const selOn = type => state.sel && state.sel.type === type;
+function toggleSel(id){ const s = state.sel.ids; s.has(id) ? s.delete(id) : s.add(id); vibe(8); render(); }
+function selWrap(type, id, row){
+  row.classList.add('selmode'); if (state.sel.ids.has(id)) row.classList.add('picked');
+  row.prepend(h('span', { class: 'selbox' }, state.sel.ids.has(id) ? icon('check', 14) : null));
+  row.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); toggleSel(id); }, true);
+  return h('div', { class: 'swipe' }, row);
+}
+function selectBar(){
+  if (!state.sel) return null;
+  const type = state.sel.type, ids = [...state.sel.ids];
+  const rows = (type === 'pantry' ? state.pantry : state.tasks).filter(x => state.sel.ids.has(x.id));
+  const visible = type === 'pantry' ? state.pantry : state.tasks.filter(t => !t.done || state.showDone);
+  const all = visible.length && visible.every(x => state.sel.ids.has(x.id));
+  const b = (ic, l, fn, cls) => h('button', { class: 'selact' + (cls ? ' ' + cls : ''), disabled: ids.length ? null : true, onclick: fn }, icon(ic, 18), h('span', {}, l));
+  const acts = type === 'pantry' ? [
+    b('check', 'Verbraucht', () => batchGone(rows, 'verbraucht')), b('trash', 'Weggew.', () => batchGone(rows, 'weggeworfen')),
+    b('cart', 'Gekauft', () => batchChange('pantry', rows, { level: 'voll', updated_at: nowIso() }, rows.length + ' wieder da ✓')),
+    b('archive', 'Ort', () => moveSheet(rows)), b('x', 'Löschen', () => batchDelete('pantry', rows), 'danger')]
+  : [b('check', 'Erledigt', () => batchChange('tasks', rows, { done: true, done_at: nowIso() }, rows.length + ' erledigt ✓')),
+    b('calendar', 'Morgen', () => batchChange('tasks', rows, { due_date: ymd(addDays(new Date(), 1)) }, rows.length + ' auf morgen verschoben')),
+    b('x', 'Löschen', () => batchDelete('tasks', rows), 'danger')];
+  return h('div', { class: 'selbar' },
+    h('div', { class: 'selhead' }, h('button', { class: 'selx', 'aria-label': 'Auswahl beenden', onclick: endSelect }, icon('x', 20)),
+      h('b', { class: 'grow' }, ids.length + ' ausgewählt'),
+      h('button', { class: 'link', onclick: () => { state.sel.ids = all ? new Set() : new Set(visible.map(x => x.id)); render(); } }, all ? 'Keine' : 'Alle')),
+    h('div', { class: 'selacts' }, acts));
+}
+async function batchChange(table, rows, ch, msg){
+  if (!rows.length) return;
+  const prevs = rows.map(r => { const p = {}; for (const k of Object.keys(ch)) p[k] = r[k] === undefined ? null : r[k]; return [r.id, p]; });
+  rows.forEach(r => Object.assign(r, ch)); state.sel = null; render(); syncTrap();
+  const ok = await run(sb.from(table).update(ch).in('id', rows.map(r => r.id)));
+  reload(table);
+  if (ok) toast(msg, async () => { for (const [id, p] of prevs) await sb.from(table).update(p).eq('id', id); reload(table); });
+}
+async function batchDelete(table, rows){
+  if (!rows.length) return;
+  const clean = rows.map(cleanRow);
+  state.sel = null; syncTrap();
+  if (!await run(sb.from(table).delete().in('id', rows.map(r => r.id)))){ render(); return; }
+  const tr = await toTrash(table, clean);
+  reload(table, 'trash');
+  toast(rows.length + ' gelöscht', async () => {
+    if (await run(sb.from(table).insert(clean), 'Wiederhergestellt')){ if (tr.length) await sb.from('trash').delete().in('id', tr); reload(table, 'trash'); }
+  });
+}
+async function batchGone(rows, action){
+  rows = rows.filter(p => p.level !== 'leer' || action === 'verbraucht');
+  if (!rows.length){ endSelect(); return; }
+  state.sel = null; syncTrap();
+  const undos = [];
+  for (const p of rows) undos.push(await markGone(p, action, true));
+  reload('pantry', 'pantry_log');
+  const ids = undos.map(u => u && u.id).filter(Boolean);
+  const done = () => toast(rows.length + (action === 'weggeworfen' ? ' weggeworfen' : ' aufgebraucht'), async () => { for (const u of undos) if (u) await u.undo(); reload('pantry', 'pantry_log'); });
+  if (action === 'weggeworfen') reasonToast(ids, rows.length + ' weggeworfen', async () => { for (const u of undos) if (u) await u.undo(); reload('pantry', 'pantry_log'); });
+  else done();
+}
+function moveSheet(rows){
+  const close = openSheet(rows.length === 1 ? rows[0].name + ' verschieben' : rows.length + ' Sachen verschieben', [h('div', { class: 'actlist' },
+    [[null, '–', 'x']].concat(LOCS.map(l => [l[0], l[0], l[1]])).map(([v, l, ic]) => h('button', { class: 'actbtn', onclick: () => { close();
+      setTimeout(() => rows.length === 1 ? changeRow('pantry', rows[0], { location: v }, 'Jetzt: ' + l) : batchChange('pantry', rows, { location: v }, rows.length + ' nach ' + l + ' verschoben'), 180); } },
+      icon(ic, 19), h('span', {}, l))))]);
+}
+
+// ---------- Papierkorb ----------
+const cleanRow = row => { const c = {}; for (const [k, v] of Object.entries(row)) if (!k.startsWith('_')) c[k] = v; return c; };
+const TRASH_NAMES = { tasks: 'Aufgabe', pantry: 'Vorrat', menu_items: 'Gericht', orders: 'Wunsch', expenses: 'Ausgabe', contracts: 'Vertrag', pets: 'Tier', combos: 'Kombi' };
+const rowLabel = r => r.name || r.title || r.dish || 'Eintrag';
+async function toTrash(table, rows){
+  if (!TRASH_NAMES[table]) return [];
+  const ins = rows.map(r => { const t = { tbl: table, row: r, label: rowLabel(r) }; const id = uuid(); if (id) t.id = id; return t; });
+  try { const r = await sb.from('trash').insert(ins); if (r.error) return []; } catch (e) { return []; }
+  return ins.map(x => x.id).filter(Boolean);
+}
+async function restoreTrash(t){
+  const r = Object.assign({}, t.row);
+  let res = await sb.from(t.tbl).insert(r);
+  if (res.error && /duplicate|already exists|23505/i.test(res.error.message + res.error.code)){ delete r.id; res = await sb.from(t.tbl).insert(r); }
+  if (res.error){ toast('Fehler: ' + res.error.message); return; }
+  await sb.from('trash').delete().eq('id', t.id);
+  toast(t.label + ' ist wieder da ✓'); reload(t.tbl, 'trash');
+}
+function trashSheet(){
+  const box = h('div', {});
+  const draw = () => {
+    const list = state.trash.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    box.replaceChildren(...(list.length ? [h('p', { class: 'hint' }, 'Gelöschtes bleibt 7 Tage hier und kann wiederhergestellt werden.'),
+      ...list.map(t => h('div', { class: 'item' },
+        h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon('trash', 17)),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, t.label || 'Eintrag'),
+          h('div', { class: 'meta' }, h('span', {}, TRASH_NAMES[t.tbl] || t.tbl), h('span', {}, dayLabel(localDay(t.created_at))), t.deleted_by ? who(t.deleted_by) : null)),
+        h('button', { class: 'btn sm', onclick: async () => { await restoreTrash(t); draw(); } }, icon('undo', 15), 'Zurück'))),
+      h('button', { class: 'btn danger block', style: 'margin-top:12px', onclick: async () => {
+        if (!confirmTwice(box)) return;
+        if (await run(sb.from('trash').delete().in('id', list.map(t => t.id)), 'Papierkorb geleert')){ state.trash = []; reload('trash'); draw(); } } }, icon('x', 18), 'Papierkorb leeren')]
+      : [empty('trash', 'Papierkorb ist leer', 'Gelöschte Aufgaben, Gerichte, Vorrat & Co. landen hier für 7 Tage.')]));
+  };
+  draw();
+  openSheet('Papierkorb', [box]);
+}
+function confirmTwice(el){
+  if (el._armed){ el._armed = false; return true; }
+  el._armed = true; toast('Nochmal tippen zum endgültigen Löschen'); setTimeout(() => { el._armed = false; }, 3000); return false;
+}
+async function purgeTrash(){
+  const old = new Date(Date.now() - 7 * 864e5).toISOString();
+  try { await sb.from('trash').delete().lt('created_at', old); } catch (e) {}
+}
+
+// ---------- Wegwerf-Grund ----------
+const REASONS = [['abgelaufen', '📅 Abgelaufen'], ['schlecht', '🤢 Schlecht geworden'], ['zu viel', '📦 Zu viel'], ['nicht geschmeckt', '👎 Nicht geschmeckt']];
+function reasonToast(ids, msg, undo){
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = h('div', { class: 'toast reason' },
+    h('div', { class: 'rhead' }, h('span', { class: 'grow' }, msg + ' – warum?'),
+      h('button', { class: 'undo', onclick: async () => { t.remove(); await undo(); } }, icon('undo', 16), 'Rückgängig')),
+    h('div', { class: 'rchips' }, REASONS.map(([v, l]) => h('button', { onclick: async () => {
+      t.remove(); if (!ids.length) return;
+      ids.forEach(id => { const l2 = state.plog.find(x => x.id === id); if (l2) l2.reason = v; });
+      const r = await sb.from('pantry_log').update({ reason: v }).in('id', ids);
+      if (r.error) toast('Grund konnte nicht gespeichert werden (Update 10 in Supabase ausgeführt?)'); else toast('Danke – notiert');
+      reload('pantry_log'); } }, l))));
+  document.body.append(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 8000);
+}
+async function insertLog(row){
+  let r = await sb.from('pantry_log').insert(row);
+  if (r.error && /column|schema cache|PGRST204/i.test((r.error.message || '') + (r.error.code || ''))){
+    const slim = { id: row.id, name: row.name, action: row.action }; if (!slim.id) delete slim.id;
+    r = await sb.from('pantry_log').insert(slim);
+  }
+  return r;
+}
+
+// ---------- Wegwerf-/Verbrauchs-Liste ----------
+function plogSheet(monthKey, only){
+  let filter = only || 'alle';
+  const box = h('div', {});
+  const draw = () => {
+    const inM = l => !monthKey || localDay(l.created_at).slice(0, 7) === monthKey;
+    const all = state.plog.filter(inM);
+    const list = all.filter(l => filter === 'alle' || l.action === filter).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    const rs = {}; all.filter(l => l.action === 'weggeworfen' && l.reason).forEach(l => { rs[l.reason] = (rs[l.reason] || 0) + 1; });
+    const chip = (v, l) => h('button', { class: 'chip' + (filter === v ? ' on' : ''), onclick: () => { filter = v; draw(); } }, l);
+    box.replaceChildren(
+      h('div', { class: 'filters' }, chip('alle', 'Alle (' + all.length + ')'), chip('weggeworfen', '🗑️ Weggeworfen (' + all.filter(l => l.action === 'weggeworfen').length + ')'),
+        chip('verbraucht', '✓ Aufgebraucht (' + all.filter(l => l.action === 'verbraucht').length + ')')),
+      Object.keys(rs).length ? h('div', { class: 'meta', style: 'margin:0 2px 8px;flex-wrap:wrap' }, 'Gründe: ', ...Object.entries(rs).sort((a, b) => b[1] - a[1]).map(([k, n]) => h('span', {}, ((REASONS.find(x => x[0] === k) || [0, k])[1]) + ' ' + n + '×'))) : null,
+      ...(list.length ? list.map(l => h('div', { class: 'item' },
+        h('div', { class: 'emoji', style: 'width:36px;height:36px;font-size:18px' }, l.action === 'weggeworfen' ? '🗑️' : '✅'),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, l.name),
+          h('div', { class: 'meta' }, h('span', {}, dayLabel(localDay(l.created_at))), l.created_by ? who(l.created_by) : null,
+            l.reason ? h('span', {}, (REASONS.find(x => x[0] === l.reason) || [0, l.reason])[1]) : null,
+            l.action === 'weggeworfen' && !l.reason ? h('button', { class: 'link', style: 'font-size:12.5px', onclick: () => reasonToast([l.id], l.name, async () => {}) }, 'Grund?') : null)),
+        h('button', { class: 'btn sm', onclick: async () => { await undoLog(l); draw(); } }, icon('undo', 15), 'Rückgängig')))
+        : [h('p', { class: 'hint', style: 'text-align:center' }, 'Nichts in diesem Zeitraum.')]));
+  };
+  draw();
+  openSheet(monthKey ? 'Weggeworfen & aufgebraucht · ' + MONTHS[Number(monthKey.slice(5)) - 1] : 'Weggeworfen & aufgebraucht', [box]);
+}
+async function undoLog(l){
+  state.plog = state.plog.filter(x => x !== l);
+  const r = await sb.from('pantry_log').delete().eq('id', l.id);
+  if (r.error){ toast('Fehler: ' + r.error.message); reload('pantry_log'); return; }
+  let restored = false;
+  const p = l.pantry_id ? state.pantry.find(x => x.id === l.pantry_id) : state.pantry.find(x => norm(x.name) === norm(l.name));
+  if (p && p.level === 'leer' && l.prev && typeof l.prev === 'object'){
+    await sb.from('pantry').update(l.prev).eq('id', p.id); restored = true;
+  }
+  toast(restored ? l.name + ' ist wieder im Vorrat ✓' : 'Eintrag entfernt – zählt nicht mehr in der Statistik');
+  reload('pantry', 'pantry_log');
+}
+
+// ---------- Globale Suche ----------
+function searchSheet(){
+  const q = h('input', { type: 'search', placeholder: 'Gerichte, Vorrat, Aufgaben, Ausgaben …', enterkeyhint: 'search' });
+  const res = h('div', {});
+  let close;
+  const go = fn => () => { close(); setTimeout(fn, 200); };
+  const draw = () => {
+    const t = norm(q.value);
+    if (t.length < 2){ res.replaceChildren(h('p', { class: 'hint', style: 'text-align:center;margin-top:18px' }, 'Tipp mindestens 2 Buchstaben.')); return; }
+    const m = s => norm(s).includes(t);
+    const groups = [
+      ['book', 'Gerichte', state.menu.filter(x => m(x.name) || (Array.isArray(x.ingredients) && x.ingredients.some(m))).map(x => [x.emoji || '🍽️', x.name, 'Speisekarte', go(() => menuSheet(x))])],
+      ['package', 'Vorrat', state.pantry.filter(x => m(x.name + ' ' + (x.brand || ''))).map(x => ['📦', x.name, (LEVELS[x.level] || x.level) + (x.location ? ' · ' + x.location : ''), go(() => itemSheet(x))])],
+      ['check-circle', 'Aufgaben', state.tasks.filter(x => m(x.title + ' ' + (x.category || ''))).map(x => [x.done ? '✅' : '⬜', x.title, x.done ? 'erledigt' : (x.due_date ? dayLabel(x.due_date) : 'offen'), go(() => taskSheet(x))])],
+      ['utensils', 'Wünsche', state.orders.filter(x => m(x.dish)).slice(0, 8).map(x => ['🍽️', x.dish, statusOf(x).l + (x.wish_date ? ' · ' + dayLabel(x.wish_date) : ''), go(() => { state.essenView = 'wuensche'; setTab('essen'); })])],
+      ['wallet', 'Ausgaben', state.expenses.filter(x => x.kind !== 'settle' && m(x.title + ' ' + (x.category || ''))).map(x => ['💶', x.title, EUR.format(Number(x.amount || 0)) + ' · ' + dayLabel(String(x.day)), go(() => expenseSheet(x))])],
+      ['file', 'Verträge', state.contracts.filter(x => m(x.name + ' ' + (x.provider || ''))).map(x => ['📄', x.name, x.provider || '', go(() => contractSheet(x))])],
+      ['paw', 'Tiere', state.pets.filter(x => m(x.name)).map(x => [petEmoji(x), x.name, PET_KIND[x.kind] ? PET_KIND[x.kind][0] : '', go(() => petSheet(x))])]
+    ].filter(g => g[2].length);
+    res.replaceChildren(...(groups.length ? groups.map(([ic, l, items]) => [h('div', { class: 'section' }, icon(ic, 15), l + ' (' + items.length + ')'),
+      items.slice(0, 6).map(([e, title, sub, fn]) => h('div', { class: 'item', onclick: fn }, h('div', { class: 'emoji', style: 'width:34px;height:34px;font-size:17px' }, e),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, title), sub ? h('div', { class: 'meta' }, h('span', {}, sub)) : null), icon('chev-right', 16)))]).flat(2)
+      : [empty('search', 'Nichts gefunden', 'Versuch ein anderes Wort.')]));
+  };
+  q.addEventListener('input', draw); draw();
+  close = openSheet('Suchen', [h('div', { class: 'addrow' }, q), res], null, { full: true });
+  setTimeout(() => q.focus(), 250);
+}
+
+// ---------- Zuletzt benutzt ----------
+function recentPantry(){
+  const cnt = {};
+  state.plog.forEach(l => { const k = norm(l.name); if (k) cnt[k] = (cnt[k] || { n: 0, name: l.name }), cnt[k].n++; });
+  state.pantry.forEach(p => { const k = norm(p.name); if (!k) return; cnt[k] = cnt[k] || { n: 0, name: p.name }; cnt[k].n += p.level === 'leer' ? 2 : 0.5; cnt[k].p = p; });
+  return Object.values(cnt).filter(x => !x.p || x.p.level !== 'voll').sort((a, b) => b.n - a.n).slice(0, 10);
+}
+function recentExpenses(){
+  const m = {};
+  state.expenses.filter(e => e.kind !== 'settle').forEach(e => { const k = norm(e.title); if (!k) return;
+    if (!m[k]) m[k] = { n: 0, e }; m[k].n++; if (String(e.day) > String(m[k].e.day)) m[k].e = e; });
+  return Object.values(m).sort((a, b) => b.n - a.n || String(b.e.day).localeCompare(String(a.e.day))).slice(0, 8).map(x => x.e);
+}
+
+// ---------- Menge +/− ----------
+const qtyStep = u => ['g', 'ml'].includes(u) ? 100 : ['kg', 'l'].includes(u) ? 0.5 : 1;
+async function bumpQty(p, dir){
+  const st = qtyStep(p.unit);
+  const q = Math.max(0, Math.round(((Number(p.qty) || 0) + dir * st) * 100) / 100);
+  const ch = { qty: q, updated_at: nowIso() };
+  if (q === 0) ch.level = 'leer'; else if (p.level === 'leer') ch.level = 'voll';
+  vibe(8);
+  await changeRow('pantry', p, ch, q === 0 ? p.name + ' ist leer → Nachkaufen' : p.name + ': ' + fmtQty(Object.assign({}, p, { qty: q })));
+}
+
+// ---------- Ziehen zum Aktualisieren ----------
+function setupPull(){
+  let y0 = null, x0 = 0, dy = 0, busy = false;
+  const ind = h('div', { class: 'ptr' }, h('span', { class: 'ptri' }, icon('refresh', 18)), h('span', { class: 'ptrt' }, ''));
+  document.body.append(ind);
+  const txt = ind.querySelector('.ptrt');
+  const can = () => state.ready && !busy && window.scrollY <= 0 && !document.querySelector('.overlay') && !document.querySelector('.tour');
+  window.addEventListener('touchstart', e => { if (!can()){ y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    const t = e.touches[0]; dy = t.clientY - y0;
+    if (dy <= 0 || Math.abs(t.clientX - x0) > dy || window.scrollY > 0){ ind.classList.remove('show'); ind.style.transform = ''; return; }
+    const d = Math.min(110, dy * 0.5);
+    ind.classList.add('show'); ind.style.transform = 'translate(-50%,' + d + 'px)';
+    ind.querySelector('.ptri').style.transform = 'rotate(' + dy * 2 + 'deg)';
+    txt.textContent = dy > 140 ? 'Loslassen zum Aktualisieren' : syncLabel();
+  }, { passive: true });
+  window.addEventListener('touchend', async () => {
+    if (y0 === null) return; y0 = null;
+    if (dy > 140 && can()){
+      busy = true; ind.classList.add('spin'); txt.textContent = 'Aktualisiere …'; vibe(12);
+      await loadAll(); busy = false;
+      ind.classList.remove('spin', 'show'); ind.style.transform = '';
+      toast(state.offline ? 'Offline – zeige gespeicherte Daten' : 'Aktualisiert ✓');
+    } else { ind.classList.remove('show'); ind.style.transform = ''; }
+  });
+}
+function syncLabel(){
+  if (!state.lastSync) return 'Zum Aktualisieren ziehen';
+  const m = Math.floor((Date.now() - state.lastSync) / 60000);
+  return 'Synchronisiert ' + (m < 1 ? 'gerade eben' : m < 60 ? 'vor ' + m + ' Min.' : 'um ' + new Date(state.lastSync).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }));
 }
 
 // ---------- Lieblings-Kombis ----------
@@ -2347,14 +2723,15 @@ function viewMenu(){
     h('div', { class: 'grid' }, state.menu.map(m => {
       const n = state.orders.filter(o => o.menu_item_id === m.id && o.status === 'fertig').length;
       const avg = dishAvg(m), rs = recipeStatus(m);
-      return h('div', { class: 'dish', onclick: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
+      return longPress(h('div', { class: 'dish', onclick: () => orderSheet({ dish: m.name, menu_item_id: m.id }) },
         h('button', { class: 'edit', 'aria-label': 'Bearbeiten', onclick: e => { e.stopPropagation(); menuSheet(m); } }, icon('pencil', 15)),
         Array.isArray(m.steps) && m.steps.length ? h('button', { class: 'cookb', 'aria-label': 'Kochanleitung', onclick: e => { e.stopPropagation(); cookSheet(m); } }, icon('book', 15)) : null,
         h('div', { class: 'big' }, m.emoji || '🍽️'), h('div', { class: 'title' }, m.name),
         h('div', { class: 'meta' }, h('span', {}, n ? n + '× gegessen' : 'noch nie gegessen'), avg ? avgEl(avg) : null),
         rs.total ? h('div', { class: 'recipe ' + (rs.missing.length ? 'miss' : 'ok'), onclick: e => { e.stopPropagation(); recipeSheet(m); } },
-          icon(rs.missing.length ? 'cart' : 'check', 13), rs.missing.length ? rs.missing.length + ' Zutat' + (rs.missing.length > 1 ? 'en fehlen' : ' fehlt') : 'Alles da') : null);
-    })));
+          icon(rs.missing.length ? 'cart' : 'check', 13), rs.missing.length ? rs.missing.length + ' Zutat' + (rs.missing.length > 1 ? 'en fehlen' : ' fehlt') : 'Alles da') : null), () => dishMenu(m));
+    })),
+    h('p', { class: 'hint', style: 'text-align:center;margin-top:14px' }, 'Tipp: lange auf ein Gericht drücken für mehr Optionen'));
 }
 function guessEmoji(n){
   const t = String(n || '').toLowerCase();
@@ -2449,7 +2826,7 @@ function viewPantry(){
       h('button', { class: 'chip' + (state.forWho === v ? ' on' : ''), onclick: () => { state.forWho = v; render(); } }, e ? e + ' ' + l : l))) : null,
     usedLocs.length ? h('div', { class: 'filters' }, lchip('alle', 'Alle Orte'), usedLocs.map(l => lchip(l[0], l[0], l[1]))) : null,
     state.plog.length ? h('div', { class: 'meta', style: 'margin:0 2px 6px' }, h('span', {}, icon('trash', 14), 'Diesen Monat weggeworfen: ', h('b', {}, String(wThis))),
-      h('button', { style: 'color:var(--accent);font-weight:600', onclick: () => { state.essenView = 'statistik'; setTab('essen'); } }, 'Statistik')) : null,
+      h('button', { style: 'color:var(--accent);font-weight:600', onclick: () => plogSheet(month) }, 'Ansehen & rückgängig')) : null,
     !state.pantry.length ? empty('package', 'Noch nichts im Vorrat', 'Scann einen Barcode oder trag mit + etwas ein. Was leer ist, landet automatisch unter „Nachkaufen“.') : null,
     buy.length ? [h('div', { class: 'section' }, icon('cart', 15), 'Nachkaufen (' + buy.length + ')', h('button', { class: 'btn', onclick: () => shareList(buy) }, icon('share', 15), 'Teilen')), buy.map(buyRow)] : null,
     soon.length ? [h('div', { class: 'section' }, icon('clock', 15), 'Bald verbrauchen'), soon.map(pantryRow)] : null,
@@ -2464,6 +2841,8 @@ function buyRow(p){
     h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
       h('div', { class: 'meta' }, h('span', { class: p.level === 'leer' ? 'late' : 'warnc' }, p.level === 'leer' ? 'leer' : 'wird knapp'), p.location ? h('span', {}, icon(locIcon(p.location), 13), p.location) : null)),
     h('button', { class: 'buy', onclick: () => itemSheet(p, {}, true) }, icon('check', 15), 'Gekauft'));
+  if (selOn('pantry')) return selWrap('pantry', p.id, row);
+  longPress(row, () => pantryMenu(p));
   return swipeable(row, {
     right: { icon: 'check', label: 'Gekauft', color: 'var(--ok)', fn: () => changeRow('pantry', p, { level: 'voll', updated_at: nowIso() }, p.name + ' ist wieder da ✓') },
     left: { icon: 'trash', label: 'Entfernen', color: 'var(--late)', fn: () => deleteRow('pantry', p, p.name + ' entfernt') } });
@@ -2479,8 +2858,12 @@ function pantryRow(p){
         p.opened_at ? h('span', {}, icon('unlock', 13), 'offen') : null,
         p.location && state.loc === 'alle' ? h('span', {}, icon(locIcon(p.location), 13)) : null,
         forWhom(p).some(w => w !== 'menschen') ? h('span', {}, forWhom(p).map(w => (WHO().find(x => x[0] === w) || [0, 0, ''])[2]).join('')) : null)),
-    count ? h('button', { class: 'qbtn', 'aria-label': 'Eins verbraucht', onclick: () => useOne(p) }, '−') : null,
+    p.qty != null && !selOn('pantry') ? h('div', { class: 'qpm' },
+      h('button', { class: 'qbtn', 'aria-label': 'Weniger', onclick: () => bumpQty(p, -1) }, '−'),
+      h('button', { class: 'qbtn', 'aria-label': 'Mehr', onclick: () => bumpQty(p, 1) }, '+')) : null,
     h('button', { class: 'lvl l-' + p.level, onclick: () => cycleLevel(p) }, LEVELS[p.level] || p.level));
+  if (selOn('pantry')) return selWrap('pantry', p.id, row);
+  longPress(row, () => pantryMenu(p));
   return swipeable(row, {
     right: { icon: 'check', label: 'Aufgebraucht', color: 'var(--ok)', fn: () => markGone(p, 'verbraucht') },
     left: { icon: 'trash', label: 'Weggeworfen', color: 'var(--late)', fn: () => markGone(p, 'weggeworfen') } });
@@ -2495,21 +2878,26 @@ async function cycleLevel(p){
   const lv = NEXT_LEVEL[p.level] || 'voll';
   await changeRow('pantry', p, { level: lv, updated_at: nowIso() }, lv === 'leer' ? p.name + ' steht unter Nachkaufen 🛒' : p.name + ': ' + LEVELS[lv]);
 }
-async function markGone(p, action){
+async function markGone(p, action, silent){
   const prev = { level: p.level, qty: p.qty == null ? null : p.qty, opened_at: p.opened_at || null, best_before: p.best_before || null };
   const ch = { level: 'leer', opened_at: null, best_before: null, updated_at: nowIso() };
   if (p.qty != null) ch.qty = 0;
   Object.assign(p, ch); render();
-  const logRow = { name: p.name, action }; const id = uuid(); if (id) logRow.id = id;
+  const logRow = { name: p.name, action, pantry_id: p.id, prev }; const id = uuid(); if (id) logRow.id = id;
   const r1 = await sb.from('pantry').update(ch).eq('id', p.id);
-  const r2 = await sb.from('pantry_log').insert(logRow);
+  const r2 = await insertLog(logRow);
   if (r1.error || r2.error) toast('Fehler: ' + (r1.error || r2.error).message);
-  reload('pantry', 'pantry_log');
-  toast(p.name + (action === 'weggeworfen' ? ' weggeworfen' : ' aufgebraucht') + ' → Nachkaufen', async () => {
+  if (id) state.plog.unshift(Object.assign({ created_at: nowIso(), created_by: me() }, logRow));
+  const undo = async () => {
     await sb.from('pantry').update(prev).eq('id', p.id);
     if (id) await sb.from('pantry_log').delete().eq('id', id);
-    reload('pantry', 'pantry_log');
-  });
+  };
+  if (silent) return { id, undo };
+  reload('pantry', 'pantry_log');
+  const msg = p.name + (action === 'weggeworfen' ? ' weggeworfen' : ' aufgebraucht');
+  const und = async () => { await undo(); reload('pantry', 'pantry_log'); };
+  if (action === 'weggeworfen') reasonToast(id ? [id] : [], msg, und);
+  else toast(msg + ' → Nachkaufen', und);
 }
 async function shareList(items){
   const text = 'Einkaufsliste:\n' + items.map(p => '• ' + p.name).join('\n');
@@ -2588,9 +2976,14 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const img = safeImg(p.image_url);
   const head = img || p.brand || p.barcode ? h('div', { class: 'row prod' }, img ? h('img', { src: img, alt: '' }) : null,
     h('div', {}, p.brand ? h('b', {}, p.brand) : null, p.barcode ? h('div', { class: 'meta' }, 'Barcode ' + p.barcode) : null)) : null;
+  const rec = !existing && !p.name ? recentPantry() : [];
+  const recentBox = rec.length ? h('div', { class: 'recent' }, h('div', { class: 'meta', style: 'margin:0 0 6px' }, icon('clock', 13), 'Oft gebraucht – antippen'),
+    h('div', { class: 'chips scroll' }, rec.map(r => h('button', { type: 'button', class: 'chip', onclick: () => {
+      if (r.p){ close(); setTimeout(() => itemSheet(r.p, {}, true), 200); return; }
+      name.value = r.name; name.dispatchEvent(new Event('input')); recentBox.remove(); } }, r.p && r.p.level === 'leer' ? '🛒 ' + r.name : r.name)))) : null;
   const scanBtn = !existing && !p.barcode ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); startScan(); } }, icon('scan', 18), 'Barcode scannen statt eintippen') : null;
   const close = openSheet(restock ? 'Gekauft: ' + p.name : existing ? 'Vorrat bearbeiten' : 'Neu im Vorrat', [
-    scanBtn, head, field('Was?', name, shortBtn, catLine), field('Menge', qty, unit),
+    scanBtn, recentBox, head, field('Was?', name, shortBtn, catLine), field('Menge', qty, unit),
     restock ? null : field('Füllstand', level),
     state.pets.length ? field('Für wen?', whoSel) : null,
     field('Lagerort', loc),
@@ -2824,6 +3217,8 @@ function taskRow(t, plain){
         t.repeat && t.repeat !== 'none' ? h('span', {}, icon('repeat', 13), repeatLabel(t)) : null,
         cl.length ? h('span', {}, icon('list', 13), cl.filter(c => c.d).length + '/' + cl.length) : null,
         Array.isArray(t.pet_ids) && t.pet_ids.length ? h('span', {}, t.pet_ids.map(id => state.pets.find(x => x.id === id)).filter(Boolean).map(x => petEmoji(x) + ' ' + x.name).join(', ')) : null)));
+  if (selOn('tasks') && !plain) return selWrap('tasks', t.id, row);
+  longPress(row, () => taskMenu(t));
   return swipeable(row, {
     right: { icon: 'check', label: t.done ? 'Wieder offen' : 'Erledigt', color: 'var(--ok)', fn: () => toggleTask(t) },
     left: plain ? null : { icon: 'trash', label: 'Löschen', color: 'var(--late)', fn: () => deleteRow('tasks', t, 'Aufgabe gelöscht') } });
@@ -3042,10 +3437,12 @@ function settingsSheet(){
       field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
     group('Daten & App',
       h('button', { class: 'btn ghost block', style: 'background:var(--card);margin-top:8px', onclick: () => { close(); setTab(HOME); setTimeout(startTour, 350); } }, icon('sparkles', 18), 'App-Tour nochmal ansehen'),
+      h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(trashSheet, 200); } }, icon('trash', 18), 'Papierkorb' + (state.trash.length ? ' (' + state.trash.length + ')' : '')),
+      h('button', { class: 'btn ghost block', style: 'background:var(--card);margin-bottom:8px', onclick: () => { close(); setTimeout(() => plogSheet(null), 200); } }, icon('chart', 18), 'Weggeworfen & aufgebraucht'),
       h('div', { class: 'note', style: 'margin:0' }, 'Speichert alle Wünsche, Bewertungen, Rezepte, Aufgaben und den Vorrat als Datei.',
         h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: backup }, icon('download', 18), 'Backup herunterladen')),
       h('div', { class: 'note' }, 'iPhone: In Safari auf „Teilen“ → „Zum Home-Bildschirm“.\nAndroid: In Chrome auf ⋮ → „App installieren“.'),
-      h('div', { class: 'meta', style: 'justify-content:center;margin-top:14px' }, 'Unser Zuhause · Version ' + APP_VERSION,
+      h('div', { class: 'meta', style: 'justify-content:center;margin-top:14px' }, 'Unser Zuhause · Version ' + APP_VERSION + ' · ' + syncLabel(),
         h('button', { style: 'color:var(--accent);font-weight:600', onclick: async () => { await checkUpdate(); if (!state.updateReady) toast('Du hast die neueste Version ✓'); else close(); } }, 'Nach Updates suchen'))),
     h('button', { class: 'btn danger block', onclick: async () => { close(); await signOut(); } }, icon('logout', 18), 'Abmelden')]);
 }

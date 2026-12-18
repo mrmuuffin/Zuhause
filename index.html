@@ -925,29 +925,49 @@ const DEF_LOCS = [['Kühlschrank', 'fridge'], ['Gefrierfach', 'snowflake'], ['Vo
 const CAT_NAMES = () => CATEGORIES.map(c => c[0]).concat(['Sonstiges']);
 const locIcon = l => (LOCS_().find(x => x[0] === l) || [0, 'package'])[1];
 const CATEGORIES = [
-  ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', 'tk', 'eis', 'pizza', 'eiscreme', 'speiseeis', 'gefroren', 'pommes', 'kroketten', 'fischstäbchen', 'tiefkühlpizza', 'rahmspinat', 'frozen', 'tiefkühlprodukte']],
-  ['Milchprodukte & Eier', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'käse', 'sahne', 'schmand', 'butter', 'mozzarella', 'feta', 'burrata', ' eier ', ' ei ', 'eier', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'kefir', 'buttermilch', 'frischkäse', 'mascarpone', 'ricotta', 'halloumi', 'gouda', 'emmentaler', 'parmesan', 'camembert', 'margarine', 'milchprodukte', 'dairies', 'milchreis']],
-  ['Fleisch & Fisch', 'Kühlschrank', ['hack', 'hackfleisch', 'hähnchen', 'hühnchen', 'huhn', 'pute', 'puten', 'truthahn', 'ente', 'rind', 'rinder', 'schwein', 'schweine', 'lamm', 'wurst', 'würstchen', 'wiener', 'salami', 'schinken', 'speck', 'lachs', 'fisch', 'garnele', 'shrimp', 'aufschnitt', 'fleisch', 'steak', 'schnitzel', 'filet', 'gulasch', 'braten', 'frikadelle', 'bratwurst', 'leberkäse', 'mett', 'kassler', 'geflügel', 'fleischwaren', 'meats', 'seafood']],
-  ['Obst & Gemüse', null, ['apfel', 'äpfel', 'banane', 'birne', 'tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'beere', 'zitrone', 'limette', 'avocado', 'pilz', 'champignon', 'obst', 'gemüse', 'rucola', 'lauch', 'porree', 'ingwer', 'orange', 'traube', 'mango', 'aubergine', 'rote bete', 'kohlrabi', 'sellerie', 'fenchel', 'radieschen', 'pastinake', 'kohl', 'kürbis', 'süßkartoffel', 'kiwi', 'ananas', 'melone', 'pfirsich', 'nektarine', 'pflaume', 'kirsche', 'mandarine', 'clementine', 'feldsalat', 'chicorée', 'mangold', 'petersilie', 'schnittlauch', 'dill', 'kräuter', 'fruits', 'vegetables']],
-  ['Brot & Backwaren', 'Küche', ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel', 'laugen', 'ciabatta', 'knäckebrot', 'zwieback', 'aufback', 'semmel', 'backwaren', 'breads']],
-  ['Frühstück & Aufstriche', 'Vorratsschrank', ['marmelade', 'konfitüre', 'fruchtaufstrich', 'honig', 'nutella', 'nussnougat', 'aufstrich', 'erdnussbutter', 'müsli', 'cornflakes', 'haferflocken', 'granola', 'porridge', 'cerealien', 'frühstück', 'sirup', 'breakfast']],
-  ['Nudeln, Reis & Co.', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'mehl', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagne', 'zucker', 'backpulver', 'hefe', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche', 'grieß', 'stärke', 'backmischung', 'kartoffelpüree', 'polenta', 'schupfnudel', 'ravioli', 'pastas', 'cereals']],
-  ['Konserven & Saucen', 'Vorratsschrank', ['dose', 'essiggurke', 'gewürzgurke', 'cornichon', 'passata', 'tomatensauce', 'tomatenmark', 'ketchup', 'mayo', 'mayonnaise', 'senf', 'pesto', 'kokosmilch', 'mais', 'bohnen', 'kichererbsen', 'sauce', 'soße', 'brühe', 'bouillon', 'fond', 'suppe', 'eintopf', 'oliven', 'kapern', 'konserve', 'remoulade', 'dressing', 'chutney', 'hollandaise', 'fertiggericht', 'thunfisch', 'sardinen', 'konserven', 'saucen', 'sauces']],
-  ['Gewürze & Öle', 'Küche', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'öl', 'essig', 'sojasauce', 'zimt', 'muskat', 'kurkuma', 'kreuzkümmel', 'chili', 'vanille', 'balsamico', 'olivenöl', 'rapsöl', 'thymian', 'rosmarin', 'gewürze', 'spices', 'oils']],
-  ['Snacks & Süßes', 'Vorratsschrank', ['schokolade', 'schoko', 'chips', 'keks', 'gummibär', 'süßigkeit', 'snack', 'nüsse', 'nuss', 'popcorn', 'riegel', 'kuchen', 'praline', 'bonbon', 'lakritz', 'waffel', 'cracker', 'salzstangen', 'flips', 'mandeln', 'cashew', 'studentenfutter', 'trockenobst', 'süßwaren', 'kaugummi', 'muffin', 'snacks', 'sweets']],
-  ['Getränke', 'Abstellkammer', ['wasser', 'saft', 'cola', 'limo', 'limonade', 'bier', ' wein ', 'rotwein', 'weißwein', 'sekt', 'kaffee', 'tee', 'smoothie', 'sprudel', 'mate', 'eistee', 'schorle', 'nektar', 'energy', 'espresso', 'kakao', 'prosecco', 'likör', 'gin', 'vodka', 'rum', 'whisky', 'getränke', 'beverages', 'kapseln']],
-  ['Tierbedarf', 'Abstellkammer', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenstreu', 'streu', 'heu', 'stroh', 'leckerli', 'nager', 'kaninchenfutter', 'whiskas', 'sheba', 'kitekat', 'catsan', 'einstreu', 'katzengras', 'katzenmilch', 'felix', 'animonda', 'miamor', 'häppchen', 'tiernahrung', 'katzennahrung', 'tierfutter', 'kratzbaum', 'katzenspielzeug']],
-  ['Drogerie & Haushalt', 'Bad', ['klopapier', 'toilettenpapier', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'deo', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'tabs', 'zewa', 'zahnbürste', 'rasier', 'weichspüler', 'reiniger', 'entkalker', 'alufolie', 'frischhaltefolie', 'backpapier', 'batterien', 'creme', 'lotion', 'tampons', 'binden', 'wattepads', 'glühbirne', 'kerzen', 'gefrierbeutel', 'drogerie']]
+  ['Tiefkühl', 'Gefrierfach', ['tiefkühl', 'tiefgekühlt', 'tk', 'eis', 'pizza', 'eiscreme', 'speiseeis', 'gefroren', 'pommes', 'kroketten', 'fischstäbchen', 'tiefkühlpizza', 'rahmspinat', 'frozen', 'tiefkühlprodukte', 'nuggets', 'eiswürfel']],
+  ['Milch & Milchprodukte', 'Kühlschrank', ['milch', 'joghurt', 'jogurt', 'skyr', 'quark', 'sahne', 'schmand', 'butter', 'creme fraiche', 'crème fraîche', 'pudding', 'haferdrink', 'sojadrink', 'mandeldrink', 'kefir', 'buttermilch', 'margarine', 'milchprodukte', 'dairies', 'milchreis', 'ayran', 'kakaotrunk']],
+  ['Käse', 'Kühlschrank', ['käse', 'mozzarella', 'feta', 'burrata', 'frischkäse', 'mascarpone', 'ricotta', 'halloumi', 'gouda', 'emmentaler', 'parmesan', 'camembert', 'brie', 'cheddar', 'bergkäse', 'butterkäse', 'reibekäse', 'hirtenkäse', 'cheese', 'cheeses']],
+  ['Eier', 'Kühlschrank', [' eier ', ' ei ', 'eier', 'freilandeier', 'bioeier', 'eggs']],
+  ['Fleisch & Geflügel', 'Kühlschrank', ['hack', 'hackfleisch', 'hähnchen', 'hühnchen', 'huhn', 'pute', 'puten', 'truthahn', 'ente', 'rind', 'rinder', 'schwein', 'schweine', 'lamm', 'fleisch', 'steak', 'schnitzel', 'filet', 'gulasch', 'braten', 'frikadelle', 'kassler', 'geflügel', 'geschnetzeltes', 'kotelett', 'meats']],
+  ['Wurst & Aufschnitt', 'Kühlschrank', ['wurst', 'würstchen', 'wiener', 'salami', 'schinken', 'speck', 'aufschnitt', 'bratwurst', 'leberkäse', 'mett', 'mortadella', 'lyoner', 'teewurst', 'leberwurst', 'fleischwurst', 'chorizo', 'kochschinken', 'fleischwaren']],
+  ['Fisch & Meeresfrüchte', 'Kühlschrank', ['lachs', 'fisch', 'garnele', 'shrimp', 'scampi', 'forelle', 'kabeljau', 'seelachs', 'dorsch', 'hering', 'makrele', 'räucherlachs', 'matjes', 'muscheln', 'tintenfisch', 'seafood']],
+  ['Obst', null, ['apfel', 'äpfel', 'banane', 'birne', 'beere', 'zitrone', 'limette', 'orange', 'traube', 'mango', 'kiwi', 'ananas', 'melone', 'pfirsich', 'nektarine', 'pflaume', 'kirsche', 'mandarine', 'clementine', 'grapefruit', 'erdbeer', 'himbeer', 'heidelbeer', 'blaubeer', 'avocado', 'obst', 'fruits', 'granatapfel', 'feige', 'dattel']],
+  ['Gemüse & Salat', null, ['tomate', 'gurke', 'paprika', 'zwiebel', 'knoblauch', 'kartoffel', 'möhre', 'karotte', 'salat', 'spinat', 'zucchini', 'brokkoli', 'pilz', 'champignon', 'gemüse', 'rucola', 'lauch', 'porree', 'ingwer', 'aubergine', 'rote bete', 'kohlrabi', 'sellerie', 'fenchel', 'radieschen', 'pastinake', 'kohl', 'kürbis', 'süßkartoffel', 'feldsalat', 'chicorée', 'mangold', 'petersilie', 'schnittlauch', 'dill', 'kräuter', 'vegetables', 'spargel', 'bohnen grün', 'erbsen', 'mais kolben']],
+  ['Brot & Backwaren', 'Küche', ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'wrap', 'tortilla', 'brezel', 'laugen', 'ciabatta', 'knäckebrot', 'zwieback', 'aufback', 'semmel', 'backwaren', 'breads', 'fladenbrot', 'pita', 'burger buns', 'buns']],
+  ['Backzutaten', 'Vorratsschrank', ['mehl', 'zucker', 'backpulver', 'hefe', 'vanillezucker', 'puderzucker', 'stärke', 'speisestärke', 'backmischung', 'kakaopulver', 'backkakao', 'natron', 'gelatine', 'streusel', 'zuckerguss', 'kuvertüre', 'mandeln gemahlen', 'backaroma', 'tortenguss']],
+  ['Frühstück & Aufstriche', 'Vorratsschrank', ['marmelade', 'konfitüre', 'fruchtaufstrich', 'honig', 'nutella', 'nussnougat', 'aufstrich', 'erdnussbutter', 'müsli', 'cornflakes', 'haferflocken', 'granola', 'porridge', 'cerealien', 'frühstück', 'sirup', 'breakfast', 'cornflakes', 'crunchy']],
+  ['Nudeln, Reis & Getreide', 'Vorratsschrank', ['nudel', 'pasta', 'spaghetti', 'reis', 'linsen', 'couscous', 'bulgur', 'quinoa', 'lasagne', 'penne', 'fusilli', 'spätzle', 'teigwaren', 'eierpasta', 'eiernudel', 'gnocchi', 'tortellini', 'maultasche', 'grieß', 'polenta', 'schupfnudel', 'ravioli', 'pastas', 'cereals', 'kartoffelpüree', 'hirse', 'mie nudeln', 'glasnudeln']],
+  ['Konserven & Fertiggerichte', 'Vorratsschrank', ['dose', 'konserve', 'mais', 'bohnen', 'kichererbsen', 'kidney', 'thunfisch', 'sardinen', 'oliven', 'kapern', 'essiggurke', 'gewürzgurke', 'cornichon', 'brühe', 'bouillon', 'fond', 'suppe', 'eintopf', 'fertiggericht', 'tütensuppe', 'instant', 'konserven', 'kokosmilch', 'passata', 'tomaten stückig', 'pizzatomaten']],
+  ['Saucen & Dressings', 'Kühlschrank', ['ketchup', 'mayo', 'mayonnaise', 'senf', 'pesto', 'sauce', 'soße', 'remoulade', 'dressing', 'chutney', 'hollandaise', 'tomatenmark', 'tomatensauce', 'bbq', 'aioli', 'salatcreme', 'saucen', 'sauces', 'sriracha', 'tabasco']],
+  ['Gewürze & Kräuter', 'Küche', ['salz', 'pfeffer', 'gewürz', 'paprikapulver', 'curry', 'oregano', 'basilikum', 'zimt', 'muskat', 'kurkuma', 'kreuzkümmel', 'chili', 'thymian', 'rosmarin', 'gewürze', 'spices', 'lorbeer', 'majoran', 'knoblauchpulver', 'brühpulver', 'gewürzmischung', 'sojasauce']],
+  ['Öle & Essig', 'Küche', ['öl', 'olivenöl', 'rapsöl', 'sonnenblumenöl', 'essig', 'balsamico', 'sesamöl', 'kokosöl', 'bratöl', 'oils']],
+  ['Süßigkeiten & Schokolade', 'Vorratsschrank', ['schokolade', 'schoko', 'gummibär', 'süßigkeit', 'praline', 'bonbon', 'lakritz', 'kaugummi', 'riegel', 'milka', 'ritter sport', 'lindt', 'kinder', 'haribo', 'marshmallow', 'süßwaren', 'sweets', 'fruchtgummi', 'nougat', 'trüffel', 'weihnachtsmann', 'osterhase', 'adventskalender']],
+  ['Kekse & Gebäck', 'Vorratsschrank', ['keks', 'kekse', 'kuchen', 'waffel', 'cracker', 'muffin', 'lebkuchen', 'dominostein', 'spekulatius', 'stollen', 'printen', 'plätzchen', 'zimtstern', 'pfeffernüsse', 'butterkeks', 'cookies', 'biscuits', 'donut', 'brownie', 'magenbrot']],
+  ['Knabberzeug & Nüsse', 'Vorratsschrank', ['chips', 'flips', 'salzstangen', 'popcorn', 'nüsse', 'nuss', 'mandeln', 'cashew', 'erdnüsse', 'studentenfutter', 'trockenobst', 'snack', 'snacks', 'brezeln', 'tortilla chips', 'nachos', 'pistazien', 'walnüsse']],
+  ['Wasser & Softdrinks', 'Abstellkammer', ['wasser', 'mineralwasser', 'sprudel', 'cola', 'limo', 'limonade', 'eistee', 'ice tea', 'icetea', 'iced tea', 'tea', 'schorle', 'energy', 'drink', 'fanta', 'sprite', 'mate', 'tonic']],
+  ['Säfte', 'Abstellkammer', ['saft', 'smoothie', 'nektar', 'direktsaft', 'juice']],
+  ['Kaffee & Tee', 'Küche', ['kaffee', 'espresso', 'kaffeebohnen', 'kapseln', 'pads', 'tee', 'teebeutel', 'kamille', 'früchtetee', 'pfefferminztee', 'kakao', 'cappuccino', 'latte']],
+  ['Alkohol', 'Abstellkammer', ['bier', ' wein ', 'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco', 'likör', 'gin', 'vodka', 'wodka', 'rum', 'whisky', 'radler', 'pils', 'glühwein', 'aperol', 'schnaps', 'cider']],
+  ['Katzenbedarf', 'Abstellkammer', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenmilch', 'katzengras', 'whiskas', 'sheba', 'kitekat', 'felix', 'animonda', 'miamor', 'häppchen', 'katzennahrung', 'katzensnack', 'katzensticks', 'knusperkissen', 'schleckies', 'dreamies', 'catnip', 'katzenminze']],
+  ['Kaninchenbedarf', 'Abstellkammer', ['heu', 'stroh', 'kaninchenfutter', 'nager', 'nagerfutter', 'pellets', 'kräuterheu', 'wiesenheu', 'knabberstange', 'kleintier', 'nagerstange']],
+  ['Streu & Tierzubehör', 'Abstellkammer', ['streu', 'katzenstreu', 'einstreu', 'catsan', 'klumpstreu', 'kratzbaum', 'katzenspielzeug', 'spielzeug', 'napf', 'tierfutter', 'tiernahrung', 'leckerli']],
+  ['Haushalt & Putzen', 'Abstellkammer', ['klopapier', 'toilettenpapier', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'tabs', 'zewa', 'weichspüler', 'reiniger', 'entkalker', 'alufolie', 'frischhaltefolie', 'backpapier', 'batterien', 'glühbirne', 'kerzen', 'gefrierbeutel', 'staubsaugerbeutel', 'wc', 'glasreiniger', 'allzweck']],
+  ['Körperpflege', 'Bad', ['zahnpasta', 'shampoo', 'duschgel', 'seife', 'deo', 'zahnbürste', 'rasier', 'creme', 'lotion', 'tampons', 'binden', 'wattepads', 'wattestäbchen', 'spülung', 'haargel', 'bodylotion', 'sonnencreme', 'lippenpflege', 'make-up', 'drogerie', 'mundspülung', 'zahnseide']],
+  ['Hausapotheke', 'Bad', ['pflaster', 'vitamin', 'vitamine', 'tabletten', 'nasenspray', 'desinfektion', 'verband', 'thermometer', 'hustensaft', 'halstabletten', 'wärmepflaster', 'erkältung', 'magnesium']]
 ];
 const kwText = v => ' ' + String(v || '').toLowerCase().replace(/[-,.;:/()]+/g, ' ').replace(/\s+/g, ' ') + ' ';
 // Treffer bewerten: deutsches Hauptwort steht am Wortende („Hühnereier-Spätzle“ ist Spätzle, kein Huhn)
+const FLAVOR = /(vollmilch|zartbitter|edelbitter|weiße|nougat|karamell|beere|beeren|erdbeer|himbeer|heidelbeer|kirsch|pfirsich|mango|zitrone|limette|orange|apfel|vanille|schoko|kokos|banane|karamell|nuss|haselnuss|minze|maracuja|ananas|melone|holunder|rhabarber|aprikose|pflaume|traube|granatapfel|kräuter|zimt)/;
 function kwScore(t, k, mod, cap = 3){
   if (k.startsWith(' ') || k.endsWith(' ') || k.includes(' ')) return t.includes(k.startsWith(' ') || k.endsWith(' ') ? k : ' ' + k) ? 2.5 : 0;
   let best = 0;
-  for (const w of t.trim().split(' ')){
-    if (!w) continue;
+  const ws = t.trim().split(' ').filter(Boolean);
+  for (const w of ws){
     const end = ['', 'n', 's', 'e', 'en'].some(x => w.endsWith(k + x));
-    const sc = end ? cap : w.startsWith(k) ? (mod ? 2 : 1) : w.includes(k) ? 0.5 : 0;
+    let sc = end ? cap : w.startsWith(k) ? (mod ? 2 : 1) : w.includes(k) ? 0.5 : 0;
+    // Geschmack/Sorte („Ice Tea Waldbeeren“, „Joghurt Erdbeere“) zählt weniger als das Produkt selbst
+    if (sc > 1.2 && ws.length > 1 && FLAVOR.test(w)) sc = 1.2;
     if (sc > best) best = sc;
   }
   return best;
@@ -971,15 +991,23 @@ function categoryOf(name, extra){
 // Kategorie eines Vorrats-Eintrags: eigene Wahl > nur für Tiere > Erkennung
 function categoryFor(p){
   if (p.category && pcat(p.category) && !pcat(p.category).hidden) return p.category;
-  const fw = forWhom(p);
-  if ((!fw.includes('menschen') || petFor(p.name)) && !(pcat('Tierbedarf') || {}).hidden) return 'Tierbedarf';
-  return categoryOf(p.name);
+  if (p.category && OLD_CATS[p.category] && !/^(Obst & Gemüse|Fleisch & Fisch|Getränke|Tierbedarf|Drogerie & Haushalt|Snacks & Süßes|Milchprodukte & Eier)$/.test(p.category)) return OLD_CATS[p.category];
+  const fw = forWhom(p), ok = id => !(pcat(id) || {}).hidden;
+  const auto = categoryOf(p.name);
+  if (!fw.includes('menschen') || petFor(p.name)){
+    if (/streu|kratz|spielzeug|napf|catsan/i.test(p.name) && ok('Streu & Tierzubehör')) return 'Streu & Tierzubehör';
+    if (['Katzenbedarf', 'Kaninchenbedarf', 'Streu & Tierzubehör'].includes(auto)) return auto;
+    const pet = fw.includes('kaninchen') && !fw.includes('katzen') ? 'Kaninchenbedarf' : fw.includes('katzen') ? 'Katzenbedarf' : null;
+    if (pet && ok(pet) && !fw.includes('menschen')) return pet;
+    if (petFor(p.name)) return (petFor(p.name)[0] === 'kaninchen' ? 'Kaninchenbedarf' : 'Katzenbedarf');
+  }
+  return auto;
 }
 const catDefaultLoc = c => { const x = pcat(c); const l = x ? x.loc : null; return l && LOCS_().some(y => y[0] === l) ? l : null; };
 // open = Richtwert in Tagen nach dem Öffnen · mod = darf als Wort-Vorderteil zählen (Hähnchen-brustfilet) · useBy = Verbrauchsdatum
 const SHELF = [
   // Tiefkühl & Fertiges zuerst (sonst wird „Chicken Nuggets“ zu rohem Geflügel)
-  { l: 'Tiefkühlware', k: ['tiefkühl', 'tk', 'nuggets', 'fischstäbchen', 'pommes', 'kroketten', 'tiefkühlpizza', 'rahmspinat', 'eiscreme', ' eis ', 'gefroren'], open: null, frozen: true, tip: 'Bei −18 °C lagern. Aufgetaut nicht wieder einfrieren und zügig verbrauchen.' },
+  { l: 'Tiefkühlware', k: ['tiefkühl', 'tk', 'nuggets', 'fischstäbchen', 'pommes', 'kroketten', 'tiefkühlpizza', 'rahmspinat', 'eiscreme', 'eis', 'gefroren'], open: null, frozen: true, tip: 'Bei −18 °C lagern. Aufgetaut nicht wieder einfrieren und zügig verbrauchen.' },
   { l: 'Brühe & Suppe', k: ['brühe', 'bouillon', 'fond', 'suppe', 'eintopf'], open: 4, tip: 'Instant-Brühe trocken lagern. Flüssige Brühe oder Suppe geöffnet kühlen.' },
   // Frisches Fleisch, Fisch
   { l: 'Hackfleisch', k: ['hackfleisch', 'gehacktes', 'mett', 'hack'], mod: true, open: 1, useBy: true, tip: 'Am Kauftag verbrauchen und vollständig durchgaren.' },
@@ -1019,16 +1047,17 @@ const SHELF = [
   { l: 'Konserve', k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen', 'bohnen', 'thunfisch', 'oliven', 'gurken', 'essiggurken'], open: 3, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
   // Getränke
   { l: 'Saft', k: ['saft', 'smoothie', 'nektar'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
+  { l: 'Erfrischungsgetränk', k: ['eistee', 'ice tea', 'icetea', 'tea', 'limo', 'limonade', 'cola', 'schorle', 'sprudel', 'mineralwasser', 'wasser', 'energy'], open: 3, tip: 'Geöffnet im Kühlschrank, Flasche gut zudrehen – sonst ist die Kohlensäure weg.' },
   { l: 'Wein & Sekt', k: [' wein ', 'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
   { l: 'Bier', k: ['bier', 'radler', 'pils'], open: 1 },
-  { l: 'Kaffee', k: ['kaffee', 'espresso', 'kaffeebohnen'], open: 30, tip: 'Luftdicht, dunkel und nicht im Kühlschrank lagern.' },
+  { l: 'Kaffee & Tee', k: ['kaffee', 'espresso', 'kaffeebohnen', 'tee', 'teebeutel', 'kamille', 'pfefferminztee', 'früchtetee'], open: 30, tip: 'Luftdicht, dunkel und nicht im Kühlschrank lagern.' },
   // Backwaren & Süßes
   { l: 'Toast', k: ['toast', 'sandwich'], open: 5 },
   { l: 'Brot', k: ['brot', 'brötchen', 'baguette', 'ciabatta', 'laugen', 'brezel'], open: 3, tip: 'Im Brotkasten lagern, nicht im Kühlschrank.' },
   { l: 'Kuchen', k: ['kuchen', 'torte', 'muffin', 'croissant'], open: 3 },
-  { l: 'Kekse', k: ['keks', 'kekse', 'cracker', 'zwieback', 'waffeln'], open: 30, tip: 'Gut verschlossen, sonst werden sie weich.' },
+  { l: 'Kekse & Gebäck', k: ['keks', 'kekse', 'cracker', 'zwieback', 'waffeln', 'lebkuchen', 'dominostein', 'spekulatius', 'stollen', 'printen', 'plätzchen', 'zimtstern', 'pfeffernüsse'], open: 30, tip: 'Gut verschlossen, sonst werden sie weich.' },
   { l: 'Chips', k: ['chips', 'flips', 'salzstangen', 'popcorn'], open: 7, tip: 'Mit Clip verschließen, sonst werden sie weich.' },
-  { l: 'Schokolade', k: ['schokolade', 'schoko', 'praline', 'riegel'], open: 60, tip: 'Kühl und trocken lagern, nicht im Kühlschrank.' },
+  { l: 'Schokolade', k: ['schokolade', 'schoko', 'praline', 'riegel', 'milka', 'ritter sport', 'lindt', 'weihnachtsmann', 'osterhase'], open: 60, tip: 'Kühl und trocken lagern, nicht im Kühlschrank.' },
   { l: 'Nüsse', k: ['nüsse', 'nuss', 'mandeln', 'cashew', 'walnüsse', 'erdnüsse', 'trockenobst'], open: 60, tip: 'Luftdicht und dunkel lagern, damit sie nicht ranzig werden.' },
   { l: 'Öl & Essig', k: ['öl', 'olivenöl', 'rapsöl', 'sonnenblumenöl', 'essig', 'balsamico'], open: 180, tip: 'Dunkel und kühl lagern.' },
   // Obst & Gemüse (auch für die Kaninchen)
@@ -1039,17 +1068,21 @@ const SHELF = [
   { l: 'Draußen lagern', k: ['tomate', 'tomaten', 'kartoffel', 'kartoffeln', 'zwiebel', 'zwiebeln', 'knoblauch', 'banane', 'bananen', 'avocado', 'mango', 'ananas', 'zitrone', 'süßkartoffel'], open: null, tip: 'Nicht in den Kühlschrank – kühl, dunkel und luftig lagern. Kartoffeln nicht neben Zwiebeln.' },
   { l: 'Obst', k: ['apfel', 'äpfel', 'birne', 'orange', 'mandarine', 'kiwi', 'pfirsich', 'nektarine', 'pflaume', 'obst'], open: null, tip: 'Äpfel getrennt lagern – sie lassen anderes Obst schneller reifen.' },
   // Tiere
-  { l: 'Nassfutter', k: ['nassfutter', 'katzenfutter', 'frischebeutel', 'sheba', 'felix', 'whiskas', 'animonda', 'miamor', 'kitekat'], open: 2, tip: 'Angebrochenes abgedeckt kühlen und vor dem Füttern auf Zimmertemperatur kommen lassen.' },
+  { l: 'Nassfutter', k: ['nassfutter', 'katzenfutter', 'frischebeutel', 'häppchen', 'in gelee', 'sheba', 'felix', 'whiskas', 'animonda', 'miamor', 'kitekat'], open: 2, tip: 'Angebrochenes abgedeckt kühlen und vor dem Füttern auf Zimmertemperatur kommen lassen.' },
   { l: 'Trockenfutter', k: ['trockenfutter', 'kaninchenfutter', 'pellets', 'nagerfutter'], open: 42, tip: 'In der Originaltüte in einer gut schließenden Dose, trocken lagern.' },
   { l: 'Heu & Stroh', k: ['heu', 'stroh', 'wiesenheu', 'kräuterheu'], open: null, tip: 'Trocken und luftig lagern, nicht in Plastik. Muffiges oder schimmeliges Heu nicht verfüttern.' },
   { l: 'Leckerli', k: ['leckerli', 'knabber', 'katzenmilch'], open: 60, tip: 'Gut verschlossen lagern und sparsam füttern.' },
   { l: 'Streu', k: ['streu', 'katzenstreu', 'einstreu', 'catsan', 'klumpstreu'], open: null, tip: 'Trocken lagern.' }
 ];
 const FROZEN = SHELF[0];
-function shelfFor(text, extra, loc){
+const PET_SHELF = ['Nassfutter', 'Trockenfutter', 'Heu & Stroh', 'Leckerli', 'Streu'];
+function shelfFor(text, extra, loc, fw){
   const keys = x => x.k, mod = x => !!x.mod, cap = x => x.generic ? 1.5 : 3;
-  let f = bestMatch(SHELF, keys, text, 1, mod, cap);
-  if (!f) f = bestMatch(SHELF, keys, extra, 2.5, mod, cap);
+  const petOnly = (Array.isArray(fw) && fw.length && !fw.includes('menschen')) || !!petFor(text);
+  const list = petOnly ? SHELF.filter(x => PET_SHELF.includes(x.l)) : SHELF;
+  let f = bestMatch(list, keys, text, 1, mod, cap);
+  if (!f && !petOnly) f = bestMatch(list, keys, extra, 2.5, mod, cap);
+  if (!f && petOnly) f = /streu/i.test(text) ? SHELF.find(x => x.l === 'Streu') : /heu|stroh/i.test(text) ? SHELF.find(x => x.l === 'Heu & Stroh') : SHELF.find(x => x.l === 'Leckerli');
   if (loc === 'Gefrierfach' && (!f || !f.frozen)) return Object.assign({}, FROZEN, { l: 'Tiefgekühlt' + (f ? ' · ' + f.l : ''), useBy: false });
   return f;
 }
@@ -1941,7 +1974,16 @@ function viewStats(){
 }
 
 // ---------- Erfolge (mit Stufen) & Wochenrückblick ----------
-const TIERS = [['Bronze', '#c47a3a'], ['Silber', '#8f9ba8'], ['Gold', '#e8a400'], ['Platin', '#3aa6bf'], ['Diamant', '#7b61ff'], ['Legende', '#e64980']];
+const TIERS = [['Holz', '#a0785a'], ['Stein', '#78838f'], ['Bronze', '#c47a3a'], ['Silber', '#8f9ba8'], ['Gold', '#e8a400'],
+  ['Platin', '#3aa6bf'], ['Smaragd', '#1faa6b'], ['Rubin', '#d6334a'], ['Diamant', '#7b61ff'], ['Legende', '#e64980']];
+// 10 Stufen, schön gerundet und immer schwerer (geometrisch von a bis b)
+function ladder(a, b, n = 10){
+  const nice = v => { if (v < 10) return Math.round(v); const m = Math.pow(10, Math.floor(Math.log10(v))); const f = v / m;
+    const opts = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 10]; return Math.round(opts.reduce((x, y) => Math.abs(y - f) < Math.abs(x - f) ? y : x) * m); };
+  const out = [];
+  for (let i = 0; i < n; i++){ let v = nice(a * Math.pow(b / a, i / (n - 1))); if (out.length && v <= out[out.length - 1]) v = out[out.length - 1] + 1; out.push(v); }
+  out[n - 1] = b; return out;
+}
 const tierOf = lv => TIERS[Math.min(lv, TIERS.length) - 1];
 function logAct(kind){
   const row = { kind, user_id: me() }; const id = uuid(); if (id) row.id = id;
@@ -1980,42 +2022,42 @@ function achievements(){
   const sk = streaks(mine);
   const go = { wish: () => orderSheet(), wheel: wheelSheet, rate: () => setTab('heute'), tasks: () => setTab('aufgaben'), scan: startScan, menu: () => goMenu(), plan: () => { state.essenView = 'woche'; setTab('essen'); } };
   const list = [
-    ['du', 'utensils', 'Wunschkonzert', 'Wünsche abgegeben', myOrders.length, [1, 5, 10, 25, 50, 100], go.wish],
-    ['du', 'sparkles', 'Schnell entschieden', 'Wünsche für heute oder morgen', quick, [1, 5, 15, 30, 60, 100], go.wish],
-    ['du', 'search', 'Entdecker:in', 'verschiedene Gerichte gewünscht', new Set(myOrders.map(o => o.dish.toLowerCase())).size, [3, 8, 15, 25, 40, 60], go.wish],
-    ['du', 'wheel', 'Glücksrad-Fan', 'mal am Glücksrad gedreht', act('spin'), [1, 5, 15, 30, 60, 100], go.wheel],
-    ['du', 'thumbs-up', 'Schicksal angenommen', 'Glücksrad-Ergebnisse bestellt', act('spin_order'), [1, 3, 10, 20, 40, 75], go.wheel],
-    ['du', 'tag', 'Kombi-Liebhaber:in', 'Kombis bestellt', act('combo'), [1, 5, 15, 30, 60], go.menu],
-    ['du', 'users', 'Diplomat:in', 'Gegenvorschläge gemacht oder angenommen', act('counter') + act('accept_counter'), [1, 3, 10, 25, 50], null],
-    ['du', 'flame', 'Chefkoch', 'mal gekocht', done.filter(o => o.cooked_by === mine).length, [1, 5, 10, 25, 50, 100], null],
-    ['du', 'book', 'Nach Rezept', 'Kochanleitungen bis zum Ende', act('cook_done'), [1, 3, 10, 25, 50], go.menu],
-    ['du', 'star', 'Kritiker:in', 'Bewertungen abgegeben', myR.length, [1, 5, 10, 25, 50, 100], go.rate],
-    ['du', 'message', 'Wortgewandt', 'Bewertungen mit Kommentar', myR.filter(r => r.comment).length, [1, 5, 15, 30, 60], go.rate],
-    ['du', 'clock', 'Pünktlich bewertet', 'am selben Tag bewertet', prompt, [1, 5, 15, 30, 60], go.rate],
-    ['du', 'check-circle', 'Fleißbienchen', 'Aufgaben erledigt', act('task_done'), [5, 25, 50, 100, 250, 500], go.tasks],
-    ['du', 'sun', 'Frühaufsteher:in', 'Aufgaben vor 9 Uhr erledigt', act('task_early'), [1, 5, 15, 30, 60], go.tasks],
-    ['du', 'scan', 'Scanner-Profi', 'Barcodes gescannt', act('scan'), [1, 10, 25, 50, 100], go.scan],
-    ['du', 'sparkles', 'Resteretter:in', 'mal etwas aufgebraucht', state.plog.filter(l => l.action === 'verbraucht' && l.created_by === mine).length, [5, 20, 50, 100, 200], null],
-    ['du', 'download', 'Rezeptsammler:in', 'Gerichte angelegt oder importiert', act('dish') + act('import'), [1, 5, 10, 25, 50], go.menu],
-    ['wir', 'trophy', 'Feinschmecker-Paar', 'Gerichte gegessen', done.length, [5, 10, 25, 50, 100, 250], null],
-    ['wir', 'users', 'Gutes Team', 'mal für den anderen gekocht', done.filter(o => o.cooked_by && o.cooked_by !== o.created_by).length, [1, 10, 25, 50, 100], null],
-    ['wir', 'heart', 'Einig wie nie', 'Gerichte, die beide mit 5 Sternen bewertet haben', match, [1, 3, 10, 25, 50], go.rate],
-    ['wir', 'calendar', 'Wochenplaner', 'Tage am Stück ein Gericht geplant', streak, [3, 7, 14, 30, 60], go.plan],
-    ['wir', 'book', 'Speisekarte', 'Gerichte auf der Karte', state.menu.length, [5, 10, 25, 50, 100], go.menu],
-    ['wir', 'list', 'Rezeptbuch', 'Gerichte mit Kochanleitung', state.menu.filter(m => Array.isArray(m.steps) && m.steps.length).length, [1, 5, 10, 25, 50], go.menu],
-    ['wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, [1, 3, 6, 12, 24], null],
-    ['du', 'flame', 'Serien-Star', 'Tage Wunsch-Serie (Rekord)', sk.wish.best, [3, 7, 14, 30, 60, 100], go.wish],
-    ['du', 'flame', 'Dranbleiber:in', 'Tage Aufgaben-Serie (Rekord)', sk.tasks.best, [3, 7, 14, 30, 60], go.tasks],
-    ['wir', 'heart', 'Stammgäste', 'Tage am Stück zusammen gegessen', sk.eat.best, [3, 7, 14, 30, 60], null],
-    ['du', 'paw', 'Tierlieb', 'mal Tiere gefüttert', act('feed'), [10, 50, 100, 250, 500, 1000], () => setTab('heute')],
-    ['du', 'wallet', 'Buchhalter:in', 'Ausgaben eingetragen', state.expenses.filter(e => e.kind !== 'settle' && e.created_by === mine).length, [1, 10, 25, 50, 100, 250], () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
-    ['wir', 'users', 'Quitt!', 'mal ausgeglichen', state.expenses.filter(e => e.kind === 'settle').length, [1, 3, 10, 25], () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
-    ['wir', 'file', 'Vertragsprofis', 'Verträge im Blick', state.contracts.length, [1, 3, 5, 10, 15], () => { state.homeView = 'vertraege'; setTab('zuhause'); }],
-    ['du', 'package', 'Vorratsmeister:in', 'Sachen in den Vorrat gelegt', act('pantry_add') + act('scan'), [5, 25, 50, 100, 250], () => setTab('vorrat')],
-    ['wir', 'cart', 'Gut versorgt', 'mal nachgekauft', state.plog.filter(l => l.action === 'gekauft').length, [5, 25, 50, 100, 250], () => setTab('vorrat')],
-    ['wir', 'paw', 'Rundum versorgt', 'Tage alle Tiere komplett gefüttert', fedDays(), [1, 7, 30, 100, 365], () => setTab('heute')],
-    ['wir', 'chart', 'Gewichtswächter', 'Gewichte eingetragen', state.pets.reduce((a, pt) => a + (Array.isArray(pt.weights) ? pt.weights.length : 0), 0), [1, 5, 15, 30, 60], () => { state.homeView = 'tiere'; setTab('zuhause'); }],
-    ['du', 'gift', 'Verwöhnt', 'Belohnungen eingelöst', cfg('redemptions', []).filter(r => r.uid === mine).length, [1, 5, 10, 25], rewardsSheet]
+    ['du', 'utensils', 'Wunschkonzert', 'Wünsche abgegeben', myOrders.length, ladder(3, 1000), go.wish],
+    ['du', 'sparkles', 'Schnell entschieden', 'Wünsche für heute oder morgen', quick, ladder(3, 500), go.wish],
+    ['du', 'search', 'Entdecker:in', 'verschiedene Gerichte gewünscht', new Set(myOrders.map(o => o.dish.toLowerCase())).size, ladder(5, 200), go.wish],
+    ['du', 'wheel', 'Glücksrad-Fan', 'mal am Glücksrad gedreht', act('spin'), ladder(3, 500), go.wheel],
+    ['du', 'thumbs-up', 'Schicksal angenommen', 'Glücksrad-Ergebnisse bestellt', act('spin_order'), ladder(2, 250), go.wheel],
+    ['du', 'tag', 'Kombi-Liebhaber:in', 'Kombis bestellt', act('combo'), ladder(2, 250), go.menu],
+    ['du', 'users', 'Diplomat:in', 'Gegenvorschläge gemacht oder angenommen', act('counter') + act('accept_counter'), ladder(2, 150), null],
+    ['du', 'flame', 'Chefkoch', 'mal gekocht', done.filter(o => o.cooked_by === mine).length, ladder(3, 1000), null],
+    ['du', 'book', 'Nach Rezept', 'Kochanleitungen bis zum Ende', act('cook_done'), ladder(2, 250), go.menu],
+    ['du', 'star', 'Kritiker:in', 'Bewertungen abgegeben', myR.length, ladder(3, 1000), go.rate],
+    ['du', 'message', 'Wortgewandt', 'Bewertungen mit Kommentar', myR.filter(r => r.comment).length, ladder(2, 300), go.rate],
+    ['du', 'clock', 'Pünktlich bewertet', 'am selben Tag bewertet', prompt, ladder(3, 500), go.rate],
+    ['du', 'check-circle', 'Fleißbienchen', 'Aufgaben erledigt', act('task_done'), ladder(10, 3000), go.tasks],
+    ['du', 'sun', 'Frühaufsteher:in', 'Aufgaben vor 9 Uhr erledigt', act('task_early'), ladder(3, 500), go.tasks],
+    ['du', 'scan', 'Scanner-Profi', 'Barcodes gescannt', act('scan'), ladder(5, 1000), go.scan],
+    ['du', 'sparkles', 'Resteretter:in', 'mal etwas aufgebraucht', state.plog.filter(l => l.action === 'verbraucht' && l.created_by === mine).length, ladder(10, 1500), null],
+    ['du', 'download', 'Rezeptsammler:in', 'Gerichte angelegt oder importiert', act('dish') + act('import'), ladder(3, 200), go.menu],
+    ['wir', 'trophy', 'Feinschmecker-Paar', 'Gerichte gegessen', done.length, ladder(10, 2000), null],
+    ['wir', 'users', 'Gutes Team', 'mal für den anderen gekocht', done.filter(o => o.cooked_by && o.cooked_by !== o.created_by).length, ladder(3, 1000), null],
+    ['wir', 'heart', 'Einig wie nie', 'Gerichte, die beide mit 5 Sternen bewertet haben', match, ladder(2, 150), go.rate],
+    ['wir', 'calendar', 'Wochenplaner', 'Tage am Stück ein Gericht geplant', streak, ladder(7, 365), go.plan],
+    ['wir', 'book', 'Speisekarte', 'Gerichte auf der Karte', state.menu.length, ladder(10, 200), go.menu],
+    ['wir', 'list', 'Rezeptbuch', 'Gerichte mit Kochanleitung', state.menu.filter(m => Array.isArray(m.steps) && m.steps.length).length, ladder(3, 100), go.menu],
+    ['wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, ladder(1, 36), null],
+    ['du', 'flame', 'Serien-Star', 'Tage Wunsch-Serie (Rekord)', sk.wish.best, ladder(7, 365), go.wish],
+    ['du', 'flame', 'Dranbleiber:in', 'Tage Aufgaben-Serie (Rekord)', sk.tasks.best, ladder(7, 365), go.tasks],
+    ['wir', 'heart', 'Stammgäste', 'Tage am Stück zusammen gegessen', sk.eat.best, ladder(7, 365), null],
+    ['du', 'paw', 'Tierlieb', 'mal Tiere gefüttert', act('feed'), ladder(30, 10000), () => setTab('heute')],
+    ['du', 'wallet', 'Buchhalter:in', 'Ausgaben eingetragen', state.expenses.filter(e => e.kind !== 'settle' && e.created_by === mine).length, ladder(5, 2000), () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
+    ['wir', 'users', 'Quitt!', 'mal ausgeglichen', state.expenses.filter(e => e.kind === 'settle').length, ladder(2, 100), () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
+    ['wir', 'file', 'Vertragsprofis', 'Verträge im Blick', state.contracts.length, ladder(2, 25), () => { state.homeView = 'vertraege'; setTab('zuhause'); }],
+    ['du', 'package', 'Vorratsmeister:in', 'Sachen in den Vorrat gelegt', act('pantry_add') + act('scan'), ladder(10, 1500), () => setTab('vorrat')],
+    ['wir', 'cart', 'Gut versorgt', 'mal nachgekauft', state.plog.filter(l => l.action === 'gekauft').length, ladder(10, 2000), () => setTab('vorrat')],
+    ['wir', 'paw', 'Rundum versorgt', 'Tage alle Tiere komplett gefüttert', fedDays(), ladder(7, 1000), () => setTab('heute')],
+    ['wir', 'chart', 'Gewichtswächter', 'Gewichte eingetragen', state.pets.reduce((a, pt) => a + (Array.isArray(pt.weights) ? pt.weights.length : 0), 0), ladder(2, 200), () => { state.homeView = 'tiere'; setTab('zuhause'); }],
+    ['du', 'gift', 'Verwöhnt', 'Belohnungen eingelöst', cfg('redemptions', []).filter(r => r.uid === mine).length, ladder(1, 100), rewardsSheet]
   ];
   return list.map(([sec, i, t, unit, v, steps, fn], k) => {
     const lv = steps.filter(x => v >= x).length;
@@ -2536,7 +2578,7 @@ const WHO = () => [['menschen', state.profiles.map(p => p.name).join(' & ') || '
 const forWhom = p => Array.isArray(p.for_whom) && p.for_whom.length ? p.for_whom : ['menschen'];
 function petFor(name, extra){
   const t = kwText(name) + kwText(extra);
-  if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch', 'häppchen', 'katzennahrung', 'animonda', 'miamor', 'gourmet gold', 'perfect fit', 'cat food'].some(k => t.includes(k))) return ['katzen'];
+  if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch', 'häppchen', 'katzennahrung', 'animonda', 'miamor', 'gourmet gold', 'perfect fit', 'cat food', 'knusperkissen', 'schleckies', 'dreamies', 'katzensnack', 'katzensticks', 'dental snack'].some(k => t.includes(k))) return ['katzen'];
   if (['kaninchen', ' heu ', 'heu ', ' stroh ', 'nager', 'einstreu', 'knabber', 'kleintier'].some(k => t.includes(k))) return ['kaninchen'];
   return null;
 }
@@ -2544,101 +2586,103 @@ function petFor(name, extra){
 // ---------- Hilfe: alle Funktionen erklärt ----------
 const HELP = [
   ['sun', 'Heute', [
-    ['Überblick', 'Die Startseite zeigt alles, was heute wichtig ist: was auf den Tisch kommt, offene Wünsche an dich, Antworten auf deine Wünsche, fällige Aufgaben, Sachen, die bald ablaufen, und was nachgekauft werden muss.'],
-    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für Morgens, Mittags und Abends. Antippen = gefüttert, der kleine Kreis zeigt, wer es war. „Alle morgens/mittags/abends“ hakt alle Katzen bzw. Kaninchen auf einmal ab. Nochmal tippen macht es wieder offen.'],
+    ['Überblick', 'Die Startseite zeigt alles, was heute wichtig ist: was auf den Tisch kommt, Tiere füttern, offene Wünsche an dich, Antworten auf deine Wünsche, Serien, Kündigungsfristen, fällige Aufgaben, bald Ablaufendes und was nachgekauft werden muss.'],
+    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für die eingestellten Zeiten (morgens, mittags, abends). Unter dem Namen steht der Futterplan. Bei den Katzen fragt die App nach dem Antippen, welches Futter es gab, und zieht die Menge vom Vorrat ab („Gefüttert, ohne abzuziehen“ geht auch). Der kleine Kreis zeigt, wer gefüttert hat. „Alle morgens/mittags/abends“ füttert alle Katzen bzw. Kaninchen auf einmal. Nochmal tippen = wieder offen, das Futter wird zurückgebucht.'],
+    ['Kaninchen-Check', 'Nach dem ersten Füttern der Kaninchen am Tag fragt die App einmal: „Heu & Gemüse noch genug?“. Bei „Wird knapp“ stellst du direkt ein, was wenig oder leer ist.'],
     ['Serien', 'Zählt, wie viele Tage am Stück ihr euch etwas gewünscht, Aufgaben erledigt oder zusammen gegessen habt. Der Rekord wird gespeichert. Am Abend kann eine Push-Erinnerung kommen, damit die Serie nicht reißt.'],
     ['Kündigungsfristen', 'Läuft bei einem Vertrag in den nächsten 30 Tagen die Kündigungsfrist ab, erscheint er hier.'],
     ['Bewerten', 'Gerichte der letzten 7 Tage, die du noch nicht bewertet hast, tauchen auf der Startseite auf.']]],
   ['utensils', 'Essen → Wünsche', [
-    ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
-    ['Status', 'Ein Wunsch läuft durch: bestellt → angenommen → in Arbeit → fertig. Bei „fertig“ gibt es Konfetti. Jeder Statuswechsel lässt sich mit „Rückgängig“ zurücknehmen.'],
+    ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst (oder sprichst 🎤) frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
+    ['Wunsch-Vorlagen', 'Unter der Notiz Extrawünsche wie „ohne Zwiebeln“ oder „extra scharf“ mit einem Tipp einfügen. Mit dem Stift (oder Einstellungen → Wunsch-Vorlagen) bearbeitest du die Liste.'],
+    ['Status', 'Ein Wunsch läuft durch: bestellt → angenommen → kocht → fertig. Bei „fertig“ gibt es Konfetti. Jeder Statuswechsel lässt sich mit „Rückgängig“ zurücknehmen.'],
     ['Ablehnen & Gegenvorschlag', 'Wer kocht, kann einen Wunsch ablehnen, mit kurzer Begründung und einem Gegenvorschlag. Der andere kann den Vorschlag mit einem Tipp annehmen.'],
-    ['Wunsch-Vorlagen', 'Beim Bestellen Extrawünsche wie „ohne Zwiebeln“ mit einem Tipp einfügen. Mit dem Stift bearbeitest du die Vorlagen.'],
-    ['Bewertungen', 'Jeder bewertet für sich mit 1–5 Sternen. Der Durchschnitt erscheint erst, wenn beide bewertet haben, damit sich niemand beeinflussen lässt.']]],
+    ['Bewertungen', 'Jeder bewertet für sich mit 1–5 Sternen und optional Kommentar. Der Durchschnitt erscheint erst, wenn beide bewertet haben, damit sich niemand beeinflussen lässt.']]],
   ['calendar', 'Essen → Woche', [
-    ['Wochenplan', 'Zeigt für jeden Tag der Woche, was geplant ist. Mit den Pfeilen blätterst du zwischen den Wochen.'],
-    ['Zutaten für die Woche einkaufen', 'Sammelt alle Zutaten der geplanten Gerichte, gleicht sie mit dem Vorrat ab und setzt Fehlendes auf „Nachkaufen“.']]],
+    ['Wochenplan', 'Zeigt Montag bis Sonntag, was geplant ist. Mit den Pfeilen blätterst du zwischen den Wochen.'],
+    ['Zutaten einkaufen', 'Sammelt alle Zutaten der geplanten Gerichte, gleicht sie mit dem Vorrat ab und setzt Fehlendes auf „Nachkaufen“.']]],
   ['book', 'Essen → Karte', [
-    ['Speisekarte', 'Eure Lieblingsgerichte mit Emoji, Zutaten und Kochanleitung. Antippen = wünschen, Stift = bearbeiten, lange drücken = mehr Optionen (z. B. duplizieren).'],
-    ['Rezept-Import', 'Beim Anlegen einen Rezept-Link (z. B. Chefkoch) einfügen – Name, Zutaten und Schritte werden übernommen. Du kannst auch aus dem Browser über „Teilen“ → Unser Zuhause einen Link schicken.'],
-    ['Zutaten-Check', 'Unter jedem Gericht steht „Alles da“ oder wie viele Zutaten im Vorrat fehlen. Antippen zeigt die Liste und setzt Fehlendes auf die Einkaufsliste.'],
-    ['Kochanleitung', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen.'],
-    ['Tags', 'Gerichte mit Tags wie „Schnell“ oder „Vegetarisch“ versehen und oben in der Karte danach filtern.'],
-    ['Portionen', 'Im Gericht einstellen, für wie viele Personen das Rezept ist. In der Kochanleitung mit − / + umrechnen.'],
-    ['Was koche ich heute?', 'In der Karte oben: zeigt Gerichte, für die alles da ist, welche bald ablaufende Reste verwerten, bei welchen nur eine Zutat fehlt und was ihr lange nicht hattet.'],
-    ['Anordnen', 'In der Karte „Anordnen“ tippen und Gerichte am Griff in die gewünschte Reihenfolge ziehen. Bei Aufgaben geht das über das Listen-Symbol an jeder Tages-Gruppe.'],
+    ['Speisekarte', 'Eure Gerichte mit Emoji, Tags, Zutaten und Kochanleitung. Antippen = wünschen, Stift = bearbeiten, lange drücken = Menü (wünschen, bearbeiten, Kochanleitung, duplizieren, löschen).'],
+    ['Was koche ich?', 'Knopf oben: zeigt Gerichte, für die alles da ist, welche bald ablaufende Reste verwerten, bei welchen nur eine Zutat fehlt und was ihr lange nicht hattet („Mal was Neues“). Antippen = direkt wünschen.'],
     ['Glücksrad', 'Wenn ihr euch nicht entscheiden könnt: Rad drehen, es wählt ein Gericht von der Karte.'],
+    ['Anordnen', '„Anordnen“ tippen und Gerichte am Griff (≡) in die gewünschte Reihenfolge ziehen, dann speichern.'],
+    ['Tags & Filter', 'Im Gericht Tags wie „Schnell“, „Vegetarisch“ oder eigene vergeben. Oben in der Karte nach Tags filtern.'],
+    ['Rezept-Import', 'Beim Anlegen einen Rezept-Link (z. B. Chefkoch) einfügen – Name, Zutaten, Schritte und Personenzahl werden übernommen. Auch über „Teilen“ → Unser Zuhause aus dem Browser.'],
+    ['Zutaten-Check', 'Unter jedem Gericht steht „Alles da“ oder wie viele Zutaten fehlen. Antippen zeigt die Liste und setzt Fehlendes auf die Einkaufsliste.'],
+    ['Kochanleitung & Portionen', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen (Bildschirm bleibt an). Bei den Zutaten mit − / + auf andere Personenzahl umrechnen – im Gericht stellst du ein, für wie viele das Rezept ist.'],
     ['Lieblings-Kombis', 'Mehrere Gerichte als Paket speichern (z. B. „Filmabend“) und mit einem Tipp zusammen wünschen.']]],
   ['chart', 'Essen → Statistik', [
-    ['Monats-Rückblick', 'Gerichte, neu Probiertes, Durchschnittssterne, Lieblingsgericht und was jeder gemacht hat. Mit den Pfeilen blättern, mit „Als Bild teilen“ als hübsches Bild verschicken.'],
-    ['Weggeworfen / aufgebraucht', 'Antippen öffnet die Liste aller weggeworfenen und aufgebrauchten Sachen mit Grund, Person und Datum. Jeder Eintrag kann rückgängig gemacht werden.'],
-    ['Top 10 & Verbrauch', 'Eure Top 10 aus Sternen und Häufigkeit sowie was am meisten aufgebraucht, nachgekauft und verfüttert wird.'],
-    ['Belohnungen', 'Für Aufgaben, Kochen, Füttern & Co. gibt es Punkte. Eigene Belohnungen anlegen (z. B. Massage – 50 Punkte) und einlösen; der andere hakt sie ab, wenn sie erfüllt sind.'],
-    ['Erfolge', 'Abzeichen mit Stufen (z. B. 5×, 10×, 25× gewünscht). Bei jeder neuen Stufe gibt es eine kleine Feier.']]],
+    ['Monats-Rückblick', 'Gerichte, neu Probiertes, Durchschnittssterne, Lieblingsgericht und was jeder gemacht hat. Mit den Pfeilen blättern, „Als Bild teilen“ verschickt ein hübsches Bild.'],
+    ['Weggeworfen / aufgebraucht', 'Antippen öffnet die Liste mit Grund, Person und Datum. Jeder Eintrag lässt sich rückgängig machen – das Produkt kommt mit altem Füllstand zurück in den Vorrat.'],
+    ['Eure Top 10', 'Rangliste eurer Gerichte aus Sternen und Häufigkeit, mit 🥇🥈🥉.'],
+    ['Vorrat-Verbrauch', 'Was am meisten aufgebraucht, nachgekauft und an die Katzen verfüttert wurde.'],
+    ['Belohnungen', 'Für Aufgaben (3), für den anderen kochen (5), Kochanleitung fertig (3), Gericht anlegen (2), füttern, scannen, bewerten, aufbrauchen (je 1) gibt es Punkte. Eigene Belohnungen mit Punktepreis anlegen und einlösen (zweimal tippen). Der andere hakt sie als „erledigt“ ab, wenn sie erfüllt sind.'],
+    ['Erfolge & Ränge', '36 Erfolge mit je 10 Rängen: Holz, Stein, Bronze, Silber, Gold, Platin, Smaragd, Rubin, Diamant, Legende. Am Anfang geht es schnell, danach wird es richtig schwer. Bei jedem Aufstieg gibt es Konfetti. Antippen führt zur passenden Stelle in der App.']]],
   ['package', 'Vorrat', [
-    ['Barcode scannen', 'Kamera auf den Strichcode halten. Name, Marke, Menge, Bild und Kategorie kommen aus der freien Datenbank Open Food Facts; lange Händlertexte werden automatisch gekürzt.'],
-    ['Haltbarkeit', 'Das MHD eintragen, per Foto vom Datum erkennen lassen oder mit +3 Tage / +1 Woche / +1 Monat. Bei „Geöffnet am“ schlägt die App vor, wie lange es offen hält, mit Tipps zur Lagerung.'],
-    ['Füllstand & Menge', 'Der Knopf rechts wechselt zwischen voll, wenig und leer. Mit − und + änderst du die Menge direkt; bei 0 landet es unter „Nachkaufen“.'],
-    ['Lagerort & für wen', 'Kühlschrank, Gefrierfach, Vorratsschrank usw. werden automatisch vorgeschlagen. Unter „Für wen?“ wählst du euch, Kaninchen oder Katzen – oben kannst du danach filtern.'],
-    ['Nachkaufen', 'Alles Leere oder Knappe steht oben als Einkaufsliste. „Gekauft“ setzt es wieder auf voll, „Teilen“ schickt die Liste z. B. per WhatsApp.'],
-    ['Wischen', 'Nach rechts = aufgebraucht, nach links = weggeworfen. Beim Wegwerfen fragt die App kurz nach dem Grund.'],
-    ['Kategorien auf- und zuklappen', 'Unter „Im Haus“ sind die Sachen nach Kategorien sortiert und zugeklappt. Antippen öffnet die Liste. Die Zahl zeigt, wie viel drin ist; ein oranger Punkt heißt „wird knapp“, ein roter mit Uhr „läuft bald ab“. „Alle auf/zu“ und die Sortierung (Name, Ablaufdatum, Füllstand, zuletzt geändert) findest du rechts daneben.'],
-    ['Menge ändern', 'Auf die Menge (z. B. „2 Pck“) tippen – dann erscheinen − und +.'],
-    ['Stammprodukte', 'Im Vorrat-Eintrag eine Mindestmenge festlegen (📌). Fällt die Menge darauf oder darunter, steht es automatisch unter „Nachkaufen“.'],
-    ['Eigene Kategorien & Orte', 'Einstellungen → Kategorien & Lagerorte: eigene anlegen, umbenennen, Emoji wählen, Reihenfolge ändern und eigene Stichwörter festlegen, damit Produkte automatisch richtig landen.'],
-    ['Oft gebraucht', 'Beim Hinzufügen erscheinen häufige Sachen als Vorschlag. Ein 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.']]],
+    ['Hinzufügen & scannen', 'Mit + oder „Barcode scannen“. Name, Marke, Menge, Bild und Kategorie kommen aus Open Food Facts; lange Händlertexte werden gekürzt (oder „Namen kürzen“ tippen). Oft Gebrauchtes erscheint als Vorschlag – 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.'],
+    ['Menge − / +', 'Bei Sachen mit Menge stehen rechts − und +. Gramm/Milliliter ändern sich in 100er-, kg/Liter in 0,5er-Schritten, sonst um 1. Bei 0 landet es unter „Nachkaufen“.'],
+    ['Füllstand', 'Der farbige Knopf rechts wechselt zwischen voll, wenig und leer.'],
+    ['Stammprodukte 📌', 'Im Eintrag eine Mindestmenge festlegen. Fällt die Menge darauf oder darunter, steht es automatisch unter „Nachkaufen“ – mit Anzeige „2 / mind. 4“.'],
+    ['Kategorien', '31 Kategorien von Käse, Eier und Wurst über Backzutaten, Kekse & Gebäck, Säfte und Alkohol bis Katzen-/Kaninchenbedarf, Körperpflege und Hausapotheke. Die App erkennt sie automatisch (auch „Vollmilch“ bei Schokolade als Sorte); unter dem Namen auf „ändern“ tippen, um selbst zu wählen.'],
+    ['Auf- & zuklappen', 'Unter „Im Haus“ sind die Kategorien zugeklappt. Antippen öffnet sie. Die Zahl zeigt die Anzahl, ein oranger Punkt „wird knapp“, ein roter mit Uhr „läuft bald ab“. Daneben: „Alle auf/zu“ und Sortierung (Name, Ablaufdatum, Füllstand, zuletzt geändert).'],
+    ['Lagerort & für wen', 'Lagerort wird passend zur Kategorie vorgeschlagen. Unter „Für wen?“ wählst du euch, Kaninchen und/oder Katzen – oben filterst du danach.'],
+    ['Haltbarkeit', 'MHD eintragen, per Foto erkennen lassen oder +3 Tage / +1 Woche / +1 Monat. Bei „Geöffnet am“ schlägt die App vor, wie lange es offen hält, mit Lagertipps (bei Tierfutter nur Tier-Tipps). Ab wie vielen Tagen „bald ablaufend“ gilt, stellst du in den Einstellungen ein.'],
+    ['Nachkaufen & teilen', 'Leeres und Knappes steht oben als Einkaufsliste. „Gekauft“ setzt es auf voll, „Teilen“ schickt die Liste z. B. per WhatsApp.'],
+    ['Wischen', 'Nach rechts = aufgebraucht, nach links = weggeworfen (mit kurzer Frage nach dem Grund). Beides lässt sich rückgängig machen.'],
+    ['Eigene Kategorien & Orte', 'Einstellungen → Kategorien & Lagerorte: eigene Kategorien und Orte anlegen, umbenennen, Emoji/Symbol wählen, Reihenfolge ändern, ausblenden und eigene Stichwörter festlegen, damit Produkte automatisch richtig landen.']]],
   ['check-circle', 'Aufgaben', [
-    ['Aufgabe anlegen', 'Mit + : Titel, Kategorie, wer (du, der andere oder beide), Datum und optional Uhrzeit für eine Push-Erinnerung.'],
-    ['Wiederholen', 'Täglich, alle 2 Tage, wöchentlich, monatlich oder an bestimmten Wochentagen. Beim Abhaken springt die Aufgabe automatisch zum nächsten Termin.'],
+    ['Aufgabe anlegen', 'Mit + : Titel (auch per 🎤), „Wichtig“, Kategorie, wer (du, der andere oder beide), Tiere, Datum und optional Uhrzeit für eine Push-Erinnerung.'],
+    ['Nach Tagen sortiert', 'Offene Aufgaben stehen in Abschnitten: Überfällig, Heute, Morgen, Diese Woche, Später, Ohne Datum. Wichtige (🚩) stehen oben. Mit dem Listen-Symbol am Abschnitt per Ziehen umsortieren.'],
+    ['Abhaken & wiederholen', 'Kreis antippen = erledigt. Wiederkehrende Aufgaben (täglich, alle 2 Tage, wöchentlich, monatlich, bestimmte Wochentage) zeigen danach „✓ heute erledigt · nächstes Mal …“ – nochmal tippen macht sie wieder offen.'],
     ['Checklisten', 'Unterpunkte zum Abhaken, z. B. für den Wocheneinkauf oder den Großputz.'],
-    ['Tier-Aufgaben', 'Tiere auswählen (z. B. „Stall ausmisten“ für Klaus & Emmy) – sie erscheinen dann auch unter Zuhause → Tiere.'],
+    ['Tier-Aufgaben', 'Tiere auswählen (z. B. „Stall ausmisten“ für Klaus & Emmy) – sie erscheinen auch unter Zuhause → Tiere, und die Erinnerung nennt die Tiere.'],
     ['Wischen & Filter', 'Nach rechts = erledigt, nach links = löschen. Oben filterst du nach „Meine“, „Wichtig“ oder Kategorie.'],
-    ['Wichtig', 'Beim Anlegen „Wichtig“ einschalten – die Aufgabe bekommt eine Fahne und steht oben.'],
-    ['Nach Tagen sortiert', 'Offene Aufgaben stehen in Abschnitten: Überfällig, Heute, Morgen, Diese Woche, Später, Ohne Datum.'],
-    ['Eigene Kategorien', 'Unter Einstellungen → Kategorien & Lagerorte → Aufgaben legst du Kategorien mit Farbe und Symbol an.']]],
+    ['Eigene Kategorien', 'Einstellungen → Kategorien & Lagerorte → Aufgaben: Kategorien mit Farbe und Symbol anlegen.']]],
   ['paw', 'Zuhause → Tiere', [
-    ['Tierprofil', 'Foto, Art, Geschlecht, Aussehen, Geburtstag, Fütterungszeiten, Gewichtsverlauf (mit Zu- und Abnahme) und Notizen.'],
+    ['Tierprofil', 'Foto, Art, Geschlecht, Aussehen, Geburtstag, Fütterungszeiten, Futterplan, Gewicht und Notizen.'],
+    ['Futterplan & Menge je Tageszeit', 'Für jede Fütterungszeit eintragen, was es gibt und wie viel (z. B. morgens ½, mittags ¼, abends 1). Das steht beim Füttern dabei, und genau diese Menge wird vom Vorrat abgezogen. „Für alle übernehmen“ setzt eine Menge für alle Zeiten.'],
+    ['Gewichtsverlauf', 'Gewicht mit + eintragen. Ab zwei Einträgen zeigt das Profil eine Kurve, die Tierkarte eine Mini-Kurve.'],
+    ['Futter wird knapp', 'Aus den Mengen je Tageszeit berechnet die App, wie lange das Katzenfutter reicht. Bei ca. 2 Tagen oder wenn es alle ist, kommt eine Push-Nachricht.'],
     ['Geburtstag', 'Am Geburtstag eines Tieres feiert die App mit Deko und Push-Nachricht.'],
-    ['Fütterungs-Erinnerung', 'Ist zu einer Zeit noch nicht gefüttert, kommt eine Push-Nachricht (Uhrzeiten in den Einstellungen).'],
-    ['Futterplan & Menge', 'Im Tierprofil für jede Fütterungszeit eintragen, was es gibt und wie viel (z. B. morgens ½, abends 1). Es steht beim Füttern dabei und genau diese Menge wird abgezogen. „Für alle übernehmen“ setzt eine Menge für alle Zeiten.'],
-    ['Futter aus dem Vorrat', 'Beim Füttern der Katzen fragt die App, welche Sorte es gab, und zieht die Portion (im Tierprofil einstellbar, z. B. ½) vom Vorrat ab. Rückgängig bucht es zurück. Bei den Kaninchen fragt sie einmal am Tag, ob Heu & Gemüse noch reichen.'],
-    ['Gewichtsverlauf', 'Ab zwei Gewichtseinträgen zeigt das Tierprofil eine Kurve, die Tierkarte eine kleine Mini-Kurve.'],
-    ['Futter wird knapp', 'Reicht das Katzenfutter nur noch für ca. 2 Tage oder ist es alle, kommt eine Push-Nachricht.']]],
+    ['Tier-Aufgaben', 'Unter den Tieren stehen alle offenen Aufgaben für sie.']]],
   ['wallet', 'Zuhause → Finanzen', [
-    ['Haushaltsbuch', 'Ausgaben mit Betrag, Kategorie, wer bezahlt hat und Datum. Pro Monat siehst du die Summe und die Aufteilung nach Kategorien.'],
-    ['Wer schuldet wem', 'Geteilte Ausgaben werden 50/50 verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt alles auf null.'],
-    ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.'],
+    ['Haushaltsbuch', 'Ausgaben mit Betrag, Titel (auch per 🎤), Kategorie, wer bezahlt hat und Datum. Pro Monat Summe und Aufteilung nach Kategorien. Häufige Ausgaben erscheinen als Vorschlag.'],
+    ['Wer schuldet wem', 'Geteilte Ausgaben werden nach eurer Aufteilung verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt es auf null.'],
     ['Aufteilung', 'Neben „Kontostand“ auf 50/50 tippen, um z. B. 60/40 einzustellen. Gilt für neue Ausgaben.'],
-    ['Fixkosten automatisch', 'Im Vertrag „Kosten automatisch ins Haushaltsbuch“ einschalten – dann wird der Betrag jeden Abrechnungsmonat als Ausgabe eingetragen.']]],
+    ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.'],
+    ['Fixkosten automatisch', 'Im Vertrag „Kosten automatisch ins Haushaltsbuch“ einschalten – der Betrag wird jeden Abrechnungsmonat als Ausgabe eingetragen.']]],
   ['file', 'Zuhause → Verträge', [
-    ['Vertrag anlegen', 'Name, Anbieter, Kosten (monatlich bis jährlich), Vertragsende, Kündigungsfrist und automatische Verlängerung.'],
-    ['Fristen', 'Die App rechnet aus, bis wann du kündigen musst, auch über Verlängerungen hinweg, und erinnert 30, 14, 7, 3 und 1 Tag vorher sowie am letzten Tag.'],
+    ['Vertrag anlegen', 'Name, Anbieter, Kategorie, Kosten (monatlich bis jährlich), Vertragsende, Kündigungsfrist und automatische Verlängerung.'],
+    ['Fristen', 'Die App rechnet aus, bis wann du kündigen musst – auch über Verlängerungen hinweg – und erinnert 30, 14, 7, 3 und 1 Tag vorher sowie am letzten Tag.'],
     ['Fixkosten', 'Oben stehen eure Fixkosten pro Monat und pro Jahr.']]],
   ['sparkles', 'Überall nützlich', [
     ['Lange drücken', 'Auf Vorrat, Aufgaben, Gerichte, Ausgaben und Verträge lange drücken öffnet ein Menü mit Schnellaktionen wie Duplizieren, Verschieben oder Weitergeben.'],
-    ['Mehrfachauswahl', 'Im Lang-drücken-Menü „Mehrere auswählen“: Einträge antippen und dann gemeinsam erledigen, verschieben oder löschen. Das X oder die Zurück-Taste beendet die Auswahl.'],
+    ['Mehrfachauswahl', 'Im Lang-drücken-Menü „Mehrere auswählen“: Einträge antippen und gemeinsam erledigen, verschieben, als gekauft markieren oder löschen. X oder Zurück beendet die Auswahl.'],
     ['Suche', 'Die Lupe oben durchsucht Gerichte, Vorrat, Aufgaben, Wünsche, Ausgaben, Verträge und Tiere.'],
-    ['Rückgängig', 'Nach fast jeder Aktion erscheint oben für ein paar Sekunden „Rückgängig“.'],
+    ['Wischen zwischen Bereichen', 'Auf freier Fläche nach links oder rechts wischen wechselt zum nächsten Bereich.'],
+    ['Sprechen statt tippen', 'Das 🎤 neben Eingabefeldern startet die Spracheingabe (beim ersten Mal das Mikrofon erlauben).'],
+    ['Rückgängig', 'Nach fast jeder Aktion erscheint für ein paar Sekunden „Rückgängig“.'],
     ['Papierkorb', 'Gelöschtes bleibt 7 Tage im Papierkorb (Einstellungen → Daten & App) und kann wiederhergestellt werden.'],
-    ['Aktualisieren', 'Ganz oben die Seite nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
-    ['Offline', 'Ohne Internet siehst du die zuletzt geladenen Daten. Speichern klappt wieder, sobald du online bist.'],
-    ['Zurück-Taste', 'Die Zurück-Geste von Android schließt Fenster und springt zurück zur Startseite, statt die App zu verlassen.'],
-    ['Updates', 'Gibt es eine neue Version, erscheint ein Banner „Neue Version verfügbar“ – antippen und fertig. Danach zeigt „Was ist neu?“, was sich geändert hat.'],
-    ['Was ist neu?', 'In den Einstellungen oder per Tipp auf die Versionsnummer siehst du alle Neuerungen – auch die der älteren Versionen.'],
-    ['Wischen', 'Auf freier Fläche nach links oder rechts wischen wechselt zum nächsten Bereich.'],
-    ['Sprechen statt tippen', 'Das Mikrofon neben Eingabefeldern startet die Spracheingabe (beim ersten Mal das Mikrofon erlauben).'],
-    ['Backup & Export', 'Unter Daten & App: Backup herunterladen, wiederherstellen (nur Fehlendes oder alles) und Haushaltsbuch, Vorrat oder Verträge als Tabelle exportieren.'],
-    ['Dieses Handy', 'Vibration, Töne und relative Datumsanzeige („in 3 Tagen“) stellst du in den Einstellungen pro Handy ein.']]],
+    ['Aktualisieren', 'Ganz oben nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
+    ['Offline', 'Ohne Internet siehst du die zuletzt geladenen Daten.'],
+    ['Zurück-Taste', 'Die Zurück-Geste schließt Fenster und springt zur Startseite, statt die App zu verlassen.'],
+    ['Updates & Was ist neu?', 'Bei einer neuen Version erscheint „Neue Version verfügbar“. Danach zeigt „Was ist neu?“ die Änderungen – jederzeit wieder in den Einstellungen oder per Tipp auf die Versionsnummer, auch für ältere Versionen.']]],
   ['bell', 'Push-Nachrichten', [
-    ['Aktivieren', 'Auf der Startseite oder in den Einstellungen auf „Aktivieren“ tippen und erlauben. Gilt pro Handy.'],
-    ['Arten', 'Neue Wünsche, Antworten, Status, Aufgaben-Erinnerungen, Tagesüberblick, Bewerten, Serien, Tiere füttern, Kündigungsfristen, Wochen- und Monatsrückblick und Geburtstage – alles einzeln an- und ausschaltbar.'],
-    ['Uhrzeiten & Ruhezeit', 'Für die meisten Erinnerungen kannst du die Uhrzeit wählen. In der Ruhezeit (z. B. 22–7 Uhr) wird nichts geschickt; Wichtiges kommt danach gesammelt.']]],
-  ['heart', 'Aussehen & Profil', [
+    ['Aktivieren', 'In den Einstellungen auf „Aktivieren“ tippen und erlauben. Gilt pro Handy. Mit „Test“ prüfen, ob es klappt.'],
+    ['Arten', 'Neue Wünsche, Status, Bewerten, neue Aufgaben, Aufgaben-Erinnerungen, Tagesüberblick, bald Ablaufendes, Serien, Tiere füttern, Katzenfutter wird knapp, Kündigungsfristen, Wochen- und Monatsrückblick und Geburtstage – alles einzeln an- und ausschaltbar.'],
+    ['Uhrzeiten & Ruhezeit', 'Für die meisten Erinnerungen (auch Füttern morgens/mittags/abends) wählst du die Uhrzeit. In der Ruhezeit wird nichts geschickt; Wichtiges kommt danach.'],
+    ['Verspielte Texte', 'Die Nachrichten haben wechselnde, lustige Texte – z. B. „Napf-Alarm: Mailo & Judy organisieren gleich einen Hungerstreik 🪧“.']]],
+  ['heart', 'Aussehen & Einstellungen', [
     ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
-    ['Farben', 'Akzentfarbe aus der Liste oder ganz frei wählen, dazu Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
-    ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.']]],
+    ['Farben & Design', 'Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
+    ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.'],
+    ['Anpassen', 'Kategorien & Lagerorte, Wunsch-Vorlagen, Aufteilung im Haushaltsbuch und ab wann „bald ablaufend“ gilt – gilt für euch beide.'],
+    ['Dieses Handy', 'Vibration, Töne beim Abhaken & Feiern und relative Datumsanzeige („in 3 Tagen“) – nur für dieses Handy.']]],
   ['download', 'Daten & App', [
     ['Backup', 'Speichert alle Daten als Datei auf dem Handy.'],
+    ['Backup wiederherstellen', 'Backup-Datei wählen, dann „Nur Fehlendes ergänzen“ (holt Gelöschtes zurück) oder „Alles überschreiben“.'],
+    ['Als Tabelle exportieren', 'Haushaltsbuch, Vorrat oder Verträge als CSV für Excel, Google Tabellen oder Numbers.'],
+    ['Datenbank-Check', 'Fehlt in Supabase ein SQL-Update, zeigen die Einstellungen (und das betroffene Fenster) einen roten Hinweis, welches Update fehlt.'],
     ['App-Tour', 'Zeigt die Einführung nochmal.'],
     ['Installieren', 'Android: in Chrome ⋮ → „App installieren“. iPhone: in Safari Teilen → „Zum Home-Bildschirm“.']]]
 ];
@@ -2960,7 +3004,11 @@ const CHANGELOG = [
     'Statistik: eure Top 10 und Vorrat-Verbrauch (aufgebraucht, nachgekauft, verfüttert)',
     'Belohnungen: Punkte sammeln und gegen eigene Belohnungen eintauschen',
     '9 neue Erfolge (Finanzen, Verträge, Vorrat, Tiere, Belohnungen)',
+    'Vorrat: 31 statt 14 Kategorien (z. B. Käse, Eier, Wurst, Fisch, Obst, Gemüse, Backzutaten, Kekse & Gebäck, Säfte, Kaffee & Tee, Alkohol, Katzen-/Kaninchenbedarf, Körperpflege, Hausapotheke)',
+    'Erfolge deutlich schwerer und mit 10 Rängen: Holz, Stein, Bronze, Silber, Gold, Platin, Smaragd, Rubin, Diamant, Legende',
     'Stammprodukte: Mindestmenge festlegen, darunter automatisch auf die Einkaufsliste',
+    'Vorrat: − / + wieder immer direkt sichtbar',
+    'Hilfe & alle Funktionen komplett auf den neuen Stand gebracht',
     'Gewichtsverlauf der Tiere als Diagramm',
     'Tiere: Futter und Menge je Tageszeit (morgens, mittags, abends) einzeln einstellbar',
     'Zwischen den Bereichen links/rechts wischen',
@@ -2969,7 +3017,6 @@ const CHANGELOG = [
     'Backup wiederherstellen und Export als Tabelle (CSV)']],
   ['1.1', 'Anpassungen & Futter aus dem Vorrat', [
     'Vorrat: Kategorien zuklappbar mit Anzahl und Warnpunkten, „Alle auf/zu“, Sortierung wählbar',
-    'Vorrat: − / + erscheinen erst beim Antippen der Menge',
     'Eigene Vorrat-Kategorien (Name, Emoji, Reihenfolge, Stichwörter), eigene Lagerorte',
     'Aufgaben: eigene Kategorien mit Farbe & Symbol, „Wichtig“-Markierung, Gruppen nach Tag',
     'Tiere: Futterplan und Portion pro Tier',
@@ -3058,12 +3105,19 @@ const local = (k, d) => { try { const v = localStorage.getItem('wz-' + k); retur
 const setLocal = (k, v) => { try { localStorage.setItem('wz-' + k, JSON.stringify(v)); } catch (e) {} };
 
 // ---------- Vorrat-Kategorien ----------
-const CAT_EMOJI = { 'Tiefkühl': '🧊', 'Milchprodukte & Eier': '🥛', 'Fleisch & Fisch': '🥩', 'Obst & Gemüse': '🥕', 'Brot & Backwaren': '🍞', 'Frühstück & Aufstriche': '🍯',
-  'Nudeln, Reis & Co.': '🍝', 'Konserven & Saucen': '🥫', 'Gewürze & Öle': '🧂', 'Snacks & Süßes': '🍫', 'Getränke': '🥤', 'Tierbedarf': '🐾', 'Drogerie & Haushalt': '🧴', 'Sonstiges': '📦' };
+const CAT_EMOJI = { 'Tiefkühl': '🧊', 'Milch & Milchprodukte': '🥛', 'Käse': '🧀', 'Eier': '🥚', 'Fleisch & Geflügel': '🥩', 'Wurst & Aufschnitt': '🥓', 'Fisch & Meeresfrüchte': '🐟',
+  'Obst': '🍎', 'Gemüse & Salat': '🥕', 'Brot & Backwaren': '🍞', 'Backzutaten': '🧁', 'Frühstück & Aufstriche': '🍯', 'Nudeln, Reis & Getreide': '🍝', 'Konserven & Fertiggerichte': '🥫',
+  'Saucen & Dressings': '🍅', 'Gewürze & Kräuter': '🧂', 'Öle & Essig': '🫒', 'Süßigkeiten & Schokolade': '🍫', 'Kekse & Gebäck': '🍪', 'Knabberzeug & Nüsse': '🥨',
+  'Wasser & Softdrinks': '🥤', 'Säfte': '🧃', 'Kaffee & Tee': '☕', 'Alkohol': '🍷', 'Katzenbedarf': '🐱', 'Kaninchenbedarf': '🐰', 'Streu & Tierzubehör': '🧺',
+  'Haushalt & Putzen': '🧽', 'Körperpflege': '🧴', 'Hausapotheke': '💊', 'Sonstiges': '📦' };
+// alte Kategorien (bis 1.2) → neue
+const OLD_CATS = { 'Milchprodukte & Eier': 'Milch & Milchprodukte', 'Fleisch & Fisch': 'Fleisch & Geflügel', 'Obst & Gemüse': 'Gemüse & Salat', 'Nudeln, Reis & Co.': 'Nudeln, Reis & Getreide',
+  'Konserven & Saucen': 'Konserven & Fertiggerichte', 'Gewürze & Öle': 'Gewürze & Kräuter', 'Snacks & Süßes': 'Süßigkeiten & Schokolade', 'Getränke': 'Wasser & Softdrinks', 'Tierbedarf': 'Katzenbedarf', 'Drogerie & Haushalt': 'Haushalt & Putzen' };
 function pantryCats(){
   const base = CATEGORIES.map(c => ({ id: c[0], name: c[0], emoji: CAT_EMOJI[c[0]] || '📦', loc: c[1], kw: [] })).concat([{ id: 'Sonstiges', name: 'Sonstiges', emoji: '📦', loc: null, kw: [] }]);
   const saved = cfg('pantry_cats', []), out = [], seen = new Set();
   (Array.isArray(saved) ? saved : []).forEach(s => { if (!s || !s.id || seen.has(s.id)) return; const b = base.find(x => x.id === s.id);
+    if (!b && !String(s.id).startsWith('c_')) return;
     out.push(Object.assign({ kw: [] }, b || {}, s, { builtin: !!b })); seen.add(s.id); });
   base.forEach(b => { if (!seen.has(b.id)) out.push(Object.assign({ builtin: true }, b)); });
   return out;
@@ -3933,13 +3987,13 @@ function pantryRow(p){
   const row = h('div', { class: 'item' }, thumb(p),
     h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
       h('div', { class: 'meta' },
-        p.qty != null ? h('button', { class: 'qtytap' + (state.qtyOpen === p.id ? ' on' : ''), onclick: ev => { ev.stopPropagation(); state.qtyOpen = state.qtyOpen === p.id ? null : p.id; render(); } }, fmtQty(p)) : null,
+        p.qty != null ? h('span', {}, fmtQty(p)) : null,
         e ? h('span', { class: expiryClass(e) }, icon('clock', 13), expiryLabel(e)) : null,
         p.opened_at ? h('span', {}, icon('unlock', 13), 'offen') : null,
         p.min_qty != null ? h('span', { title: 'Stammprodukt' }, '📌 mind. ' + fmtNum(p.min_qty)) : null,
         p.location && state.loc === 'alle' ? h('span', {}, icon(locIcon(p.location), 13)) : null,
         forWhom(p).some(w => w !== 'menschen') ? h('span', {}, forWhom(p).map(w => (WHO().find(x => x[0] === w) || [0, 0, ''])[2]).join('')) : null)),
-    p.qty != null && !selOn('pantry') && state.qtyOpen === p.id ? h('div', { class: 'qpm' },
+    p.qty != null && !selOn('pantry') ? h('div', { class: 'qpm' },
       h('button', { class: 'qbtn', 'aria-label': 'Weniger', onclick: () => bumpQty(p, -1) }, '−'),
       h('button', { class: 'qbtn', 'aria-label': 'Mehr', onclick: () => bumpQty(p, 1) }, '+')) : null,
     h('button', { class: 'lvl l-' + p.level, onclick: () => cycleLevel(p) }, LEVELS[p.level] || p.level));
@@ -4024,7 +4078,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
     const autoX = auto === 'Sonstiges' && p._cats ? categoryOf('', p._cats) : auto;
     const cat = catManual || autoX;
     if (!locTouched) loc.set(catDefaultLoc(cat));
-    const sh = shelfFor(name.value, p._cats, loc.get());
+    const sh = shelfFor(name.value, p._cats, loc.get(), whoSel.get());
     catLine.replaceChildren(icon('tag', 14), h('span', {}, 'Kategorie: ', h('b', {}, catLabel(cat)), catManual ? '' : ' (automatisch)', sh ? ' · ' + sh.l : ''), h('span', { class: 'chg' }, 'ändern'));
     if (!keepTouched) keep.value = sh && sh.open ? sh.open : '';
     const out = [];

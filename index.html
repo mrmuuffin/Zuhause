@@ -440,6 +440,8 @@ main.slide-r{animation:slider .22s ease-out}
 .slotbox{background:var(--bg);border-radius:12px;padding:10px 12px}
 .slothead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .pamt{width:84px!important;flex:none}
+.warnbox{background:color-mix(in srgb,var(--late) 14%,var(--card));color:var(--ink);align-items:flex-start}
+.warnbox .ico{color:var(--late);flex:none;margin-top:2px}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -2338,15 +2340,16 @@ function petSheet(existing = null){
     row.feed_plan = Object.fromEntries(planIn.map(([sl, inp]) => [sl, inp.value.trim()]).filter(x => x[1]));
     save.disabled = true;
     const sendP = r => existing ? sb.from('pets').update(r).eq('id', existing.id) : sb.from('pets').insert(r);
-    let rs = await sendP(row);
-    if (rs.error && /portions|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.portions; rs = await sendP(row);
-      if (!rs.error) toast('Hinweis: Mengen je Tageszeit brauchen das kleine SQL-Update'); }
-    if (rs.error && /portion|feed_plan|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.portion; delete row.feed_plan; rs = await sendP(row); }
-    if (await run(Promise.resolve(rs), 'Gespeichert ' + (row.kind === 'kaninchen' ? '🐰' : '🐱'))){ close(); reload('pets'); }
+    let rs = await sendP(row), dropped = [];
+    const colErr = r => r.error && /column|schema cache|PGRST204/i.test((r.error.message || '') + (r.error.code || ''));
+    if (colErr(rs)){ dropped.push('Mengen je Tageszeit'); delete row.portions; rs = await sendP(row); }
+    if (colErr(rs)){ dropped.push('Futterplan'); delete row.portion; delete row.feed_plan; rs = await sendP(row); }
+    if (await run(Promise.resolve(rs), 'Gespeichert ' + (row.kind === 'kaninchen' ? '🐰' : '🐱'))){ close(); reload('pets');
+      if (dropped.length) setTimeout(() => dbWarn(dropped.join(' und ') + ' wurden NICHT gespeichert – in Supabase fehlt noch ein SQL-Update.'), 900); }
     else save.disabled = false;
   } }, existing ? 'Speichern' : 'Tier hinzufügen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('pets', existing, existing.name + ' entfernt'); } }, icon('trash', 18), 'Tier entfernen') : null;
-  const close = openSheet(existing ? existing.name : 'Neues Tier', [field('Foto', pic), field('Name', name), field('Art', kind), field('Geschlecht', sex),
+  const close = openSheet(existing ? existing.name : 'Neues Tier', [dbNote(['pets.portions', 'pets.feed_plan']),field('Foto', pic), field('Name', name), field('Art', kind), field('Geschlecht', sex),
     field('Aussehen', color), field('Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An dem Tag feiert die App mit 🐾')),
     field('Fütterung', times),
     field('Futterplan & Menge je Tageszeit', slotsEl, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Menge in Dose/Pck/Stück – wird beim Füttern vom Vorrat abgezogen.')),
@@ -2929,6 +2932,25 @@ function csvSheet(){
       h('button', { class: 'actbtn', onclick: exp }, icon('wallet', 19), h('span', {}, 'Haushaltsbuch'), h('span', { class: 'sub' }, state.expenses.length + ' Einträge')),
       h('button', { class: 'actbtn', onclick: pan }, icon('package', 19), h('span', {}, 'Vorrat'), h('span', { class: 'sub' }, state.pantry.length + ' Einträge')),
       h('button', { class: 'actbtn', onclick: con }, icon('file', 19), h('span', {}, 'Verträge'), h('span', { class: 'sub' }, state.contracts.length + ' Einträge')))]);
+}
+
+// ---------- Datenbank-Check ----------
+const DB_CHECKS = [['pantry', 'category', '1.0.2'], ['tasks', 'priority', '1.1'], ['pets', 'feed_plan', '1.1'], ['pets', 'portion', '1.1'], ['menu_items', 'tags', '1.1'],
+  ['expenses', 'split_pct', '1.1'], ['contracts', 'auto_expense', '1.1'], ['pantry', 'min_qty', '1.2'], ['tasks', 'sort_order', '1.2'], ['menu_items', 'sort_order', '1.2'], ['pets', 'portions', '1.2 (Menge je Tageszeit)']];
+const TBL_STATE = { pantry: 'pantry', tasks: 'tasks', pets: 'pets', menu_items: 'menu', expenses: 'expenses', contracts: 'contracts' };
+function dbMissing(only){
+  return DB_CHECKS.filter(([t, c]) => (!only || only.includes(t + '.' + c)) && (state[TBL_STATE[t]] || []).length && !(c in state[TBL_STATE[t]][0]));
+}
+function dbNote(only){
+  const m = dbMissing(only); if (!m.length) return null;
+  const ups = [...new Set(m.map(x => x[2]))];
+  return h('div', { class: 'note warnbox', style: 'margin:0 0 12px' }, icon('alert', 18),
+    h('span', {}, h('b', {}, 'SQL-Update fehlt: '), 'Update ' + ups.join(', ') + ' wurde in Supabase noch nicht ausgeführt. Solange werden manche Eingaben nicht gespeichert (' + m.map(x => x[0] + '.' + x[1]).join(', ') + ').'));
+}
+function dbWarn(msg){
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = h('div', { class: 'toast reason' }, h('div', { class: 'rhead' }, h('span', { class: 'grow' }, '⚠️ ' + msg), h('button', { class: 'undo', onclick: () => t.remove() }, 'OK')));
+  document.body.append(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 12000);
 }
 
 // ---------- Changelog ----------
@@ -4535,6 +4557,7 @@ function settingsSheet(){
       field('Ecken', shape),
       field('Hintergrund', bg),
       field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
+    dbMissing().length ? group('Datenbank', dbNote()) : null,
     group('Anpassen',
       h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => catsManager(), 200); } }, icon('tag', 18), 'Kategorien & Lagerorte'),
       h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => tplSheet(), 200); } }, icon('message', 18), 'Wunsch-Vorlagen'),

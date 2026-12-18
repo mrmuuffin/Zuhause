@@ -20,6 +20,7 @@
 :root[data-theme=dark]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
 html{background-color:var(--bg);background-image:var(--pattern,none);background-size:200px 200px;background-attachment:fixed}
 html,body{margin:0;color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh;background-attachment:fixed;zoom:var(--zoom,1)}
@@ -331,7 +332,7 @@ nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right
 .toast.reason .rhead{display:flex;align-items:center;gap:10px}
 .rchips{display:flex;flex-wrap:wrap;gap:6px}
 .rchips button{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600}
-.ptr{position:fixed;top:calc(env(safe-area-inset-top) - 44px);left:50%;transform:translate(-50%,0);z-index:20;background:var(--card);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.18);border-radius:22px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translate(-50%,-140%);z-index:20;background:var(--card);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid var(--line);border-radius:22px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .ptr.show{opacity:1}
 .ptr .ptri{display:grid;color:var(--accent)}
 .ptr.spin .ptri{animation:spin .8s linear infinite}
@@ -442,6 +443,17 @@ main.slide-r{animation:slider .22s ease-out}
 .pamt{width:84px!important;flex:none}
 .warnbox{background:color-mix(in srgb,var(--late) 14%,var(--card));color:var(--ink);align-items:flex-start}
 .warnbox .ico{color:var(--late);flex:none;margin-top:2px}
+.careRow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.careRow:first-of-type{border-top:0}
+.careRow .title{font-weight:650}
+.careRow.late .check{border-color:var(--late)}
+.goal{padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.card>.goal:nth-of-type(1){border-top:0}
+.ghead{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.gemo{font-size:20px}
+.gbar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin:7px 0 4px}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#22c55e));border-radius:6px;transition:width .4s}
+.receipt{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:var(--bg);margin-bottom:8px;cursor:zoom-in}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
 .feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
@@ -476,7 +488,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -504,6 +516,7 @@ const ICONS = {
   share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
   repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
@@ -912,12 +925,12 @@ const STATUS = [
 ];
 const REJECTED = { k: 'abgelehnt', l: 'Abgelehnt', i: 'x-circle' };
 const statusOf = o => o.status === 'abgelehnt' ? REJECTED : (STATUS.find(x => x.k === o.status) || STATUS[0]);
-const REPEAT = { none: 'Nie', daily: 'Täglich', every2: 'Alle 2 Tage', weekly: 'Wöchentlich', weekdays: 'Wochentage', monthly: 'Monatlich' };
+const REPEAT = { none: 'Nie', daily: 'Täglich', every2: 'Alle 2 Tage', weekly: 'Wöchentlich', biweekly: 'Alle 2 Wochen', weekdays: 'Wochentage', every4w: 'Alle 4 Wochen', monthly: 'Monatlich', quarterly: 'Alle 3 Monate', halfyearly: 'Halbjährlich', yearly: 'Jährlich' };
 const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const CATS = [['Haushalt', 'home'], ['Einkauf', 'cart'], ['Tiere', 'paw'], ['Date-Ideen', 'heart'], ['Sonstiges', 'tag']];
 const catIcon = c => (tcat(c) || { icon: 'tag' }).icon;
 const DISH_EMOJIS = ['🍝','🍕','🍔','🌮','🍣','🍜','🥗','🍲','🥘','🍛','🥩','🍗','🐟','🥞','🥪','🍳','🌯','🥟','🍰','🍦','🥐','🍿','🥙','🍱'];
-const UNITS = ['Stk', 'g', 'kg', 'ml', 'l', 'Pck', 'Dose', 'Fl', 'Glas'];
+const UNITS = ['Stk', 'g', 'kg', 'ml', 'l', 'Pck', 'Dose', 'Fl', 'Glas', 'Portion'];
 const COUNT_UNITS = ['Stk', 'Pck', 'Dose', 'Fl', 'Glas'];
 const LEVELS = { voll: 'Voll', wenig: 'Wenig', leer: 'Leer' };
 const NEXT_LEVEL = { voll: 'wenig', wenig: 'leer', leer: 'voll' };
@@ -937,6 +950,7 @@ const CATEGORIES = [
   ['Getränke', 'Abstellkammer', ['wasser', 'mineralwasser', 'sprudel', 'cola', 'limo', 'limonade', 'eistee', 'ice tea', 'icetea', 'iced tea', 'tea', 'schorle', 'energy', 'drink', 'fanta', 'sprite', 'mate', 'tonic', 'saft', 'smoothie', 'nektar', 'direktsaft', 'juice', 'kaffee', 'espresso', 'kaffeebohnen', 'kapseln', 'pads', 'tee', 'teebeutel', 'kamille', 'früchtetee', 'pfefferminztee', 'kakao', 'cappuccino', 'latte', 'bier', ' wein ', 'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco', 'likör', 'gin', 'vodka', 'wodka', 'rum', 'whisky', 'radler', 'pils', 'glühwein', 'aperol', 'schnaps', 'cider']],
   ['Katzen', 'Abstellkammer', ['katzenfutter', 'nassfutter', 'trockenfutter', 'katzenmilch', 'katzengras', 'whiskas', 'sheba', 'kitekat', 'felix', 'animonda', 'miamor', 'häppchen', 'katzennahrung', 'katzensnack', 'katzensticks', 'knusperkissen', 'schleckies', 'dreamies', 'catnip', 'katzenminze', 'streu', 'katzenstreu', 'catsan', 'klumpstreu', 'kratzbaum', 'katzenspielzeug', 'leckerli', 'katze', 'katzen']],
   ['Kaninchen', 'Abstellkammer', ['heu', 'stroh', 'kaninchenfutter', 'nager', 'nagerfutter', 'pellets', 'kräuterheu', 'wiesenheu', 'knabberstange', 'kleintier', 'nagerstange', 'einstreu', 'kaninchen']],
+  ['Reste', 'Kühlschrank', ['reste', 'rest vom', 'übrig']],
   ['Haushalt & Drogerie', 'Abstellkammer', ['klopapier', 'toilettenpapier', 'spülmittel', 'waschmittel', 'müllbeutel', 'küchenrolle', 'taschentücher', 'schwamm', 'putzmittel', 'spülmaschinentabs', 'tabs', 'zewa', 'weichspüler', 'reiniger', 'entkalker', 'alufolie', 'frischhaltefolie', 'backpapier', 'batterien', 'glühbirne', 'kerzen', 'gefrierbeutel', 'staubsaugerbeutel', 'wc', 'glasreiniger', 'allzweck', 'zahnpasta', 'shampoo', 'duschgel', 'seife', 'deo', 'zahnbürste', 'rasier', 'creme', 'lotion', 'tampons', 'binden', 'wattepads', 'wattestäbchen', 'spülung', 'haargel', 'bodylotion', 'sonnencreme', 'lippenpflege', 'make-up', 'drogerie', 'mundspülung', 'zahnseide', 'pflaster', 'vitamin', 'vitamine', 'tabletten', 'nasenspray', 'desinfektion', 'verband', 'thermometer', 'hustensaft', 'halstabletten', 'wärmepflaster', 'erkältung', 'magnesium']]
 ];
 const kwText = v => ' ' + String(v || '').toLowerCase().replace(/[-,.;:/()]+/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -1029,6 +1043,7 @@ const SHELF = [
   { l: 'Honig & Nougat', k: ['honig', 'nutella', 'nussnougat', 'erdnussbutter'], open: 180, tip: 'Nicht in den Kühlschrank – einfach gut verschließen.' },
   { l: 'Konserve', k: ['dose', 'konserve', 'mais', 'kidney', 'kichererbsen', 'bohnen', 'thunfisch', 'oliven', 'gurken', 'essiggurken'], open: 3, tip: 'Reste aus der Dose in ein Glas umfüllen und kühlen.' },
   // Getränke
+  { l: 'Reste', k: ['reste', 'rest vom'], open: 3, tip: 'Gekochtes gut verschlossen kühlen, innerhalb von 2–3 Tagen essen und vorher gründlich erhitzen.' },
   { l: 'Saft', k: ['saft', 'smoothie', 'nektar'], open: 4, tip: 'Geöffnet im Kühlschrank.' },
   { l: 'Erfrischungsgetränk', k: ['eistee', 'ice tea', 'icetea', 'tea', 'limo', 'limonade', 'cola', 'schorle', 'sprudel', 'mineralwasser', 'wasser', 'energy'], open: 3, tip: 'Geöffnet im Kühlschrank, Flasche gut zudrehen – sonst ist die Kohlensäure weg.' },
   { l: 'Wein & Sekt', k: [' wein ', 'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco'], open: 3, tip: 'Gut verschlossen im Kühlschrank.' },
@@ -1088,7 +1103,7 @@ const fmtQty = p => p.qty == null ? '' : String(Number(p.qty)).replace('.', ',')
 // ---------- Zustand ----------
 const state = { user: null, ready: false, tab: HOME, essenView: 'wuensche', taskFilter: 'alle', showDone: false, weekOffset: 0,
   pantryQuery: '', loc: 'alle', pushState: null, bannerHidden: false,
-  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], devices: [], savings: [], pending: 0, trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
 const TABS = [
   { k: 'heute',    l: 'Heute',    i: 'sun',          t: 'Heute' },
   { k: 'essen',    l: 'Essen',    i: 'utensils',     t: 'Essen' },
@@ -1099,7 +1114,7 @@ const TABS = [
 function tabFromHash(hs){
   if (hs === 'plan'){ state.tab = 'essen'; state.essenView = 'woche'; return true; }
   if (hs === 'karte'){ state.tab = 'essen'; state.essenView = 'karte'; return true; }
-  if (['tiere', 'finanzen', 'vertraege'].includes(hs)){ state.tab = 'zuhause'; state.homeView = hs; return true; }
+  if (['tiere', 'finanzen', 'vertraege', 'geraete'].includes(hs)){ state.tab = 'zuhause'; state.homeView = hs; return true; }
   if (hs === 'statistik'){ state.tab = 'essen'; state.essenView = 'statistik'; return true; }
   if (hs === 'monat'){ state.tab = 'essen'; state.essenView = 'statistik'; state.monthOffset = new Date().getDate() <= 7 ? -1 : 0; return true; }
   if (TABS.some(t => t.k === hs)){ state.tab = hs; return true; }
@@ -1117,7 +1132,8 @@ function setTab(k){
 function setEssenView(v){ state.essenView = v; render(); window.scrollTo(0, 0); syncTrap(); }
 
 let sb;
-try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+const realFetch = window.fetch.bind(window);
+try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: (...a) => qFetch(...a) } }); }
 catch (e) { app.replaceChildren(empty('alert', 'Verbindung fehlt', 'Supabase konnte nicht geladen werden. Bitte Seite neu laden.')); }
 
 const LOAD = {
@@ -1135,9 +1151,11 @@ const LOAD = {
   expenses:   () => sb.from('expenses').select('*').order('day', { ascending: false }).limit(3000),
   contracts:  () => sb.from('contracts').select('*').order('created_at'),
   trash:      () => sb.from('trash').select('*').order('created_at', { ascending: false }).limit(300),
-  app_settings: () => sb.from('app_settings').select('*')
+  app_settings: () => sb.from('app_settings').select('*'),
+  devices:    () => sb.from('devices').select('*').order('created_at'),
+  savings:    () => sb.from('savings').select('*').order('created_at')
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows' };
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows', devices: 'devices', savings: 'savings' };
 const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
 const cacheKey = () => 'wz-data-' + me();
 let saveTimer;
@@ -1158,7 +1176,7 @@ async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
   let failed = false, net = false;
   res.forEach((r, i) => {
-    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
+    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings', 'devices', 'savings'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
     else state[KEY[tables[i]]] = r.data || [];
   });
   state.offline = net;
@@ -1168,7 +1186,7 @@ async function reload(...tables){
 }
 window.addEventListener('online', () => { if (state.ready) loadAll(); });
 window.addEventListener('offline', () => { state.offline = true; if (state.ready) render(); });
-const loadAll = () => reload(...Object.keys(LOAD));
+const loadAll = async () => { if (outbox().length && navigator.onLine) await flushOutbox(); return reload(...Object.keys(LOAD)); };
 async function run(promise, okMsg){
   let r;
   try { r = await promise; } catch (e) { r = { error: e }; }
@@ -1264,7 +1282,8 @@ function topBanners(){
   return [
     state.updateReady ? h('div', { class: 'banner upd' }, icon('refresh', 20), h('div', { class: 'grow' }, h('b', {}, 'Neue Version verfügbar'), h('div', { style: 'font-size:13px;opacity:.9' }, 'Version ' + state.updateReady)),
       h('button', { class: 'btn sm', onclick: doUpdate }, 'Jetzt laden')) : null,
-    state.offline ? h('div', { class: 'banner off' }, icon('wifi-off', 20), h('div', { class: 'grow' }, 'Offline – du siehst den letzten Stand. Änderungen gehen wieder, sobald du Internet hast.')) : null];
+    state.offline || outbox().length ? h('div', { class: 'banner off' }, icon('wifi-off', 20), h('div', { class: 'grow' }, state.offline ? 'Offline – du kannst trotzdem alles eintragen. ' : 'Synchronisiere … ',
+      outbox().length ? h('b', {}, '☁️ ' + outbox().length + (outbox().length === 1 ? ' Änderung wartet' : ' Änderungen warten') + ' aufs Speichern.') : 'Wird automatisch gespeichert, sobald du wieder Internet hast.')) : null];
 }
 
 // ---------- Push ----------
@@ -1364,6 +1383,7 @@ applyTheme();
 
 function renderLogin(){
   state.ready = false;
+  try { localStorage.removeItem('wz-last-uid'); } catch (e) {}
   if (channel){ sb.removeChannel(channel); channel = null; }
   const user = h('input', { type: 'text', placeholder: 'Benutzername', autocomplete: 'username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
   const pw = h('input', { type: 'password', placeholder: 'Passwort', autocomplete: 'current-password' });
@@ -1378,7 +1398,8 @@ function renderLogin(){
   app.replaceChildren(h('div', { class: 'login' }, h('div', { class: 'logo' }, h('img', { src: LOGO, alt: '', style: 'width:96px;height:96px;border-radius:24px' })), h('h1', {}, 'Unser Zuhause'), h('p', {}, 'Essen, Vorrat, Aufgaben & Tiere'), form));
 }
 async function boot(){
-  const had = loadCache();
+  try { localStorage.setItem('wz-last-uid', me()); } catch (e) {}
+  const had = window.__fast || loadCache();
   if (had && state.profiles.find(p => p.id === me())){ state.ready = true; render(); }
   else app.replaceChildren(empty('🍝', 'Lädt …', ''));
   await loadAll();
@@ -1435,7 +1456,7 @@ function render(){
   const views = { heute: viewToday, essen: viewEssen, vorrat: viewPantry, aufgaben: viewTasks, zuhause: viewHome };
   const fab = { heute: () => orderSheet(), essen: state.essenView === 'statistik' ? null : state.essenView === 'karte' ? () => menuSheet() : () => orderSheet(),
     vorrat: () => itemSheet(), aufgaben: () => taskSheet(),
-    zuhause: state.homeView === 'finanzen' ? () => expenseSheet() : state.homeView === 'vertraege' ? () => contractSheet() : () => petSheet() }[state.tab];
+    zuhause: state.homeView === 'finanzen' ? () => expenseSheet() : state.homeView === 'vertraege' ? () => contractSheet() : state.homeView === 'geraete' ? () => deviceSheet() : () => petSheet() }[state.tab];
   const t = todayStr();
   const badges = {
     essen: state.orders.filter(o => (o.status === 'bestellt' && o.created_by !== me()) || (o.status === 'abgelehnt' && o.created_by === me())).length,
@@ -1561,7 +1582,7 @@ const others = () => state.profiles.filter(p => p.id !== me()).map(p => p.id);
 async function setStatus(o, k){
   const prev = o.status;
   Object.assign(o, { status: k }); render();
-  if (k === 'fertig'){ confetti(); vibe([30, 40, 30]); }
+  if (k === 'fertig'){ confetti(); vibe([30, 40, 30]); leftoverPrompt(o); }
   if (await run(sb.from('orders').update({ status: k }).eq('id', o.id))){
     toast(k === 'fertig' ? 'Guten Appetit! 😋' : 'Status: ' + statusOf({ status: k }).l, async () => { if (await run(sb.from('orders').update({ status: prev }).eq('id', o.id))) reload('orders'); });
   }
@@ -2290,9 +2311,10 @@ function feedCard(){
     }));
 }
 function viewPets(){
-  const petTasks = state.tasks.filter(t => !t.done && ((Array.isArray(t.pet_ids) && t.pet_ids.length) || t.category === 'Tiere'))
+  const careIds = new Set(careTasks().map(t => t.id));
+  const petTasks = state.tasks.filter(t => !t.done && !careIds.has(t.id) && ((Array.isArray(t.pet_ids) && t.pet_ids.length) || t.category === 'Tiere'))
     .sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999'));
-  return h('div', {}, feedCard(),
+  return h('div', {}, feedCard(), state.pets.length ? careCard() : null,
     h('div', { class: 'section' }, icon('paw', 15), 'Eure Tiere'),
     state.pets.length ? h('div', { class: 'petgrid' }, state.pets.map(p => {
       const w = lastWeight(p), age = petAge(p);
@@ -2412,7 +2434,7 @@ function viewMoney(){
     if (await run(sb.from('expenses').insert(row))){ reload('expenses');
       toast('Ausgeglichen – ihr seid quitt 🎉', id ? async () => { if (await run(sb.from('expenses').delete().eq('id', id))) reload('expenses'); } : null); }
   };
-  return h('div', {},
+  return h('div', {}, goalsCard(),
     other ? h('div', { class: 'card balance' + (Math.abs(bal) < 0.01 ? ' even' : '') },
       h('div', { class: 'meta', style: 'justify-content:center' }, 'Kontostand zwischen euch',
         h('button', { class: 'link', style: 'font-size:12.5px', onclick: splitSheet }, icon('users', 13), splitCfg().pct + '/' + (100 - splitCfg().pct))),
@@ -2546,8 +2568,8 @@ function contractSheet(existing = null){
 // ---------- Zuhause-Bereich ----------
 function viewHome(){
   return h('div', {},
-    segmented([['tiere', 'Tiere'], ['finanzen', 'Finanzen'], ['vertraege', 'Verträge']], state.homeView, v => { state.homeView = v; render(); window.scrollTo(0, 0); syncTrap(); }),
-    state.homeView === 'finanzen' ? viewMoney() : state.homeView === 'vertraege' ? viewContracts() : viewPets());
+    segmented([['tiere', 'Tiere'], ['finanzen', 'Finanzen'], ['vertraege', 'Verträge'], ['geraete', 'Geräte']], state.homeView, v => { state.homeView = v; render(); window.scrollTo(0, 0); syncTrap(); }),
+    state.homeView === 'finanzen' ? viewMoney() : state.homeView === 'vertraege' ? viewContracts() : state.homeView === 'geraete' ? viewDevices() : viewPets());
 }
 function contractsDueCard(){
   const due = state.contracts.map(c => [c, contractInfo(c)]).filter(([, ci]) => ci.deadline && !ci.over && ci.left >= 0 && ci.left <= 30).sort((a, b) => a[1].left - b[1].left);
@@ -2574,6 +2596,7 @@ const HELP = [
     ['Kaninchen-Check', 'Nach dem ersten Füttern der Kaninchen am Tag fragt die App einmal: „Heu & Gemüse noch genug?“. Bei „Wird knapp“ stellst du direkt ein, was wenig oder leer ist.'],
     ['Serien', 'Zählt, wie viele Tage am Stück ihr euch etwas gewünscht, Aufgaben erledigt oder zusammen gegessen habt. Der Rekord wird gespeichert. Am Abend kann eine Push-Erinnerung kommen, damit die Serie nicht reißt.'],
     ['Kündigungsfristen', 'Läuft bei einem Vertrag in den nächsten 30 Tagen die Kündigungsfrist ab, erscheint er hier.'],
+    ['Reste', 'Ist ein Gericht fertig, fragt die App „Reste übrig?“. Eingetragene Reste (🍱) erscheinen unter „Bald verbrauchen“, bis sie gegessen sind.'],
     ['Bewerten', 'Gerichte der letzten 7 Tage, die du noch nicht bewertet hast, tauchen auf der Startseite auf.']]],
   ['utensils', 'Essen → Wünsche', [
     ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst (oder sprichst 🎤) frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
@@ -2606,7 +2629,7 @@ const HELP = [
     ['Menge − / +', 'Bei Sachen mit Menge stehen rechts − und +. Gramm/Milliliter ändern sich in 100er-, kg/Liter in 0,5er-Schritten, sonst um 1. Bei 0 landet es unter „Nachkaufen“.'],
     ['Füllstand', 'Der farbige Knopf rechts wechselt zwischen voll, wenig und leer.'],
     ['Stammprodukte 📌', 'Im Eintrag eine Mindestmenge festlegen. Fällt die Menge darauf oder darunter, steht es automatisch unter „Nachkaufen“ – mit Anzeige „2 / mind. 4“.'],
-    ['Kategorien', '13 Kategorien: Tiefkühl, Milch/Käse/Eier, Fleisch/Wurst/Fisch, Obst & Gemüse, Brot & Frühstück, Nudeln/Reis/Backen, Konserven & Saucen, Gewürze & Öle, Süßes & Snacks, Getränke, Katzen, Kaninchen sowie Haushalt & Drogerie. Die App erkennt sie automatisch (auch „Vollmilch“ bei Schokolade als Sorte); unter dem Namen auf „ändern“ tippen, um selbst zu wählen. Eigene Kategorien kannst du jederzeit dazunehmen.'],
+    ['Kategorien', '14 Kategorien inkl. 🍱 Reste: Tiefkühl, Milch/Käse/Eier, Fleisch/Wurst/Fisch, Obst & Gemüse, Brot & Frühstück, Nudeln/Reis/Backen, Konserven & Saucen, Gewürze & Öle, Süßes & Snacks, Getränke, Katzen, Kaninchen, Reste sowie Haushalt & Drogerie. Die App erkennt sie automatisch (auch „Vollmilch“ bei Schokolade als Sorte); unter dem Namen auf „ändern“ tippen, um selbst zu wählen. Eigene Kategorien kannst du jederzeit dazunehmen.'],
     ['Auf- & zuklappen', 'Unter „Im Haus“ sind die Kategorien zugeklappt. Antippen öffnet sie. Die Zahl zeigt die Anzahl, ein oranger Punkt „wird knapp“, ein roter mit Uhr „läuft bald ab“. Daneben: „Alle auf/zu“ und Sortierung (Name, Ablaufdatum, Füllstand, zuletzt geändert).'],
     ['Lagerort & für wen', 'Lagerort wird passend zur Kategorie vorgeschlagen. Unter „Für wen?“ wählst du euch, Kaninchen und/oder Katzen – oben filterst du danach.'],
     ['Haltbarkeit', 'MHD eintragen, per Foto erkennen lassen oder +3 Tage / +1 Woche / +1 Monat. Bei „Geöffnet am“ schlägt die App vor, wie lange es offen hält, mit Lagertipps (bei Tierfutter nur Tier-Tipps). Ab wie vielen Tagen „bald ablaufend“ gilt, stellst du in den Einstellungen ein.'],
@@ -2617,6 +2640,9 @@ const HELP = [
     ['Aufgabe anlegen', 'Mit + : Titel (auch per 🎤), „Wichtig“, Kategorie, wer (du, der andere oder beide), Tiere, Datum und optional Uhrzeit für eine Push-Erinnerung.'],
     ['Nach Tagen sortiert', 'Offene Aufgaben stehen in Abschnitten: Überfällig, Heute, Morgen, Diese Woche, Später, Ohne Datum. Wichtige (🚩) stehen oben. Mit dem Listen-Symbol am Abschnitt per Ziehen umsortieren.'],
     ['Abhaken & wiederholen', 'Kreis antippen = erledigt. Wiederkehrende Aufgaben (täglich, alle 2 Tage, wöchentlich, monatlich, bestimmte Wochentage) zeigen danach „✓ heute erledigt · nächstes Mal …“ – nochmal tippen macht sie wieder offen.'],
+    ['Putzplan 🔄', 'Knopf „Putzplan“: Hausarbeiten aus Vorlagen wählen (Bad, Staubsaugen, Müll, Wäsche …) und festlegen, wer anfängt. Nach dem Erledigen ist automatisch der andere dran. Bei jeder wiederkehrenden Aufgabe kannst du „Putzplan: danach abwechselnd“ einschalten.'],
+    ['Rhythmen', 'Täglich, alle 2 Tage, wöchentlich, alle 2 Wochen, Wochentage, alle 4 Wochen, monatlich, alle 3 Monate, halbjährlich, jährlich.'],
+    ['Verlauf', 'Bei wiederkehrenden Aufgaben siehst du im Fenster unten, wer sie wann erledigt hat.'],
     ['Checklisten', 'Unterpunkte zum Abhaken, z. B. für den Wocheneinkauf oder den Großputz.'],
     ['Tier-Aufgaben', 'Tiere auswählen (z. B. „Stall ausmisten“ für Klaus & Emmy) – sie erscheinen auch unter Zuhause → Tiere, und die Erinnerung nennt die Tiere.'],
     ['Wischen & Filter', 'Nach rechts = erledigt, nach links = löschen. Oben filterst du nach „Meine“, „Wichtig“ oder Kategorie.'],
@@ -2624,6 +2650,7 @@ const HELP = [
   ['paw', 'Zuhause → Tiere', [
     ['Tierprofil', 'Foto, Art, Geschlecht, Aussehen, Geburtstag, Fütterungszeiten, Futterplan, Gewicht und Notizen.'],
     ['Futterplan & Menge je Tageszeit', 'Für jede Fütterungszeit eintragen, was es gibt und wie viel (z. B. morgens ½, mittags ¼, abends 1). Das steht beim Füttern dabei, und genau diese Menge wird vom Vorrat abgezogen. „Für alle übernehmen“ setzt eine Menge für alle Zeiten.'],
+    ['Pflege-Routinen', 'Unter den Tieren „Pflege-Routinen → Hinzufügen“: Vorlagen wie Krallen schneiden, Zähne, Bürsten, Entwurmen, Stall ausmisten oder Impfung für die gewählten Tiere anlegen – mit Rhythmus, Push-Erinnerung und Verlauf („zuletzt vor 3 Wochen · Ronja“). Abhaken setzt den nächsten Termin.'],
     ['Gewichtsverlauf', 'Gewicht mit + eintragen. Ab zwei Einträgen zeigt das Profil eine Kurve, die Tierkarte eine Mini-Kurve.'],
     ['Futter wird knapp', 'Aus den Mengen je Tageszeit berechnet die App, wie lange das Katzenfutter reicht. Bei ca. 2 Tagen oder wenn es alle ist, kommt eine Push-Nachricht.'],
     ['Geburtstag', 'Am Geburtstag eines Tieres feiert die App mit Deko und Push-Nachricht.'],
@@ -2633,7 +2660,10 @@ const HELP = [
     ['Wer schuldet wem', 'Geteilte Ausgaben werden nach eurer Aufteilung verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt es auf null.'],
     ['Aufteilung', 'Neben „Kontostand“ auf 50/50 tippen, um z. B. 60/40 einzustellen. Gilt für neue Ausgaben.'],
     ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.'],
-    ['Fixkosten automatisch', 'Im Vertrag „Kosten automatisch ins Haushaltsbuch“ einschalten – der Betrag wird jeden Abrechnungsmonat als Ausgabe eingetragen.']]],
+    ['Fixkosten automatisch', 'Im Vertrag „Kosten automatisch ins Haushaltsbuch“ einschalten – der Betrag wird jeden Abrechnungsmonat als Ausgabe eingetragen.'],
+    ['Sparziele', 'Oben in Finanzen: Ziele mit Emoji, Betrag und optionalem Zieldatum anlegen. Die App zeigt den Fortschritt und wie viel ihr pro Monat sparen müsst. Ein- und Auszahlungen im Ziel eintragen – bei 25, 50, 75 und 100 % gibt es Konfetti.']]],
+  ['wrench', 'Zuhause → Geräte', [
+    ['Geräte & Garantien', 'Waschmaschine, Fernseher, Handy … mit Marke, Kaufdatum, Garantiedauer und Kassenbon-Foto. Die Liste zeigt, bis wann die Garantie läuft (orange bei unter 2 Monaten). Antippen des Belegs zeigt ihn groß.']]],
   ['file', 'Zuhause → Verträge', [
     ['Vertrag anlegen', 'Name, Anbieter, Kategorie, Kosten (monatlich bis jährlich), Vertragsende, Kündigungsfrist und automatische Verlängerung.'],
     ['Fristen', 'Die App rechnet aus, bis wann du kündigen musst – auch über Verlängerungen hinweg – und erinnert 30, 14, 7, 3 und 1 Tag vorher sowie am letzten Tag.'],
@@ -2647,7 +2677,8 @@ const HELP = [
     ['Rückgängig', 'Nach fast jeder Aktion erscheint für ein paar Sekunden „Rückgängig“.'],
     ['Papierkorb', 'Gelöschtes bleibt 7 Tage im Papierkorb (Einstellungen → Daten & App) und kann wiederhergestellt werden.'],
     ['Aktualisieren', 'Ganz oben nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
-    ['Offline', 'Ohne Internet siehst du die zuletzt geladenen Daten.'],
+    ['Offline', 'Ohne Internet kannst du trotzdem abhaken, eintragen und ändern. Oben steht, wie viele Änderungen warten – sobald Internet da ist, werden sie automatisch gespeichert.'],
+    ['Schneller Start', 'Die App öffnet sofort mit dem zuletzt gespeicherten Stand und lädt Neues im Hintergrund.'],
     ['Zurück-Taste', 'Die Zurück-Geste schließt Fenster und springt zur Startseite, statt die App zu verlassen.'],
     ['Updates & Was ist neu?', 'Bei einer neuen Version erscheint „Neue Version verfügbar“. Danach zeigt „Was ist neu?“ die Änderungen – jederzeit wieder in den Einstellungen oder per Tipp auf die Versionsnummer, auch für ältere Versionen.']]],
   ['bell', 'Push-Nachrichten', [
@@ -2903,7 +2934,7 @@ function setupTabSwipe(){
 
 // ---------- Backup wiederherstellen & CSV ----------
 const RESTORE_TABLES = [['menu_items', 'Gerichte'], ['orders', 'Wünsche'], ['ratings', 'Bewertungen'], ['tasks', 'Aufgaben'], ['pantry', 'Vorrat'], ['pantry_log', 'Vorrat-Verlauf'],
-  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['app_settings', 'Einstellungen']];
+  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['app_settings', 'Einstellungen']];
 function restoreSheet(){
   const file = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
   const box = h('div', {}, h('p', { class: 'hint' }, 'Wähle eine Backup-Datei (unser-zuhause-backup-….json). Danach siehst du, was drin ist.'),
@@ -2963,7 +2994,7 @@ function csvSheet(){
 
 // ---------- Datenbank-Check ----------
 const DB_CHECKS = [['pantry', 'category', '1.0.2'], ['tasks', 'priority', '1.1'], ['pets', 'feed_plan', '1.1'], ['pets', 'portion', '1.1'], ['menu_items', 'tags', '1.1'],
-  ['expenses', 'split_pct', '1.1'], ['contracts', 'auto_expense', '1.1'], ['pantry', 'min_qty', '1.2'], ['tasks', 'sort_order', '1.2'], ['menu_items', 'sort_order', '1.2'], ['pets', 'portions', '1.2 (Menge je Tageszeit)']];
+  ['expenses', 'split_pct', '1.1'], ['contracts', 'auto_expense', '1.1'], ['pantry', 'min_qty', '1.2'], ['tasks', 'sort_order', '1.2'], ['menu_items', 'sort_order', '1.2'], ['pets', 'portions', '1.2 (Menge je Tageszeit)'], ['tasks', 'rotate', '1.3']];
 const TBL_STATE = { pantry: 'pantry', tasks: 'tasks', pets: 'pets', menu_items: 'menu', expenses: 'expenses', contracts: 'contracts' };
 function dbMissing(only){
   return DB_CHECKS.filter(([t, c]) => (!only || only.includes(t + '.' + c)) && (state[TBL_STATE[t]] || []).length && !(c in state[TBL_STATE[t]][0]));
@@ -2980,8 +3011,311 @@ function dbWarn(msg){
   document.body.append(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 12000);
 }
 
+// ===================== Version 1.3 =====================
+// ---------- Bild ohne Zuschneiden verkleinern (Kassenbons) ----------
+async function fitImage(file, max = 1400, q = 0.72){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', q);
+  } finally { URL.revokeObjectURL(url); }
+}
+const dataImg = v => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v || '') ? v : null;
+function imageViewer(src, title){
+  openSheet(title || 'Bild', [h('img', { src, alt: '', style: 'width:100%;border-radius:12px;display:block' })], null, { full: true });
+}
+
+// ---------- Verlauf für wiederkehrende Aufgaben ----------
+const histOf = t => Array.isArray(t.history) ? t.history : [];
+function historyBox(t){
+  const hs = histOf(t); if (!hs.length) return null;
+  return field('Verlauf', h('div', {}, hs.slice(0, 8).map(x => h('div', { class: 'mline' }, avatar(x.by, 20), h('span', { class: 'grow' }, nameOf(x.by)), h('span', { class: 'meta', style: 'margin:0' }, dayLabel(localDay(x.at)))))));
+}
+
+// ---------- Putzplan ----------
+const CLEAN_TPL = [['🛁', 'Bad putzen', 'weekly'], ['🧹', 'Staubsaugen', 'weekly'], ['🧽', 'Küche wischen', 'weekly'], ['🗑️', 'Müll rausbringen', 'every2'],
+  ['🧺', 'Wäsche waschen', 'weekly'], ['🪶', 'Staubwischen', 'weekly'], ['🛏️', 'Betten beziehen', 'biweekly'], ['🚽', 'Toilette putzen', 'weekly'],
+  ['🧊', 'Kühlschrank auswischen', 'every4w'], ['🪟', 'Fenster putzen', 'quarterly'], ['🪣', 'Böden wischen', 'weekly'], ['🍽️', 'Spülmaschine ausräumen', 'daily']];
+function cleaningSheet(){
+  const rot = state.tasks.filter(t => t.rotate && !t.done).sort((a, b) => (a.due_date || '').localeCompare(b.due_date || ''));
+  const other = state.profiles.find(p => p.id !== me());
+  let close;
+  const go = fn => () => { close(); setTimeout(fn, 200); };
+  close = openSheet('Putzplan 🔄', [
+    h('p', { class: 'hint' }, 'Aufgaben im Putzplan wechseln nach dem Erledigen automatisch zum anderen.'),
+    rot.length ? h('div', {}, rot.map(t => h('div', { class: 'item', onclick: go(() => taskSheet(t)) }, avatar(t.assignee, 32),
+      h('div', { class: 'grow' }, h('div', { class: 'title' }, t.title), h('div', { class: 'meta' }, h('span', {}, nameOf(t.assignee) + ' ist dran'),
+        t.due_date ? h('span', { class: t.due_date < todayStr() ? 'late' : '' }, icon('calendar', 13), dayLabel(t.due_date)) : null,
+        h('span', {}, icon('repeat', 13), repeatLabel(t)), histOf(t).length ? h('span', {}, histOf(t).length + '× erledigt') : null))))) 
+      : empty('home', 'Noch kein Putzplan', 'Wähle unten, was bei euch regelmäßig anfällt.'),
+    h('div', { class: 'section' }, icon('plus', 15), 'Aus Vorlagen hinzufügen'),
+    cleanTplPicker(other, () => close())]);
+}
+function cleanTplPicker(other, done){
+  const have = new Set(state.tasks.filter(t => t.rotate && !t.done).map(t => norm(t.title)));
+  const sel = new Set();
+  const list = h('div', { class: 'chips' });
+  const draw = () => list.replaceChildren(...CLEAN_TPL.filter(x => !have.has(norm(x[1]))).map(([e, t, r]) => h('button', { type: 'button', class: 'chip' + (sel.has(t) ? ' on' : ''), onclick: () => { sel.has(t) ? sel.delete(t) : sel.add(t); draw(); } }, e + ' ' + t + ' · ' + REPEAT[r])));
+  draw();
+  const custom = h('input', { placeholder: 'Eigene Aufgabe, z. B. Pflanzen gießen' });
+  const crep = chipSelect(Object.entries(REPEAT).filter(([v]) => !['none', 'weekdays'].includes(v)).map(([v, l]) => ({ v, l })), 'weekly');
+  const starter = chipSelect(state.profiles.map(p => ({ v: p.id, l: [avatar(p.id, 18), p.name + ' fängt an'] })), me());
+  const alt = h('input', { type: 'checkbox', class: 'switch', checked: true });
+  const btn = h('button', { class: 'btn primary block', onclick: async () => {
+    const items = CLEAN_TPL.filter(x => sel.has(x[1])).map(([e, t, r]) => [t, r]);
+    if (custom.value.trim()) items.push([custom.value.trim(), crep.get()]);
+    if (!items.length){ toast('Wähle mindestens eine Aufgabe'); return; }
+    let who = starter.get();
+    const rows = items.map(([t, r]) => { const row = { title: t, category: 'Haushalt', repeat: r, rotate: true, assignee: who, due_date: todayStr(), done: false, checklist: [], history: [] };
+      if (alt.checked && other) who = who === me() ? other.id : me(); return row; });
+    let res = await sb.from('tasks').insert(rows);
+    if (res.error && /rotate|history|column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){ dbWarn('Der Putzplan braucht das SQL-Update 1.3.'); return; }
+    if (await run(Promise.resolve(res), rows.length + (rows.length === 1 ? ' Aufgabe' : ' Aufgaben') + ' im Putzplan 🔄')){ done(); reload('tasks'); }
+  } }, icon('plus', 18), 'Zum Putzplan hinzufügen');
+  return h('div', {}, list, field('Eigene', custom, crep), field('Wer fängt an?', starter),
+    other ? h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Startaufgaben schon abwechselnd verteilen'), alt)) : null, btn);
+}
+
+// ---------- Pflege-Routinen ----------
+const CARE_TPL = {
+  katze: [['✂️', 'Krallen schneiden', 'every4w'], ['🦷', 'Zähne putzen', 'weekly'], ['🪮', 'Bürsten', 'weekly'], ['💊', 'Entwurmen', 'quarterly'], ['🛡️', 'Floh- & Zeckenschutz', 'monthly'], ['🚽', 'Katzenklo komplett reinigen', 'weekly'], ['⚖️', 'Wiegen', 'monthly'], ['💉', 'Impfung', 'yearly']],
+  kaninchen: [['✂️', 'Krallen schneiden', 'every4w'], ['🧹', 'Stall ausmisten', 'weekly'], ['🦷', 'Zähne kontrollieren', 'biweekly'], ['🪮', 'Bürsten', 'weekly'], ['⚖️', 'Wiegen', 'monthly'], ['💉', 'Impfung (RHD/Myxo)', 'yearly'], ['🥕', 'Gesundheitscheck', 'weekly']]
+};
+const careTasks = () => state.tasks.filter(t => !t.done && t.repeat && t.repeat !== 'none' && Array.isArray(t.pet_ids) && t.pet_ids.length)
+  .sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999'));
+function careCard(){
+  const ts = careTasks();
+  return h('div', { class: 'card' }, cardHead('heart', 'Pflege-Routinen', h('button', { class: 'link', onclick: careSheet }, icon('plus', 15), 'Hinzufügen')),
+    ts.length ? ts.map(t => { const last = histOf(t)[0]; const late = t.due_date && t.due_date < todayStr(), today = t.due_date === todayStr();
+      return h('div', { class: 'careRow' + (late ? ' late' : today ? ' today' : '') },
+        h('button', { class: 'check', 'aria-label': 'Erledigt', onclick: () => toggleTask(t) }),
+        h('div', { class: 'grow', onclick: () => taskSheet(t) }, h('div', { class: 'title' }, t.title, ' ', h('span', { class: 'meta', style: 'margin:0;display:inline' }, t.pet_ids.map(id => state.pets.find(p => p.id === id)).filter(Boolean).map(p => petEmoji(p) + ' ' + p.name).join(', '))),
+          h('div', { class: 'meta' }, h('span', { class: late ? 'late' : today ? 'warnc' : '' }, icon('calendar', 13), dayLabel(t.due_date)), h('span', {}, icon('repeat', 13), repeatLabel(t)),
+            last ? h('span', {}, 'zuletzt ' + dayLabel(localDay(last.at)) + ' · ' + nameOf(last.by)) : null))); })
+      : h('p', { class: 'hint', style: 'margin:4px 0' }, 'Krallen, Zähne, Entwurmen & Co. – mit Erinnerung und Verlauf.'));
+}
+function careSheet(){
+  const kinds = [...new Set(state.pets.map(p => p.kind))];
+  let kind = kinds[0] || 'katze';
+  const box = h('div', {});
+  let sel = new Set(), petSel = new Set();
+  const remind = h('input', { type: 'checkbox', class: 'switch', checked: true });
+  const time = h('input', { type: 'time', value: '18:00', style: 'width:120px' });
+  const draw = () => {
+    const pets = state.pets.filter(p => p.kind === kind);
+    if (!petSel.size) pets.forEach(p => petSel.add(p.id));
+    box.replaceChildren(
+      kinds.length > 1 ? segmented(kinds.map(k => [k, PET_KIND[k] ? PET_KIND[k][1] + ' ' + PET_KIND[k][2] : k]), kind, v => { kind = v; sel = new Set(); petSel = new Set(); draw(); }) : null,
+      field('Für', h('div', { class: 'chips' }, pets.map(p => h('button', { type: 'button', class: 'chip' + (petSel.has(p.id) ? ' on' : ''), onclick: () => { petSel.has(p.id) ? petSel.delete(p.id) : petSel.add(p.id); draw(); } }, petEmoji(p) + ' ' + p.name)))),
+      field('Routinen', h('div', { class: 'chips' }, (CARE_TPL[kind] || []).map(([e, t, r]) => h('button', { type: 'button', class: 'chip' + (sel.has(t) ? ' on' : ''), onclick: () => { sel.has(t) ? sel.delete(t) : sel.add(t); draw(); } }, e + ' ' + t + ' · ' + REPEAT[r])))));
+  };
+  draw();
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    const items = (CARE_TPL[kind] || []).filter(x => sel.has(x[1]));
+    if (!items.length || !petSel.size){ toast('Wähle Tiere und mindestens eine Routine'); return; }
+    const rows = items.map(([e, t, r]) => ({ title: t, category: 'Tiere', repeat: r, pet_ids: [...petSel], assignee: null, due_date: todayStr(), done: false, checklist: [], remind_time: remind.checked ? time.value || '18:00' : null }));
+    if (await run(sb.from('tasks').insert(rows), rows.length + (rows.length === 1 ? ' Routine' : ' Routinen') + ' angelegt 🐾')){ goBack(); reload('tasks'); }
+  } }, icon('plus', 18), 'Routinen anlegen');
+  openSheet('Pflege-Routinen', [box, h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Push-Erinnerung wenn fällig um'), time, remind)),
+    h('p', { class: 'hint' }, 'Den Rhythmus kannst du danach in jeder Routine ändern. Abhaken setzt sie automatisch auf den nächsten Termin und merkt sich, wer es gemacht hat.'), save]);
+}
+
+// ---------- Geräte & Garantien ----------
+function warrantyEnd(d){ if (!d.bought_on || !d.warranty_months) return null; return ymd(addMonths(parseD(d.bought_on), Number(d.warranty_months))); }
+function viewDevices(){
+  const list = state.devices.slice().sort((a, b) => (warrantyEnd(a) || '9999').localeCompare(warrantyEnd(b) || '9999'));
+  return h('div', {},
+    list.length ? list.map(d => { const we = warrantyEnd(d), left = we ? dayDiff(we) : null, rc = dataImg(d.receipt);
+      return longPress(h('div', { class: 'item', onclick: () => deviceSheet(d) },
+        rc ? h('img', { class: 'thumb', src: rc, alt: '', style: 'object-fit:cover' }) : h('div', { class: 'emoji', style: 'width:42px;height:42px' }, icon('wrench', 19)),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, d.name), h('div', { class: 'meta' }, d.brand ? h('span', {}, d.brand) : null, d.bought_on ? h('span', {}, 'gekauft ' + fmtDate(d.bought_on)) : null,
+          we ? h('span', { class: left < 0 ? '' : left <= 60 ? 'warnc' : 'okc' }, icon('shield', 13), left < 0 ? 'Garantie abgelaufen' : 'Garantie bis ' + fmtDate(we)) : null,
+          rc ? h('span', {}, '🧾 Beleg') : null))), () => rowMenu('devices', d, d.name, () => deviceSheet(d))); })
+      : empty('wrench', 'Noch keine Geräte', 'Waschmaschine, Fernseher, Handy … mit Kassenbon-Foto und Garantie-Ende – nie wieder Belege suchen.'));
+}
+function deviceSheet(existing = null){
+  const d = existing || { warranty_months: 24, bought_on: todayStr() };
+  let receipt = dataImg(d.receipt);
+  const name = h('input', { placeholder: 'z. B. Waschmaschine', value: d.name || '' });
+  const brand = h('input', { placeholder: 'Marke / Modell (optional)', value: d.brand || '' });
+  const bought = h('input', { type: 'date', value: d.bought_on || '' });
+  const war = chipSelect([{ v: 0, l: 'Keine' }, { v: 12, l: '1 Jahr' }, { v: 24, l: '2 Jahre' }, { v: 36, l: '3 Jahre' }, { v: 60, l: '5 Jahre' }], d.warranty_months != null ? Number(d.warranty_months) : 24, () => upd());
+  const info = h('div', { class: 'meta', style: 'margin-top:6px' });
+  const upd = () => { const we = warrantyEnd({ bought_on: bought.value, warranty_months: war.get() }); info.textContent = we ? 'Garantie bis ' + fmtDate(we) + (dayDiff(we) < 0 ? ' (abgelaufen)' : ' (noch ' + dayDiff(we) + ' Tage)') : ''; };
+  bought.addEventListener('change', upd); upd();
+  const file = h('input', { type: 'file', accept: 'image/*', style: 'display:none' });
+  const pic = h('div', {});
+  const drawPic = () => pic.replaceChildren(...[
+    receipt ? h('img', { src: receipt, alt: 'Kassenbon', class: 'receipt', onclick: () => imageViewer(receipt, 'Kassenbon') }) : null,
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, icon('image', 17), receipt ? 'Anderes Foto' : 'Kassenbon fotografieren'),
+      receipt ? h('button', { type: 'button', class: 'btn ghost', style: 'color:var(--muted)', onclick: () => { receipt = null; drawPic(); } }, icon('x', 16)) : null)].filter(Boolean));
+  file.addEventListener('change', async () => { const f = file.files[0]; if (!f) return; try { receipt = await fitImage(f); drawPic(); } catch (e) { toast('Bild konnte nicht geladen werden'); } });
+  drawPic();
+  const notes = h('textarea', { rows: 2, placeholder: 'Seriennummer, Händler, Kundennummer …', value: d.notes || '' });
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!name.value.trim()) return name.focus();
+    const row = { name: name.value.trim(), brand: brand.value.trim() || null, bought_on: bought.value || null, warranty_months: war.get() || null, receipt, notes: notes.value.trim() || null };
+    save.disabled = true;
+    const r = await (existing ? sb.from('devices').update(row).eq('id', existing.id) : sb.from('devices').insert(row));
+    if (r.error && /devices|relation|schema cache|PGRST/i.test((r.error.message || '') + (r.error.code || ''))){ save.disabled = false; dbWarn('Geräte brauchen das SQL-Update 1.3.'); return; }
+    if (await run(Promise.resolve(r), 'Gespeichert')){ close(); reload('devices'); } else save.disabled = false;
+  } }, existing ? 'Speichern' : 'Gerät anlegen');
+  const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('devices', existing, existing.name + ' gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
+  const close = openSheet(existing ? existing.name : 'Neues Gerät', [field('Was?', withMic(name), brand), field('Gekauft am', bought), field('Garantie', war, info), field('Kassenbon', pic, file), field('Notizen', notes), save, del]);
+}
+
+// ---------- Sparziele ----------
+const savedOf = g => (Array.isArray(g.deposits) ? g.deposits : []).reduce((a, x) => a + (Number(x.amt) || 0), 0);
+function goalRate(g){
+  const left = Number(g.target) - savedOf(g); if (!g.due_date || left <= 0) return null;
+  const now = today0(), due = parseD(g.due_date);
+  const months = Math.max(1, (due.getFullYear() - now.getFullYear()) * 12 + due.getMonth() - now.getMonth() + (due.getDate() >= now.getDate() ? 0 : 0));
+  return { left, months, rate: left / months, over: due < now };
+}
+function goalsCard(){
+  const gs = state.savings || [];
+  return h('div', { class: 'card' }, cardHead('star', 'Sparziele', h('button', { class: 'link', onclick: () => goalSheet() }, icon('plus', 15), 'Neu')),
+    gs.length ? gs.map(g => { const s = savedOf(g), t = Number(g.target) || 1, pct = Math.min(100, Math.round(s / t * 100)), gr = goalRate(g);
+      return h('div', { class: 'goal', onclick: () => goalSheet(g) }, h('div', { class: 'ghead' }, h('span', { class: 'gemo' }, g.emoji || '🎯'), h('b', { class: 'grow' }, g.name), h('span', {}, eur(s) + ' / ' + eur(t))),
+        h('div', { class: 'gbar' }, h('i', { style: 'width:' + pct + '%' })),
+        h('div', { class: 'meta' }, h('span', {}, pct >= 100 ? '🎉 Geschafft!' : pct + ' %'), gr ? h('span', { class: gr.over ? 'late' : '' }, gr.over ? 'Zieldatum vorbei' : 'noch ' + eur(gr.left) + ' · ' + eur(Math.ceil(gr.rate)) + '/Monat bis ' + fmtDate(g.due_date)) : g.due_date ? h('span', {}, 'bis ' + fmtDate(g.due_date)) : null)); })
+      : h('p', { class: 'hint', style: 'margin:4px 0' }, 'Gemeinsam sparen – z. B. für Urlaub, Sofa oder Notgroschen.'));
+}
+function goalSheet(existing = null){
+  const g = existing || { emoji: '🏖️' };
+  const name = h('input', { placeholder: 'z. B. Urlaub Italien', value: g.name || '' });
+  let emo = g.emoji || '🏖️';
+  const emos = h('div', { class: 'chips' });
+  const drawE = () => emos.replaceChildren(...['🏖️', '🛋️', '🚗', '💍', '🎁', '🏠', '🐾', '🆘', '🎮', '✈️', '🎄', '🎯'].map(e => h('button', { type: 'button', class: 'chip' + (e === emo ? ' on' : ''), onclick: () => { emo = e; drawE(); } }, e)));
+  drawE();
+  const target = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Zielbetrag in €', value: g.target != null ? String(g.target).replace('.', ',') : '' });
+  const due = h('input', { type: 'date', value: g.due_date || '' });
+  const deps = (Array.isArray(g.deposits) ? g.deposits : []).slice();
+  const depBox = h('div', {});
+  const amt = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Betrag', style: 'width:120px' });
+  const drawD = () => depBox.replaceChildren(...deps.slice().reverse().slice(0, 12).map(x => h('div', { class: 'mline' }, avatar(x.uid, 20), h('span', { class: 'grow' }, fmtDate(x.d)), h('b', { style: Number(x.amt) < 0 ? 'color:var(--late)' : '' }, (Number(x.amt) > 0 ? '+' : '') + eur(x.amt)))));
+  drawD();
+  const pctOf = list => { const t = parseFloat(String(target.value).replace(',', '.')) || Number(g.target) || 0; return t ? list.reduce((a, x) => a + Number(x.amt), 0) / t * 100 : 0; };
+  const addDep = sign => {
+    const v = parseFloat(String(amt.value).replace(/[^\d,.-]/g, '').replace(',', '.')); if (!(v > 0)) return amt.focus();
+    const before = pctOf(deps);
+    deps.push({ d: todayStr(), amt: Math.round(sign * v * 100) / 100, uid: me() }); amt.value = ''; drawD();
+    const after = pctOf(deps), m = [25, 50, 75, 100].filter(x => before < x && after >= x).pop();
+    if (m){ confetti(m === 100 ? 200 : 90); vibe([30, 40, 30]); toast(m === 100 ? '🎉 Sparziel erreicht!' : '🎉 ' + m + ' % geschafft!'); }
+  };
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!name.value.trim()) return name.focus();
+    const t = parseFloat(String(target.value).replace(/[^\d,.-]/g, '').replace(',', '.')); if (!(t > 0)) return target.focus();
+    const row = { name: name.value.trim(), emoji: emo, target: Math.round(t * 100) / 100, due_date: due.value || null, deposits: deps };
+    save.disabled = true;
+    const r = await (existing ? sb.from('savings').update(row).eq('id', existing.id) : sb.from('savings').insert(row));
+    if (r.error && /savings|relation|schema cache|PGRST/i.test((r.error.message || '') + (r.error.code || ''))){ save.disabled = false; dbWarn('Sparziele brauchen das SQL-Update 1.3.'); return; }
+    if (await run(Promise.resolve(r), 'Gespeichert')){ close(); reload('savings'); } else save.disabled = false;
+  } }, existing ? 'Speichern' : 'Sparziel anlegen');
+  const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('savings', existing, existing.name + ' gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
+  const close = openSheet(existing ? existing.name : 'Neues Sparziel', [field('Wofür?', name, emos), field('Ziel', target), field('Bis wann? (optional)', due),
+    field('Einzahlen', h('div', { class: 'row' }, amt, h('button', { type: 'button', class: 'btn', onclick: () => addDep(1) }, icon('plus', 16), 'Einzahlen'), h('button', { type: 'button', class: 'btn ghost', onclick: () => addDep(-1) }, '− Entnehmen')),
+      h('div', { class: 'meta', style: 'margin-top:4px' }, 'Wird mit „Speichern“ übernommen.'), depBox), save, del]);
+}
+
+// ---------- Reste ----------
+function leftoverPrompt(o){
+  if (!o || !o.dish) return;
+  setTimeout(() => {
+    if (document.querySelector('.toast.reason') || sheetStack.length) return;
+    document.querySelectorAll('.toast').forEach(t => t.remove());
+    const t = h('div', { class: 'toast reason' }, h('div', { class: 'rhead' }, h('span', { class: 'grow' }, '🍱 Reste übrig von ' + o.dish + '?')),
+      h('div', { class: 'rchips' }, h('button', { onclick: () => { t.remove(); leftoverSheet(o.dish); } }, '👍 Ja, eintragen'), h('button', { onclick: () => t.remove() }, 'Nein, alles weg 😋')));
+    document.body.append(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 10000);
+  }, 2600);
+}
+function leftoverSheet(dish = ''){
+  const name = h('input', { placeholder: 'z. B. Lasagne', value: dish });
+  const portions = chipSelect([1, 2, 3, 4].map(v => ({ v, l: v + (v === 1 ? ' Portion' : ' Portionen') })), 1);
+  const keep = chipSelect([{ v: 2, l: '2 Tage' }, { v: 3, l: '3 Tage' }, { v: 4, l: '4 Tage' }, { v: 90, l: '🧊 Eingefroren (3 Monate)' }], 3);
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    if (!name.value.trim()) return name.focus();
+    const k = keep.get(), n = 'Reste: ' + name.value.trim().replace(/^Reste:\s*/i, '');
+    const row = { name: n, qty: portions.get(), unit: 'Portion', level: 'voll', location: k === 90 ? 'Gefrierfach' : 'Kühlschrank', opened_at: todayStr(), keep_days: k, best_before: ymd(addDays(new Date(), k)), for_whom: ['menschen'], category: 'Reste' };
+    let r = await sb.from('pantry').insert(row);
+    if (r.error && /category|column|schema cache|PGRST204/i.test((r.error.message || '') + (r.error.code || ''))){ delete row.category; r = await sb.from('pantry').insert(row); }
+    if (await run(Promise.resolve(r), '🍱 Reste eingetragen – die App erinnert dich')){ goBack(); reload('pantry'); }
+  } }, icon('plus', 18), 'In den ' + 'Vorrat');
+  openSheet('Reste eintragen 🍱', [field('Was ist übrig?', withMic(name)), field('Wie viel?', portions), field('Haltbar', keep,
+    h('div', { class: 'meta', style: 'margin-top:4px' }, 'Gekochtes hält im Kühlschrank meist 2–3 Tage. Erscheint unter „Bald verbrauchen“ und in der Morgen-Push.')), save]);
+}
+
+// ---------- Offline speichern ----------
+const QKEY = 'wz-outbox';
+const outbox = () => { try { return JSON.parse(localStorage.getItem(QKEY)) || []; } catch (e) { return []; } };
+const setOutbox = q => { try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (e) {} state.pending = q.length; };
+function hdrObj(hd){ const o = {}; if (!hd) return o; if (hd instanceof Headers) hd.forEach((v, k) => { o[k] = v; }); else if (Array.isArray(hd)) hd.forEach(([k, v]) => { o[k] = v; }); else Object.assign(o, hd); return o; }
+function applyLocal(table, method, url, body){
+  const key = KEY[table]; if (!key || !Array.isArray(state[key])) return;
+  const u = new URL(url); const idf = u.searchParams.get('id') || '';
+  const ids = idf.startsWith('eq.') ? [idf.slice(3)] : idf.startsWith('in.(') ? idf.slice(4, -1).split(',').map(x => x.replace(/"/g, '')) : null;
+  if (method === 'POST'){ [].concat(body || []).forEach(r => { const ex = r.id && state[key].find(x => x.id === r.id); if (ex) Object.assign(ex, r); else state[key].push(Object.assign({ created_at: nowIso(), created_by: me() }, r)); }); }
+  else if (method === 'PATCH' && ids){ state[key].forEach(x => { if (ids.includes(x.id)) Object.assign(x, body); }); }
+  else if (method === 'DELETE' && ids){ state[key] = state[key].filter(x => !ids.includes(x.id)); }
+  saveCache();
+}
+function enqueue(url, method, init){
+  let body = init.body;
+  const table = (url.match(/\/rest\/v1\/([a-z_]+)/) || [])[1];
+  let parsed = null; try { parsed = body ? JSON.parse(body) : null; } catch (e) {}
+  if (method === 'POST' && parsed && table && !['app_settings', 'push_subscriptions'].includes(table) && crypto.randomUUID){
+    parsed = Array.isArray(parsed) ? parsed.map(r => r.id ? r : Object.assign({ id: crypto.randomUUID() }, r)) : (parsed.id ? parsed : Object.assign({ id: crypto.randomUUID() }, parsed));
+    body = JSON.stringify(parsed);
+  }
+  const q = outbox(); q.push({ url, method, headers: hdrObj(init.headers), body, at: Date.now() }); setOutbox(q);
+  try { if (table) applyLocal(table, method, url, parsed); } catch (e) {}
+  state.offline = true;
+  setTimeout(() => { if (state.ready) render(); }, 0);
+  return new Response(null, { status: method === 'POST' ? 201 : 204 });
+}
+async function qFetch(input, init = {}){
+  const url = typeof input === 'string' ? input : input.url;
+  const method = String(init.method || (typeof input !== 'string' && input.method) || 'GET').toUpperCase();
+  const isWrite = url.includes('/rest/v1/') && !url.includes('/rpc/') && method !== 'GET' && method !== 'HEAD';
+  if (isWrite && (!navigator.onLine || outbox().length)) return enqueue(url, method, init);
+  try { return await realFetch(input, init); }
+  catch (e) { if (isWrite) return enqueue(url, method, init); throw e; }
+}
+let flushing = false;
+async function flushOutbox(){
+  if (flushing || !navigator.onLine || !outbox().length || !sb) return;
+  flushing = true; let sent = 0, dropped = 0;
+  try {
+    let tok = null; try { const { data } = await sb.auth.getSession(); tok = data && data.session && data.session.access_token; } catch (e) {}
+    let q = outbox();
+    while (q.length){
+      const it = q[0], hd = Object.assign({}, it.headers); if (tok){ delete hd.authorization; hd.Authorization = 'Bearer ' + tok; }
+      let r; try { r = await realFetch(it.url, { method: it.method, headers: hd, body: it.body }); } catch (e) { break; }
+      if (!r.ok) dropped++; else sent++;
+      q = outbox().slice(1); setOutbox(q);
+    }
+  } finally { flushing = false; }
+  if (sent || dropped){ toast('☁️ ' + sent + (sent === 1 ? ' Änderung' : ' Änderungen') + ' nachträglich gespeichert' + (dropped ? ' (' + dropped + ' übersprungen)' : '')); await loadAll(); }
+}
+window.addEventListener('online', () => setTimeout(flushOutbox, 800));
+setInterval(() => { if (outbox().length && navigator.onLine) flushOutbox(); }, 20000);
+
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.3', 'Putzplan, Garantien & Sparziele', [
+    'Putzplan: Hausarbeiten wechseln nach dem Erledigen automatisch zum anderen – mit Vorlagen (Bad, Staubsaugen, Müll …)',
+    'Verlauf bei wiederkehrenden Aufgaben: wer hat es wann gemacht',
+    'Neue Rhythmen: alle 2 Wochen, alle 4 Wochen, alle 3 Monate, halbjährlich, jährlich',
+    'Tiere: Pflege-Routinen (Krallen, Zähne, Bürsten, Entwurmen, Stall …) mit Erinnerung und Verlauf',
+    'Neuer Bereich „Geräte“: Kaufdatum, Garantie-Ende und Kassenbon-Foto',
+    'Sparziele im Haushaltsbuch: Ziel, Zieldatum, nötige Monatsrate und Konfetti bei 25/50/75/100 %',
+    'Reste-Tracker: nach dem Kochen „Reste übrig?“, eigene Kategorie 🍱 mit Haltbarkeit',
+    'Offline speichern: Eintragen geht auch ohne Internet, wird später automatisch gespeichert',
+    'Schnellerer Start: die App öffnet sofort mit dem letzten Stand und lädt im Hintergrund nach',
+    'Kein oranger Balken mehr unten, sauberere Anzeige beim Runterziehen zum Aktualisieren']],
   ['1.2', 'Kochideen, Belohnungen & mehr', [
     '„Was koche ich heute?“: Gerichte, für die alles da ist, Reste-Verwertung, „fehlt nur eine Zutat“ und „Mal was Neues“',
     'Statistik: eure Top 10 und Vorrat-Verbrauch (aufgebraucht, nachgekauft, verfüttert)',
@@ -3089,7 +3423,7 @@ const setLocal = (k, v) => { try { localStorage.setItem('wz-' + k, JSON.stringif
 
 // ---------- Vorrat-Kategorien ----------
 const CAT_EMOJI = { 'Tiefkühl': '🧊', 'Milch, Käse & Eier': '🧀', 'Fleisch, Wurst & Fisch': '🥩', 'Obst & Gemüse': '🥕', 'Brot & Frühstück': '🍞', 'Nudeln, Reis & Backen': '🍝',
-  'Konserven & Saucen': '🥫', 'Gewürze & Öle': '🧂', 'Süßes & Snacks': '🍫', 'Getränke': '🥤', 'Katzen': '🐱', 'Kaninchen': '🐰', 'Haushalt & Drogerie': '🧴', 'Sonstiges': '📦' };
+  'Konserven & Saucen': '🥫', 'Gewürze & Öle': '🧂', 'Süßes & Snacks': '🍫', 'Getränke': '🥤', 'Katzen': '🐱', 'Kaninchen': '🐰', 'Haushalt & Drogerie': '🧴', 'Reste': '🍱', 'Sonstiges': '📦' };
 // frühere Kategorien → aktuelle (null = neu erkennen lassen)
 const OLD_CATS = { 'Milchprodukte & Eier': 'Milch, Käse & Eier', 'Milch & Milchprodukte': 'Milch, Käse & Eier', 'Käse': 'Milch, Käse & Eier', 'Eier': 'Milch, Käse & Eier',
   'Fleisch & Fisch': 'Fleisch, Wurst & Fisch', 'Fleisch & Geflügel': 'Fleisch, Wurst & Fisch', 'Wurst & Aufschnitt': 'Fleisch, Wurst & Fisch', 'Fisch & Meeresfrüchte': 'Fleisch, Wurst & Fisch',
@@ -3569,7 +3903,7 @@ function moveSheet(rows){
 
 // ---------- Papierkorb ----------
 const cleanRow = row => { const c = {}; for (const [k, v] of Object.entries(row)) if (!k.startsWith('_')) c[k] = v; return c; };
-const TRASH_NAMES = { tasks: 'Aufgabe', pantry: 'Vorrat', menu_items: 'Gericht', orders: 'Wunsch', expenses: 'Ausgabe', contracts: 'Vertrag', pets: 'Tier', combos: 'Kombi' };
+const TRASH_NAMES = { tasks: 'Aufgabe', pantry: 'Vorrat', menu_items: 'Gericht', orders: 'Wunsch', expenses: 'Ausgabe', contracts: 'Vertrag', pets: 'Tier', devices: 'Gerät', savings: 'Sparziel', combos: 'Kombi' };
 const rowLabel = r => r.name || r.title || r.dish || 'Eintrag';
 async function toTrash(table, rows){
   if (!TRASH_NAMES[table]) return [];
@@ -3693,6 +4027,7 @@ function searchSheet(){
       ['utensils', 'Wünsche', state.orders.filter(x => m(x.dish)).slice(0, 8).map(x => ['🍽️', x.dish, statusOf(x).l + (x.wish_date ? ' · ' + dayLabel(x.wish_date) : ''), go(() => { state.essenView = 'wuensche'; setTab('essen'); })])],
       ['wallet', 'Ausgaben', state.expenses.filter(x => x.kind !== 'settle' && m(x.title + ' ' + (x.category || ''))).map(x => ['💶', x.title, eur(Number(x.amount || 0)) + ' · ' + dayLabel(String(x.day)), go(() => expenseSheet(x))])],
       ['file', 'Verträge', state.contracts.filter(x => m(x.name + ' ' + (x.provider || ''))).map(x => ['📄', x.name, x.provider || '', go(() => contractSheet(x))])],
+      ['wrench', 'Geräte', state.devices.filter(x => m(x.name + ' ' + (x.brand || ''))).map(x => ['🔧', x.name, x.brand || (warrantyEnd(x) ? 'Garantie bis ' + fmtDate(warrantyEnd(x)) : ''), go(() => deviceSheet(x))])],
       ['paw', 'Tiere', state.pets.filter(x => m(x.name)).map(x => [petEmoji(x), x.name, PET_KIND[x.kind] ? PET_KIND[x.kind][0] : '', go(() => petSheet(x))])]
     ].filter(g => g[2].length);
     res.replaceChildren(...(groups.length ? groups.map(([ic, l, items]) => [h('div', { class: 'section' }, icon(ic, 15), l + ' (' + items.length + ')'),
@@ -3741,9 +4076,9 @@ function setupPull(){
   window.addEventListener('touchmove', e => {
     if (y0 === null) return;
     const t = e.touches[0]; dy = t.clientY - y0;
-    if (dy <= 0 || Math.abs(t.clientX - x0) > dy || window.scrollY > 0){ ind.classList.remove('show'); ind.style.transform = ''; return; }
-    const d = Math.min(110, dy * 0.5);
-    ind.classList.add('show'); ind.style.transform = 'translate(-50%,' + d + 'px)';
+    if (dy <= 0 || Math.abs(t.clientX - x0) > dy || window.scrollY > 0){ ind.classList.remove('show'); ind.style.transform = ''; ind.style.opacity = ''; return; }
+    const k = Math.min(1, dy / 140);
+    ind.classList.add('show'); ind.style.opacity = String(Math.min(1, k * 1.6)); ind.style.transform = 'translate(-50%,' + Math.round(-120 + k * 120) + '%) scale(' + (0.85 + k * 0.15) + ')';
     ind.querySelector('.ptri').style.transform = 'rotate(' + dy * 2 + 'deg)';
     txt.textContent = dy > 140 ? 'Loslassen zum Aktualisieren' : syncLabel();
   }, { passive: true });
@@ -3752,9 +4087,9 @@ function setupPull(){
     if (dy > 140 && can()){
       busy = true; ind.classList.add('spin'); txt.textContent = 'Aktualisiere …'; vibe(12);
       await loadAll(); busy = false;
-      ind.classList.remove('spin', 'show'); ind.style.transform = '';
+      ind.classList.remove('spin', 'show'); ind.style.transform = ''; ind.style.opacity = '';
       toast(state.offline ? 'Offline – zeige gespeicherte Daten' : 'Aktualisiert ✓');
-    } else { ind.classList.remove('show'); ind.style.transform = ''; }
+    } else { ind.classList.remove('show'); ind.style.transform = ''; ind.style.opacity = ''; }
   });
 }
 function syncLabel(){
@@ -3940,7 +4275,7 @@ function viewPantry(){
   const search = h('input', { id: 'pantry-search', type: 'search', placeholder: 'Im Vorrat suchen …', value: state.pantryQuery, oninput: e => { state.pantryQuery = e.target.value; render(); } });
   const lchip = (v, l, ic) => h('button', { class: 'chip' + (state.loc === v ? ' on' : ''), onclick: () => { state.loc = v; render(); } }, ic ? icon(ic, 15) : null, l);
   return h('div', {},
-    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: startScan }, icon('scan', 18), 'Barcode scannen')),
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: startScan }, icon('scan', 18), 'Barcode scannen'), h('button', { class: 'btn', onclick: () => leftoverSheet() }, '🍱 Reste')),
     state.pantry.length ? h('div', { class: 'addrow' }, search) : null,
     state.pets.length ? h('div', { class: 'filters' }, [['alle', 'Alle', ''], ...WHO()].map(([v, l, e]) =>
       h('button', { class: 'chip' + (state.forWho === v ? ' on' : ''), onclick: () => { state.forWho = v; render(); } }, e ? e + ' ' + l : l))) : null,
@@ -4306,7 +4641,12 @@ function addRepeat(d, rep){
   if (rep === 'daily') n.setDate(n.getDate() + 1);
   else if (rep === 'every2') n.setDate(n.getDate() + 2);
   else if (rep === 'weekly') n.setDate(n.getDate() + 7);
+  else if (rep === 'biweekly') n.setDate(n.getDate() + 14);
+  else if (rep === 'every4w') n.setDate(n.getDate() + 28);
   else if (rep === 'monthly') n.setMonth(n.getMonth() + 1);
+  else if (rep === 'quarterly') n.setMonth(n.getMonth() + 3);
+  else if (rep === 'halfyearly') n.setMonth(n.getMonth() + 6);
+  else if (rep === 'yearly') n.setFullYear(n.getFullYear() + 1);
   else n.setDate(n.getDate() + 1);
   return n;
 }
@@ -4328,7 +4668,7 @@ const repeatLabel = t => t.repeat === 'weekdays' ? (t.repeat_days || []).map(i =
 function viewTasks(){
   const cats = [...new Set(state.tasks.map(t => t.category).filter(Boolean))];
   const f = state.taskFilter;
-  const match = t => f === 'alle' ? true : f === 'meine' ? (t.assignee === me() || !t.assignee) : f === 'wichtig' ? !!t.priority : t.category === f;
+  const match = t => f === 'alle' ? true : f === 'meine' ? (t.assignee === me() || !t.assignee) : f === 'wichtig' ? !!t.priority : f === 'putzplan' ? !!t.rotate : t.category === f;
   const list = state.tasks.filter(match);
   const open = list.filter(t => !t.done).sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || bySort(a, b) || (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.created_at.localeCompare(b.created_at));
   const td = todayStr(), tm = ymd(addDays(new Date(), 1)), wk = ymd(addDays(new Date(), 7));
@@ -4339,7 +4679,8 @@ function viewTasks(){
   const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
   const chip = (v, l, ic) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, ic ? icon(ic, 15) : null, l);
   return h('div', {},
-    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), chip('wichtig', 'Wichtig', 'flag'),
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: cleaningSheet }, icon('repeat', 17), 'Putzplan')),
+    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), chip('wichtig', 'Wichtig', 'flag'), state.tasks.some(t => t.rotate) ? chip('putzplan', 'Putzplan', 'repeat') : null,
       taskCats().map(c => c.name).filter(c => cats.includes(c)).concat(cats.filter(c => !tcat(c))).map(c => chip(c, c, catIcon(c)))),
     open.length ? grouped.map(([k, l, ic, ts]) => [h('div', { class: 'tgroup' + (k === 'over' ? ' over' : '') }, icon(ic, 14), l, h('span', {}, String(ts.length)),
       ts.length > 1 ? h('button', { class: 'tsort', 'aria-label': 'Anordnen', onclick: () => reorderSheet(l + ' anordnen', ts, t => t.title, arr => saveOrder('tasks', arr)) }, icon('list', 15)) : null), ts.map(t => taskRow(t))]) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
@@ -4368,7 +4709,7 @@ function taskRow(t, plain){
         doneToday ? h('span', { class: 'okc' }, icon('check', 13), 'heute erledigt · nächstes Mal ' + dayLabel(t.due_date)) :
         t.due_date ? h('span', { class: late ? 'late' : '' }, icon('calendar', 13), dayLabel(t.due_date)) : null,
         t.remind_time ? h('span', {}, icon('bell', 13), String(t.remind_time).slice(0, 5)) : null,
-        t.repeat && t.repeat !== 'none' ? h('span', {}, icon('repeat', 13), repeatLabel(t)) : null,
+        t.repeat && t.repeat !== 'none' ? h('span', {}, icon('repeat', 13), (t.rotate ? '🔄 ' : '') + repeatLabel(t)) : null,
         cl.length ? h('span', {}, icon('list', 13), cl.filter(c => c.d).length + '/' + cl.length) : null,
         Array.isArray(t.pet_ids) && t.pet_ids.length ? h('span', {}, t.pet_ids.map(id => state.pets.find(x => x.id === id)).filter(Boolean).map(x => petEmoji(x) + ' ' + x.name).join(', ')) : null)));
   if (selOn('tasks') && !plain) return selWrap('tasks', t.id, row);
@@ -4387,7 +4728,11 @@ async function toggleTask(t){
     if (next){
       const cl = Array.isArray(t.checklist) ? t.checklist.map(c => ({ t: c.t, d: false })) : [];
       vibe(20); sound('done'); logAct('task_done'); if (new Date().getHours() < 9) logAct('task_early');
-      await changeRow('tasks', t, { due_date: ymd(next), done_at: now, checklist: cl, reminded_on: null }, 'Erledigt ✓ Nächstes Mal: ' + dayLabel(ymd(next)));
+      const ch = { due_date: ymd(next), done_at: now, checklist: cl, reminded_on: null };
+      if ('history' in t || t.rotate) ch.history = [{ at: now, by: me() }].concat(histOf(t)).slice(0, 30);
+      const other = state.profiles.find(p => p.id !== t.assignee);
+      if (t.rotate && t.assignee && other) ch.assignee = other.id;
+      await changeRow('tasks', t, ch, 'Erledigt ✓ ' + (ch.assignee ? 'Als Nächstes ist ' + nameOf(ch.assignee) + ' dran (' + dayLabel(ymd(next)) + ')' : 'Nächstes Mal: ' + dayLabel(ymd(next))));
       return;
     }
   }
@@ -4404,6 +4749,7 @@ function taskSheet(existing = null, pre = {}){
     h('button', { type: 'button', class: 'chip' + (cat.value === c ? ' on' : ''), onclick: () => { cat.value = cat.value === c ? '' : c; drawCats(); } }, icon(catIcon(c), 15), c)));
   cat.addEventListener('input', drawCats); drawCats();
   const prio = h('input', { type: 'checkbox', class: 'switch', checked: t.priority ? true : null });
+  const rot = h('input', { type: 'checkbox', class: 'switch', checked: t.rotate ? true : null });
   const petIds = new Set(Array.isArray(t.pet_ids) ? t.pet_ids : []);
   const petSel = h('div', { class: 'chips' });
   const drawPets = () => petSel.replaceChildren(...state.pets.map(pt => h('button', { type: 'button', class: 'chip' + (petIds.has(pt.id) ? ' on' : ''), onclick: () => { petIds.has(pt.id) ? petIds.delete(pt.id) : petIds.add(pt.id); if (petIds.size && !cat.value){ cat.value = 'Tiere'; drawCats(); } drawPets(); } }, petEmoji(pt) + ' ' + pt.name)));
@@ -4435,6 +4781,7 @@ function taskSheet(existing = null, pre = {}){
     else if (!due && r !== 'none') due = todayStr();
     const row = { title: title.value.trim(), category: cat.value.trim() || null, assignee: whoSel.get(), due_date: due, repeat: r,
       repeat_days: r === 'weekdays' ? rd : null, remind_time: time.value || null, checklist, pet_ids: [...petIds], priority: prio.checked };
+    if (rot.checked && r !== 'none'){ row.rotate = true; if (!row.assignee) row.assignee = me(); } else if (existing && existing.rotate) row.rotate = false;
     if (existing && (row.remind_time !== (existing.remind_time ? String(existing.remind_time).slice(0, 5) : null) || row.due_date !== existing.due_date)) row.reminded_on = null;
     save.disabled = true;
     if (await run(existing ? sb.from('tasks').update(row).eq('id', existing.id) : sb.from('tasks').insert(row), 'Gespeichert')){ close(); reload('tasks'); }
@@ -4446,9 +4793,10 @@ function taskSheet(existing = null, pre = {}){
     field('Kategorie', catChips, cat), field('Wer?', whoSel),
     state.pets.length ? field('Für welche Tiere?', petSel) : null,
     field('Bis wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('In 1 Woche', () => plusDays(7)), dq('Kein Datum', () => ''))),
-    field('Wiederholen', rep, daysBox),
+    field('Wiederholen', rep, daysBox, h('label', { class: 'swrow', style: 'padding:10px 2px 0' }, h('span', { class: 'grow' }, icon('repeat', 15), ' Putzplan: danach abwechselnd'), rot)),
     field('Erinnerung (Push) um', time, h('div', { class: 'chips' }, tq('08:00'), tq('12:00'), tq('18:00'), tq('20:00'), tq('Keine'))),
     field('Checkliste', clBox, h('div', { class: 'addrow', style: 'margin:6px 0 0' }, clIn, h('button', { type: 'button', 'aria-label': 'Hinzufügen', onclick: addCl }, icon('plus', 20)))),
+    existing ? historyBox(existing) : null,
     save, del]);
 }
 
@@ -4458,7 +4806,7 @@ async function backup(){
   await loadAll();
   const data = { app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: state.feedings, expenses: state.expenses, contracts: state.contracts, combos: state.combos,
     profiles: state.profiles.map(p => Object.assign({}, p, { avatar: undefined })), menu_items: state.menu, orders: state.orders,
-    ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows };
+    ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows, devices: state.devices, savings: state.savings };
   const fname = 'unser-zuhause-backup-' + todayStr() + '.json';
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   try {
@@ -4623,6 +4971,16 @@ function settingsSheet(){
         h('button', { style: 'color:var(--accent);font-weight:600', onclick: async () => { await checkUpdate(); if (!state.updateReady) toast('Du hast die neueste Version ✓'); else close(); } }, 'Nach Updates suchen'))),
     h('button', { class: 'btn danger block', onclick: async () => { close(); await signOut(); } }, icon('logout', 18), 'Abmelden')]);
 }
+
+// ---------- Schneller Start: sofort mit gespeicherten Daten ----------
+(function fastStart(){
+  try {
+    const uid = localStorage.getItem('wz-last-uid'); if (!uid || state.ready) return;
+    state.user = { id: uid };
+    if (loadCache() && state.profiles.find(p => p.id === uid)){ state.ready = true; window.__fast = true; render(); }
+    else state.user = null;
+  } catch (e) { state.user = null; }
+})();
 </script>
 </body>
 </html>

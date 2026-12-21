@@ -1,5 +1,5 @@
 // Unser Zuhause – Service Worker: Push + Offline
-const CACHE = 'wz-v6';
+const CACHE = 'wz-v7';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './badge.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 
@@ -18,16 +18,20 @@ self.addEventListener('fetch', e => {
   const cdn = url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fastly.jsdelivr.net';
   if (!same && !cdn) return;
   if (same){
-    // Netzwerk zuerst (immer aktuell), offline aus dem Speicher
+    // Netzwerk zuerst (immer aktuell). Seitenaufruf: antwortet das Netz nicht in 1,5 s, sofort aus dem Speicher
+    const nav = req.mode === 'navigate', check = url.search.includes('check=');
+    const net = fetch(req, { cache: 'no-cache' }).then(async res => {
+      if (res.ok && !check){ const copy = res.clone(); const c = await caches.open(CACHE); await c.put(nav ? './' : req, copy); }
+      return res;
+    });
+    e.waitUntil(net.catch(() => {}));
     e.respondWith((async () => {
+      const cached = async () => check ? null : (await caches.match(req, { ignoreSearch: true })) || (nav ? await caches.match('./') : null);
       try {
-        const res = await fetch(req, { cache: 'no-cache' });
-        if (res.ok && !url.search.includes('check=')){ const c = await caches.open(CACHE); c.put(req.mode === 'navigate' ? './' : req, res.clone()); }
-        return res;
-      } catch (err) {
-        const hit = await caches.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await caches.match('./') : null);
-        return hit || Response.error();
-      }
+        if (!nav) return await net;
+        const first = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 1500))]);
+        return first || (await caches.match('./')) || await net;
+      } catch (err) { return (await cached()) || Response.error(); }
     })());
   } else {
     // Bibliotheken: Speicher zuerst

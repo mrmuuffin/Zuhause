@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://hidesgmyqjgroqzxlmti.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#fbf6ef;--card:#fff;--ink:#2b2420;--muted:#8a7d73;--line:#ece2d6;--accent:#e85d3f;--accent-ink:#fff;
@@ -550,7 +551,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.4.5';
+const APP_VERSION = '1.4.6';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -629,7 +630,12 @@ const ICONS = {
   'wifi-off': '<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.5"/><path d="M2 8.82a15 15 0 0 1 4.18-2.65"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/>',
   refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
 };
+const _icons = {};
 function icon(name, size = 20, cls = ''){
+  const k = name + '|' + size + '|' + cls;
+  return (_icons[k] || (_icons[k] = makeIcon(name, size, cls))).cloneNode(true);
+}
+function makeIcon(name, size, cls){
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   el.setAttribute('viewBox', '0 0 24 24'); el.setAttribute('width', size); el.setAttribute('height', size);
   el.setAttribute('class', 'ico ' + cls); el.setAttribute('aria-hidden', 'true');
@@ -941,8 +947,11 @@ const uiMode = () => { try { const v = JSON.parse(localStorage.getItem('wz-ui'))
 const paperPalette = dark => dark
   ? { bg: '#1d1813', card: '#28211a', ink: '#f2e8d8', muted: '#a8977f', line: '#3d3328', rule: '#302820', dot: '#2b241c' }
   : { bg: '#f8f3e7', card: '#fffdf7', ink: '#3b3127', muted: '#8d7f6c', line: '#e6dcc8', rule: '#f0e7d6', dot: '#e7ddc9' };
+let _themeSig = '';
 function applyTheme(){
   const p = myProfile();
+  const sig = JSON.stringify([p.mode, p.accent, p.bg, p.font, p.shape, p.theme, p.deco, p.deco_opts, p.birthday, uiMode(), darkMQ.matches, state.ready, todayStr(), state.profiles.map(x => [x.birthday, x.anniversary]), state.pets.map(x => x.birthday)]);
+  if (sig === _themeSig) return; _themeSig = sig;
   const pick = (k, d) => p[k] || themeCache[k] || d;
   const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
   const root = document.documentElement;
@@ -963,7 +972,7 @@ function applyTheme(){
   root.style.setProperty('--zoom', (FONTS.find(f => f[0] === font) || FONTS[1])[2]);
   root.style.setProperty('--rk', (SHAPES.find(f => f[0] === shape) || SHAPES[1])[2]);
   document.body.className = document.body.className.replace(/\bbg-\w+/g, '').trim() + (bg !== 'plain' ? ' bg-' + bg : '');
-  document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#1c1917' : '#fbf6ef');
+  document.querySelector('meta[name=theme-color]').content = pal.bg || (dark ? '#1c1917' : '#fbf6ef');
   const dd = activeDeco();
   const dk = dd ? dd.k + (dark ? 'd' : 'l') : '';
   if (dk !== decoKey){
@@ -1048,7 +1057,15 @@ function bestMatch(list, keysOf, text, min = 1, modOf = () => false, capOf = () 
   }));
   return best;
 }
+const _catMemo = new Map();
 function categoryOf(name, extra){
+  pantryCats(); // leert den Merker, wenn sich eigene Kategorien geändert haben
+  const key = name + '\u0001' + (extra || '');
+  let c = _catMemo.get(key);
+  if (c === undefined){ if (_catMemo.size > 3000) _catMemo.clear(); _catMemo.set(key, c = detectCategory(name, extra)); }
+  return c;
+}
+function detectCategory(name, extra){
   const pc = pantryCats(), hidden = new Set(pc.filter(c => c.hidden).map(c => c.id));
   const kwc = pc.filter(c => !c.hidden && Array.isArray(c.kw) && c.kw.length);
   if (kwc.length){ const m = bestMatch(kwc, x => x.kw, name); if (m) return m.id; }
@@ -1253,15 +1270,15 @@ function loadCache(){
 }
 async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
-  let failed = false, net = false;
+  let failed = false, net = false, changed = false;
   res.forEach((r, i) => {
     if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings', 'devices', 'savings'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
-    else state[KEY[tables[i]]] = r.data || [];
+    else { const k = KEY[tables[i]], d = r.data || []; if (JSON.stringify(state[k]) !== JSON.stringify(d)){ state[k] = d; changed = true; } }
   });
   state.offline = net;
   if (!net) state.lastSync = Date.now();
-  if (!failed) saveCache();
-  if (state.ready) render();
+  if (changed && !failed) saveCache();
+  if (state.ready && (changed || failed || _drawnSig !== uiSig())) render();
 }
 window.addEventListener('online', () => { if (state.ready) loadAll(); });
 window.addEventListener('offline', () => { state.offline = true; if (state.ready) render(); });
@@ -1319,15 +1336,27 @@ const menuOf = o => state.menu.find(x => x.id === o.menu_item_id);
 const dishEmoji = o => { const m = menuOf(o); return m && m.emoji ? m.emoji : '🍽️'; };
 
 // ---------- Bewertungen ----------
-const ratingsOf = o => state.ratings.filter(r => r.order_id === o.id);
-const myRating = o => state.ratings.find(r => r.order_id === o.id && r.user_id === me());
+let _rSrc = null, _rLen = -1, _rIdx = new Map(), _oSrc = null, _oLen = -1, _oIdx = new Map();
+const NO_RATINGS = Object.freeze([]);
+const ratingsOf = o => {
+  if (_rSrc !== state.ratings || _rLen !== state.ratings.length){
+    _rSrc = state.ratings; _rLen = _rSrc.length; _rIdx = new Map();
+    _rSrc.forEach(r => { const a = _rIdx.get(r.order_id); a ? a.push(r) : _rIdx.set(r.order_id, [r]); });
+  }
+  return _rIdx.get(o.id) || NO_RATINGS;
+};
+const orderById = id => {
+  if (_oSrc !== state.orders || _oLen !== state.orders.length){ _oSrc = state.orders; _oLen = _oSrc.length; _oIdx = new Map(_oSrc.map(o => [o.id, o])); }
+  return _oIdx.get(id);
+};
+const myRating = o => ratingsOf(o).find(r => r.user_id === me());
 const revealed = o => { const rs = ratingsOf(o); return state.profiles.length > 0 && state.profiles.every(p => rs.some(r => r.user_id === p.id)); };
 const avgOf = rs => rs.length ? rs.reduce((a, r) => a + r.stars, 0) / rs.length : null;
 const fmtAvg = v => v.toFixed(1).replace('.', ',');
 const starsEl = (n, size = 14) => h('span', { class: 'stars' }, [1, 2, 3, 4, 5].map(i => icon('star', size, i <= n ? 'on' : '')));
 const avgEl = v => h('span', { class: 'avg' }, icon('star', 13), fmtAvg(v));
 function dishAvg(m){
-  const rs = state.ratings.filter(r => { const o = state.orders.find(x => x.id === r.order_id); return o && o.menu_item_id === m.id && revealed(o); });
+  const rs = state.ratings.filter(r => { const o = orderById(r.order_id); return o && o.menu_item_id === m.id && revealed(o); });
   return avgOf(rs);
 }
 
@@ -1345,13 +1374,15 @@ function subscribe(){
     })
     .subscribe();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready){ loadAll(); refreshPush(); checkUpdate(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.ready){ if (Date.now() - (state.lastSync || 0) > 8000 || outbox().length) loadAll(); refreshPush(); if (Date.now() - lastUpd > 3 * 60000) checkUpdate(); } });
+let lastUpd = 0;
 async function checkUpdate(){
+  lastUpd = Date.now();
   try {
-    const r = await fetch('./index.html?check=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('./version.json?check=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
-    const m = (await r.text()).match(/APP_VERSION = '([^']+)'/);
-    if (m && m[1] !== APP_VERSION && state.updateReady !== m[1]){ state.updateReady = m[1]; if (state.ready) render(); }
+    const v = (await r.json()).version;
+    if (v && v !== APP_VERSION && state.updateReady !== v){ state.updateReady = v; if (state.ready) render(); }
   } catch (e) {}
 }
 setInterval(() => { if (!document.hidden) checkUpdate(); }, 20 * 60 * 1000);
@@ -1533,7 +1564,10 @@ function renderNameSetup(){
 }
 
 // ---------- Hauptansicht ----------
+const uiSig = () => [state.offline, outbox().length, todayStr(), state.updateReady, !!state.sel].join('|');
+let _drawnSig = '', badgeTimer;
 function render(){
+  _drawnSig = uiSig();
   applyTheme();
   const ae = document.activeElement;
   const keep = ae && ae.id && app.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
@@ -1564,13 +1598,13 @@ function render(){
     h('nav', {}, TABS.map(x => h('button', { class: x.k === state.tab ? 'on' : '', onclick: () => setTab(x.k) },
       h('span', { class: 'i' }, icon(x.i, 21)), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
   );
-  window.scrollTo(0, scroll);
+  if (scroll) window.scrollTo(0, scroll);
   if (keep){ const el = document.getElementById(keep.id); if (el){ el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} } }
   try {
     const n = badges.essen + badges.aufgaben;
     if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   } catch (e) {}
-  checkBadges();
+  clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 500);
 }
 
 // ---------- Heute ----------
@@ -2053,12 +2087,12 @@ function viewStats(){
   const month = todayStr().slice(0, 7);
   const lm = (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return ymd(d).slice(0, 7); })();
   const thisMonth = done.filter(o => localDay(o.finished_at || o.created_at).slice(0, 7) === month).length;
-  const revR = state.ratings.filter(r => { const o = state.orders.find(x => x.id === r.order_id); return o && revealed(o); });
+  const revR = state.ratings.filter(r => { const o = orderById(r.order_id); return o && revealed(o); });
   const avgAll = avgOf(revR);
   const counts = {}; done.forEach(o => { counts[o.dish] = (counts[o.dish] || 0) + 1; });
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const maxTop = top.length ? top[0][1] : 1;
-  const byDish = {}; revR.forEach(r => { const o = state.orders.find(x => x.id === r.order_id); (byDish[o.dish] = byDish[o.dish] || []).push(r.stars); });
+  const byDish = {}; revR.forEach(r => { const o = orderById(r.order_id); (byDish[o.dish] = byDish[o.dish] || []).push(r.stars); });
   const best = Object.entries(byDish).map(([d, a]) => [d, a.reduce((x, y) => x + y, 0) / a.length, a.length]).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 5);
   const waste = state.plog.filter(l => l.action === 'weggeworfen');
   const wThis = waste.filter(l => localDay(l.created_at).slice(0, 7) === month).length;
@@ -2142,7 +2176,7 @@ function achievements(){
   const done = state.orders.filter(o => o.status === 'fertig');
   const myR = state.ratings.filter(r => r.user_id === mine);
   const quick = myOrders.filter(o => o.wish_date && dayDiff(o.wish_date) - dayDiff(localDay(o.created_at)) <= 1).length;
-  const prompt = myR.filter(r => { const o = state.orders.find(x => x.id === r.order_id); return o && o.finished_at && r.created_at && localDay(r.created_at) === localDay(o.finished_at); }).length;
+  const prompt = myR.filter(r => { const o = orderById(r.order_id); return o && o.finished_at && r.created_at && localDay(r.created_at) === localDay(o.finished_at); }).length;
   const match = state.orders.filter(o => { const rs = ratingsOf(o); return revealed(o) && rs.length > 1 && rs.every(r => r.stars === 5); }).length;
   const days = [...new Set(state.orders.filter(o => o.wish_date && o.status !== 'abgelehnt').map(o => o.wish_date))].sort();
   let streak = 0, cur = 0, prev = null;
@@ -2258,7 +2292,7 @@ function weekCard(){
   const since = Date.now() - 7 * 864e5;
   const t = iso => iso && new Date(iso).getTime() >= since;
   const food = state.orders.filter(o => o.status === 'fertig' && t(o.finished_at));
-  const rs = state.ratings.filter(r => food.some(o => o.id === r.order_id && revealed(o)));
+  const rs = food.filter(revealed).flatMap(ratingsOf);
   const from7 = ymd(addDays(today0(), -6));
   const tasks = state.profiles.reduce((n, p) => n + Object.entries(actDays(p.id, 'task_done')).reduce((a, [d, v]) => a + (d >= from7 ? v : 0), 0), 0);
   const waste = state.plog.filter(l => l.action === 'weggeworfen' && t(l.created_at)).length;
@@ -2312,7 +2346,7 @@ function monthData(off){
   const cnt = {}; food.forEach(o => { cnt[o.dish] = (cnt[o.dish] || 0) + 1; });
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
   const rated = food.filter(revealed).map(o => [o.dish, avgOf(ratingsOf(o))]).sort((a, b) => b[1] - a[1]);
-  const rs = state.ratings.filter(r => food.some(o => o.id === r.order_id && revealed(o)));
+  const rs = food.filter(revealed).flatMap(ratingsOf);
   const people = state.profiles.map(p => ({ p, wishes: state.orders.filter(o => o.created_by === p.id && inM(o.created_at)).length,
     cooked: food.filter(o => o.cooked_by === p.id).length, tasks: Object.entries(actDays(p.id, 'task_done')).reduce((n, [d, v]) => n + (inM(d + 'T12:00:00') ? v : 0), 0) }));
   const waste = state.plog.filter(l => l.action === 'weggeworfen' && inM(l.created_at)).length;
@@ -2730,7 +2764,13 @@ function contractsDueCard(){
 // ---------- Vorrat: für wen ----------
 const WHO = () => [['menschen', state.profiles.map(p => p.name).join(' & ') || 'Wir', '👫'], ['kaninchen', 'Kaninchen', '🐰'], ['katzen', 'Katzen', '🐱']];
 const forWhom = p => Array.isArray(p.for_whom) && p.for_whom.length ? p.for_whom : ['menschen'];
+const _petMemo = new Map();
 function petFor(name, extra){
+  const key = name + '\u0001' + (extra || '');
+  if (!_petMemo.has(key)){ if (_petMemo.size > 3000) _petMemo.clear(); _petMemo.set(key, detectPet(name, extra)); }
+  return _petMemo.get(key);
+}
+function detectPet(name, extra){
   const t = kwText(name) + kwText(extra);
   if (['katzenfutter', 'katze', 'nassfutter', 'trockenfutter', 'katzenstreu', 'whiskas', ' felix ', 'sheba', 'kitekat', 'catsan', 'katzengras', 'katzenmilch', 'häppchen', 'katzennahrung', 'animonda', 'miamor', 'gourmet gold', 'perfect fit', 'cat food', 'knusperkissen', 'schleckies', 'dreamies', 'katzensnack', 'katzensticks', 'dental snack'].some(k => t.includes(k))) return ['katzen'];
   if (['kaninchen', ' heu ', 'heu ', ' stroh ', 'nager', 'einstreu', 'knabber', 'kleintier'].some(k => t.includes(k))) return ['kaninchen'];
@@ -2958,7 +2998,7 @@ function cookIdeasSheet(){
 function rankingCard(){
   const rows = state.menu.map(m => {
     const os = state.orders.filter(o => o.status === 'fertig' && (o.menu_item_id === m.id || norm(o.dish) === norm(m.name)));
-    const rs = state.ratings.filter(r => os.some(o => o.id === r.order_id && revealed(o)));
+    const rs = os.filter(revealed).flatMap(ratingsOf);
     const avg = rs.length ? rs.reduce((a, r) => a + r.stars, 0) / rs.length : null;
     return { m, n: os.length, avg, score: (avg != null ? avg : 3) * 2 + Math.min(os.length, 12) * 0.5 };
   }).filter(x => x.n > 0).sort((a, b) => b.score - a.score).slice(0, 10);
@@ -3479,6 +3519,11 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.sca
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.4.6', 'Schneller', [
+    'Vorrat, Essen und Heute öffnen deutlich schneller, auch bei vielen Einträgen',
+    'Kein unnötiges Neuzeichnen mehr nach jedem Antippen',
+    'Bei schlechtem Empfang startet die App sofort mit dem gespeicherten Stand',
+    'Weniger Datenverbrauch bei der Suche nach neuen Versionen']],
   ['1.4.5', 'Große Fehlersuche', [
     'Sicherheit: Nur noch ihr zwei könnt auf eure Daten zugreifen',
     'Bewertungen laden wieder richtig',
@@ -3640,7 +3685,12 @@ const OLD_CATS = { 'Milchprodukte & Eier': 'Milch, Käse & Eier', 'Milch & Milch
   'Wasser & Softdrinks': 'Getränke', 'Säfte': 'Getränke', 'Kaffee & Tee': 'Getränke', 'Alkohol': 'Getränke',
   'Katzenbedarf': 'Katzen', 'Kaninchenbedarf': 'Kaninchen', 'Streu & Tierzubehör': null, 'Tierbedarf': null,
   'Drogerie & Haushalt': 'Haushalt & Drogerie', 'Haushalt & Putzen': 'Haushalt & Drogerie', 'Körperpflege': 'Haushalt & Drogerie', 'Hausapotheke': 'Haushalt & Drogerie' };
+let _pcats = null, _pcSrc = null;
 function pantryCats(){
+  if (_pcats && _pcSrc === state.cfgRows) return _pcats;
+  _pcSrc = state.cfgRows; _catMemo.clear(); return (_pcats = buildPantryCats());
+}
+function buildPantryCats(){
   const base = CATEGORIES.map(c => ({ id: c[0], name: c[0], emoji: CAT_EMOJI[c[0]] || '📦', loc: c[1], kw: [] })).concat([{ id: 'Sonstiges', name: 'Sonstiges', emoji: '📦', loc: null, kw: [] }]);
   const saved = cfg('pantry_cats', []), out = [], seen = new Set();
   (Array.isArray(saved) ? saved : []).forEach(s => { if (!s || !s.id || seen.has(s.id)) return; const b = base.find(x => x.id === s.id);
@@ -3687,7 +3737,7 @@ function catsManager(tab = 'vorrat'){
   const draw = () => {
     let body;
     if (tab === 'vorrat'){
-      const list = pantryCats();
+      const list = pantryCats().map(c => Object.assign({}, c));
       const save = l => setCfg('pantry_cats', l.map(c => { const o = { id: c.id, name: c.name, emoji: c.emoji, loc: c.loc || null }; if (c.hidden) o.hidden = true; if (c.kw && c.kw.length) o.kw = c.kw; return o; })).then(draw);
       body = [h('p', { class: 'hint' }, 'Reihenfolge = Reihenfolge im Vorrat. Antippen zum Umbenennen, Emoji ändern oder eigene Stichwörter für die Erkennung.'),
         ...list.map((c, i) => row(c.emoji, c.name + (c.hidden ? ' (ausgeblendet)' : ''), [c.loc ? '📍 ' + c.loc : null, c.kw && c.kw.length ? '🔎 ' + c.kw.join(', ') : null, c.builtin ? null : 'eigene'].filter(Boolean).join(' · '),

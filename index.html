@@ -542,6 +542,10 @@ main.slide-r{animation:slider .22s ease-out}
 :root[data-ui=papier] .shopcat{font-family:var(--serif);font-style:italic;font-size:13.5px;font-weight:600}
 :root[data-ui=papier] .shophead b{font-family:var(--serif);font-size:18px}
 :root[data-ui=papier] .scheck{border-style:dashed}
+.sheet .note{display:flex;gap:8px;align-items:flex-start}
+.bonrow{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.bonrow:first-child{border-top:0}.bonrow b{white-space:nowrap}.bonrow .grow{min-width:0;overflow-wrap:anywhere}
+.bonrow.off{opacity:.55}.bonrow.off .grow{text-decoration:line-through}.bonrow .check:disabled{opacity:.25}
 </style>
 </head>
 <body>
@@ -551,7 +555,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.4.6';
+const APP_VERSION = '1.5';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -1191,7 +1195,7 @@ const fmtQty = p => p.qty == null ? '' : String(Number(p.qty)).replace('.', ',')
 // ---------- Zustand ----------
 const state = { user: null, ready: false, tab: HOME, essenView: 'wuensche', taskFilter: 'alle', showDone: false, weekOffset: 0,
   pantryQuery: '', loc: 'alle', pushState: null, bannerHidden: false,
-  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], devices: [], savings: [], pending: 0, trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], devices: [], savings: [], prices: [], pending: 0, trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
 const TABS = [
   { k: 'heute',    l: 'Heute',    i: 'sun',          t: 'Heute' },
   { k: 'essen',    l: 'Essen',    i: 'utensils',     t: 'Essen' },
@@ -1249,9 +1253,10 @@ const LOAD = {
   trash:      () => sb.from('trash').select('*').order('created_at', { ascending: false }).limit(300),
   app_settings: () => sb.from('app_settings').select('*'),
   devices:    () => sb.from('devices').select('*').order('created_at'),
-  savings:    () => sb.from('savings').select('*').order('created_at')
+  savings:    () => sb.from('savings').select('*').order('created_at'),
+  prices:     () => allRows(() => sb.from('prices').select('*').order('day', { ascending: false }))
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows', devices: 'devices', savings: 'savings' };
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows', devices: 'devices', savings: 'savings', prices: 'prices' };
 const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
 const cacheKey = () => 'wz-data-' + me();
 let saveTimer;
@@ -1272,7 +1277,7 @@ async function reload(...tables){
   const res = await Promise.all(tables.map(t => LOAD[t]().then(r => r, e => ({ error: e }))));
   let failed = false, net = false, changed = false;
   res.forEach((r, i) => {
-    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings', 'devices', 'savings'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
+    if (r.error){ failed = true; if (isNetErr(r.error)) net = true; else if (!['trash', 'app_settings', 'devices', 'savings', 'prices'].includes(tables[i])) toast('Fehler beim Laden: ' + r.error.message); }
     else { const k = KEY[tables[i]], d = r.data || []; if (JSON.stringify(state[k]) !== JSON.stringify(d)){ state[k] = d; changed = true; } }
   });
   state.offline = net;
@@ -2617,7 +2622,7 @@ function viewMoney(){
     if (await run(sb.from('expenses').insert(row))){ reload('expenses');
       toast('Ausgeglichen – ihr seid quitt 🎉', id ? async () => { if (await run(sb.from('expenses').delete().eq('id', id))) reload('expenses'); } : null); }
   };
-  return h('div', {}, goalsCard(),
+  return h('div', {}, h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: receiptStart }, '🧾 Bon scannen'), h('button', { class: 'btn', onclick: pricesSheet }, icon('tag', 17), 'Preise')), goalsCard(),
     other ? h('div', { class: 'card balance' + (Math.abs(bal) < 0.01 ? ' even' : '') },
       h('div', { class: 'meta', style: 'justify-content:center' }, 'Kontostand zwischen euch',
         h('button', { class: 'link', style: 'font-size:12.5px', onclick: splitSheet }, icon('users', 13), splitCfg().pct + '/' + (100 - splitCfg().pct))),
@@ -2664,10 +2669,15 @@ function expenseSheet(existing = null, pre = {}){
     h('div', { class: 'chips scroll' }, recE.map(x => h('button', { type: 'button', class: 'chip', onclick: () => {
       title.value = x.title; if (x.category) cat.set(x.category); if (!amount.value) amount.value = Number(x.amount).toFixed(2).replace('.', ','); amount.focus(); amount.select && amount.select(); } },
       icon(expIcon(x.category), 13), x.title)))) : null;
-  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [recentE, field('Betrag', amount), field('Wofür?', withMic(title)), field('Kategorie', cat),
+  const bon = existing ? state.prices.filter(x => x.expense_id === existing.id) : [];
+  const bonBox = bon.length ? h('details', { class: 'help', style: 'margin:12px 0' }, h('summary', {}, icon('list', 17), h('span', { class: 'grow' }, bon.length + ' Artikel vom Bon'), icon('chev-right', 16, 'chev')),
+    h('div', { style: 'padding:0 14px 10px' }, bon.map(x => h('div', { class: 'mline' }, h('span', { class: 'grow' }, x.name), h('span', { class: 'meta', style: 'margin:0' }, x.unit === 'kg' ? fmtNum(x.qty) + ' kg' : Number(x.qty) > 1 ? fmtNum(x.qty) + ' ×' : ''), h('b', {}, priceTxt(x)))))) : null;
+  const scanE = !existing && !e.title ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); setTimeout(receiptStart, 200); } }, '🧾 Kassenbon scannen statt eintippen') : null;
+  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [scanE, bonBox, recentE, field('Betrag', amount), field('Wofür?', withMic(title)), field('Kategorie', cat),
     field('Wer hat bezahlt?', payer), field('Datum', day),
     h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch teilen (' + splitCfg().pct + '/' + (100 - splitCfg().pct) + ')'), split)), save, del]);
   if (!existing) setTimeout(() => amount.focus(), 250);
+
 }
 
 // ---------- Verträge & Fristen ----------
@@ -2846,6 +2856,8 @@ const HELP = [
     ['Geburtstag', 'Am Geburtstag eines Tieres feiert die App mit Deko und Push-Nachricht.'],
     ['Tier-Aufgaben', 'Unter den Tieren stehen alle offenen Aufgaben für sie.']]],
   ['wallet', 'Zuhause → Finanzen', [
+    ['Kassenbon scannen 🧾', 'Oben in Finanzen oder im Vorrat auf „Bon“ tippen und den Kassenbon fotografieren (lange Bons in mehreren Bildern, von oben nach unten). Die App liest Laden, Datum, Summe und Artikel. Du prüfst die Liste, dann wird die Ausgabe eingetragen, der Vorrat aufgefüllt und jeder Preis gemerkt. Haken = kommt in den Vorrat, Antippen = Name, Preis oder Zuordnung ändern. Zuordnungen merkt sich die App. Das Foto bleibt auf dem Handy.'],
+    ['Preise', 'Zeigt zu jedem Produkt den letzten Preis, den günstigsten Laden und ob es teurer geworden ist. Preise kommen vom Kassenbon oder du trägst sie im Vorrats-Eintrag ein. Der Einkaufszettel schätzt damit, was der Einkauf ungefähr kostet.'],
     ['Haushaltsbuch', 'Ausgaben mit Betrag, Titel (auch per 🎤), Kategorie, wer bezahlt hat und Datum. Pro Monat Summe und Aufteilung nach Kategorien. Häufige Ausgaben erscheinen als Vorschlag.'],
     ['Wer schuldet wem', 'Geteilte Ausgaben werden nach eurer Aufteilung verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt es auf null.'],
     ['Aufteilung', 'Neben „Kontostand“ auf 50/50 tippen, um z. B. 60/40 einzustellen. Gilt für neue Ausgaben.'],
@@ -3141,7 +3153,7 @@ function setupTabSwipe(){
 
 // ---------- Backup wiederherstellen & CSV ----------
 const RESTORE_TABLES = [['menu_items', 'Gerichte'], ['orders', 'Wünsche'], ['ratings', 'Bewertungen'], ['tasks', 'Aufgaben'], ['pantry', 'Vorrat'], ['pantry_log', 'Vorrat-Verlauf'],
-  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['activity', 'Eigene Punkte'], ['app_settings', 'Einstellungen']];
+  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['prices', 'Preise'], ['activity', 'Eigene Punkte'], ['app_settings', 'Einstellungen']];
 function restoreSheet(){
   const file = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
   const box = h('div', {}, h('p', { class: 'hint' }, 'Wähle eine Backup-Datei (unser-zuhause-backup-….json). Danach siehst du, was drin ist.'),
@@ -3517,8 +3529,363 @@ setInterval(() => { if (outbox().length && navigator.onLine) flushOutbox(); }, 2
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
 
+// ---------- Kassenbon: Text → Artikel ----------
+const STORES = [['Aldi', /\baldi\b/i], ['Lidl', /\b[l1i]id[l1i]\b/i], ['Rewe', /\brewe\b/i], ['Edeka', /\bedeka\b|\be ?center\b/i], ['Kaufland', /kaufland/i], ['Penny', /\bpenny\b/i], ['Netto', /netto[ -]*(marken|discount)|^\W*netto\W*$/im],
+  ['dm', /\bdm[ -]*(drogerie|markt)|^\W*dm\W*$/im], ['Rossmann', /rossmann/i], ['Budni', /\bbudni/i], ['Fressnapf', /fressnapf/i], ['Futterhaus', /futterhaus/i], ['ZooRoyal', /zoo ?royal/i], ['Famila', /\bfamila\b/i], ['Globus', /\bglobus\b/i],
+  ['Norma', /\bnorma\b/i], ['Marktkauf', /marktkauf/i], ['tegut', /\btegut/i], ['Müller', /\bm[uü]ller\b.*(drog|handels)/i], ['Alnatura', /alnatura/i], ['Denns', /\bdenns?\b/i], ['Ikea', /\bikea\b/i], ['Action', /\baction\b/i]];
+const STORE_CAT = { Fressnapf: 'Tiere', Futterhaus: 'Tiere', ZooRoyal: 'Tiere', dm: 'Haushalt', Rossmann: 'Haushalt', Budni: 'Haushalt', 'Müller': 'Haushalt', Ikea: 'Wohnen', Action: 'Haushalt' };
+const bonNum = (a, b) => Number(String(a).replace(/[oO]/g, '0').replace(/[lI|]/g, '1') + '.' + String(b).replace(/[oO]/g, '0').replace(/[lI|]/g, '1'));
+const r2 = v => Math.round(v * 100) / 100;
+// Betrag am Zeilenende, danach höchstens Währung und Steuerkennzeichen (A, B, AW, 1, *)
+const PRICE_END = /(?:^|\s|(?<=[^\d.,]))([-–—]\s?)?([\dOo]{1,4})\s?[.,]\s?([\dOoIl|]{2})(\s?[-–—])?(?:\s*(?:€|EUR))?(?:\s+[A-Z0-9*#&€]{1,2}){0,2}\W*$/;
+const BON_TOTAL = /^\W*(su[mnr]{1,3}[ae]\b|gesamt|zu\s*zahlen|total\b|endbetrag|zahlbetrag|betrag\b|a payer)/i;
+const BON_SUB = /zwischen\s*su|^\W*(posten|artikel)\s*:?\s*\d/i;
+const BON_SKIP = /\b(mwst|ust|steuer|steuernr|gegeben|r[uü]ckgeld|girocard|ec-?cash|visa|mastercard|kreditkarte|kartenzahlung|bezahlt|telefon|tel|www|uhr|bonnr|bon-?nr|beleg|kassierer|bedien|payback|punkte|ust-?id|terminal|trace|tse|signatur|preisvorteil|gespart)\b|^\W*(eur|preis)\W*$|^\W*bar\b/i;
+const DEPOSIT = /\bpfand|leergut|einweg|mehrweg\b/i;
+const DISCOUNT = /rabatt|nachlass|coupon|aktion\b|reduz|lidl plus|gutschein|preisnachl|ersparnis|\d+\s?%/i;
+function bonName(raw){
+  let t = ' ' + String(raw).replace(/[_|~"“”„'`*=<>{}\[\]\\]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  t = t.replace(/^\s*\d{4,}\s+/, ' ').replace(/\s\d+\s?[xX]\s?\d*([.,]\d+)?\s?(kg|g|ml|cl|l)\b\.?/gi, ' ').replace(/\s?\d+([.,]\d+)?\s?(kg|g|gr|ml|cl|l|ltr|st|stk|er)\b\.?/gi, ' ').replace(/\s\d+([.,]\d+)?\s?%/g, ' ');
+  t = t.replace(/([a-zäöüß])\.(?=[a-zäöü])/gi, '$1. ').replace(/\s+/g, ' ').replace(/^[\s.,:;\-+\/]+|[\s,:;\-+\/]+$/g, '');
+  if (t === t.toUpperCase()) t = t.toLowerCase();
+  t = t.replace(/kaese/gi, 'käse').replace(/haehn/gi, 'hähn').replace(/broet/gi, 'bröt').replace(/gemuese/gi, 'gemüse').replace(/moehr/gi, 'möhr').replace(/wuerst/gi, 'würst').replace(/gefluegel/gi, 'geflügel').replace(/kuech/gi, 'küch').replace(/nuess/gi, 'nüss').replace(/muesli/gi, 'müsli').replace(/spuel/gi, 'spül').replace(/huehn/gi, 'hühn');
+  return t.replace(/(^|[\s\-\/(])([a-zäöü])/g, (m, a, b) => a + b.toUpperCase()).slice(0, 60);
+}
+function parseReceipt(text, today){
+  const lines = String(text || '').split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim().replace(/^\W*(\d{1,2})\s*[%*«»]\s*(\d{1,3}[.,]\d{2})\W*$/, '$1 x $2')).filter(l => l.length > 1);
+  const headTxt = lines.slice(0, 10).join('\n');
+  const st = STORES.find(s => s[1].test(headTxt)) || STORES.find(s => s[1].test(lines.join('\n')));
+  const items = []; let total = null, pend = null;
+  for (const line of lines){
+    const pm = line.match(PRICE_END);
+    if (BON_SUB.test(line)) continue;
+    if (BON_TOTAL.test(line)){ if (pm){ total = bonNum(pm[2], pm[3]); if (items.length) break; } continue; }
+    if (BON_SKIP.test(line) && !/pfand/i.test(line)){ continue; }
+    // Gewicht: 0,532 kg x 1,99 EUR/kg
+    const wm = line.match(/(\d+)\s?[.,]\s?(\d{3})\s*kg\b.*?(\d+)\s?[.,]\s?(\d{2})\s*(?:€|eur)?(?:\s*\/\s*kg)?/i);
+    // Anzahl: 2 x 0,99 · 2 Stk x 0,99 · 0,99 x 2
+    const q1 = !wm && line.match(/(?:^|\s)(\d{1,3})\s*(?:st[kc]?\.?|stück)?\s*[x×*X]\s*(?:€|eur)?\s*(\d{1,4})\s?[.,]\s?(\d{2})(?!\d)/i);
+    const q2 = !wm && !q1 && line.match(/(\d{1,4})\s?[.,]\s?(\d{2})\s*(?:€|eur)?\s*[x×*X]\s*(\d{1,3})(?![.,]?\d)/i);
+    const mult = wm ? { kg: Number(wm[1] + '.' + wm[2]), unit: Number(wm[3] + '.' + wm[4]) } : q1 ? { n: +q1[1], unit: Number(q1[2] + '.' + q1[3]) } : q2 ? { n: +q2[3], unit: Number(q2[1] + '.' + q2[2]) } : null;
+    let rest = line, price = null;
+    const multTxt = (wm || q1 || q2 || [''])[0];
+    if (mult){ rest = line.replace(multTxt, ' ').replace(/\s+/g, ' ').trim(); const p2 = rest.match(PRICE_END); price = p2 ? bonNum(p2[2], p2[3]) : null; if (p2) rest = rest.slice(0, p2.index); }
+    else if (pm){ price = bonNum(pm[2], pm[3]); if (pm[1] || pm[4]) price = -price; rest = line.slice(0, pm.index + (/\s/.test(line[pm.index]) ? 0 : 0)); }
+    else continue;
+    const letters = (rest.replace(/\b(stk|eur|kg|st|x|handeingabe)\b/gi, '').match(/[a-zäöüß]/gi) || []).length;
+    if (mult && letters < 3){
+      const sum = mult.kg ? mult.kg * mult.unit : mult.n * mult.unit, prev = items[items.length - 1];
+      if (prev && !prev.mult && Math.abs(prev.price - sum) < 0.02) setMult(prev, mult); else pend = { mult, sum };
+      continue;
+    }
+    if (price === null || letters < 2 || price > 2000) continue;
+    const isDep = DEPOSIT.test(rest);
+    if (price < 0 && !isDep){ const prev = [...items].reverse().find(x => !x.deposit); if (prev){ prev.discount = r2((prev.discount || 0) - price); prev.price = r2(prev.price + price); prev.unitPrice = r2(prev.price / (prev.kg || prev.qty)); } continue; }
+    if (DISCOUNT.test(rest) && price === 0) continue;
+    const it = { raw: rest.replace(/\s+/g, ' ').trim(), name: bonName(rest), price, qty: 1, kg: null, unitPrice: price, deposit: isDep };
+    if (!it.name || it.name.length < 2) continue;
+    if (mult) setMult(it, mult); else if (pend && Math.abs(price - pend.sum) < 0.02) setMult(it, pend.mult);
+    pend = null; items.push(it);
+  }
+  const day = bonDate(text, today);
+  const sum = r2(items.reduce((a, x) => a + x.price, 0));
+  return { store: st ? st[0] : null, day, total, items, sum };
+}
+function setMult(it, m){ it.mult = true; if (m.kg){ it.kg = m.kg; it.unitPrice = m.unit; } else { it.qty = m.n; it.unitPrice = m.unit; } }
+function bonDate(text, today){
+  const max = new Date(today + 'T12:00:00'), min = new Date(max); min.setDate(min.getDate() - 400);
+  for (const m of String(text).matchAll(/(\d{1,2}) ?[.\/-] ?(\d{1,2}) ?[.\/-] ?(20\d{2}|\d{2})(?!\d)/g)){
+    const y = +m[3] < 100 ? 2000 + +m[3] : +m[3], d = new Date(y, m[2] - 1, +m[1], 12);
+    if (d.getMonth() === m[2] - 1 && d <= max && d >= min) return y + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
+  }
+  return null;
+}
+
+// ---------- Kassenbon: Foto aufbereiten und auf dem Handy lesen ----------
+function bonPaper(bg, tw, th){
+  const v = [...bg].sort((a, b) => a - b), n = v.length; let best = 0, thr = 0, sum = v.reduce((a, b) => a + b, 0), sa = 0;
+  for (let i = 0; i < n - 1; i++){ sa += v[i]; const w0 = i + 1, w1 = n - w0, d = sa / w0 - (sum - sa) / w1, q = w0 * w1 * d * d; if (q > best){ best = q; thr = (v[i] + v[i + 1]) / 2; } }
+  const lo = v.filter(x => x <= thr), hi = v.filter(x => x > thr), avg = l => l.reduce((a, b) => a + b, 0) / (l.length || 1);
+  if (!hi.length || !lo.length || avg(hi) / avg(lo) < 1.35 || hi.length < n * 0.08) return { mask: null, box: null }; // Untergrund ist selbst hell
+  const seen = new Int32Array(n), inPaper = i => bg[i] > thr; let id = 0, big = 0, bigN = 0;
+  for (let i = 0; i < n; i++){ if (seen[i] || !inPaper(i)) continue; id++; let c = 0; const st = [i]; seen[i] = id;
+    while (st.length){ const k = st.pop(); c++; const x = k % tw, y = (k / tw) | 0; for (const [a, b] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]){ const j = b * tw + a; if (a >= 0 && b >= 0 && a < tw && b < th && !seen[j] && inPaper(j)){ seen[j] = id; st.push(j); } } }
+    if (c > bigN){ bigN = c; big = id; } }
+  const mask = new Uint8Array(n), box = [tw, th, 0, 0];
+  for (let y = 0; y < th; y++){ let a = -1, b = -1; for (let x = 0; x < tw; x++) if (seen[y * tw + x] === big){ if (a < 0) a = x; b = x; }
+    if (a < 0) continue; for (let x = a; x <= b; x++) mask[y * tw + x] = 1; box[0] = Math.min(box[0], a); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], b); box[3] = Math.max(box[3], y); }
+  return { mask, box };
+}
+async function bonCanvas(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Bild')); i.src = url; });
+    let W = img.naturalWidth, H = img.naturalHeight;
+    const sc = Math.min(W < 900 ? 1.8 : 1, 1700 / W, 5000 / H); W = Math.round(W * sc); H = Math.round(H * sc);
+    const mk = (w, hh) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; return c; };
+    const c = mk(W, H), x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H), px = d.data, g = new Uint8Array(W * H);
+    for (let i = 0, j = 0; i < px.length; i += 4, j++) g[j] = (px[i] * 77 + px[i + 1] * 150 + px[i + 2] * 29) >> 8;
+    // Helligkeit des Papiers je Kachel schätzen (Schatten ausgleichen)
+    const T = Math.max(24, Math.round(W / 32)), tw = Math.ceil(W / T), th = Math.ceil(H / T), bg = new Float32Array(tw * th);
+    for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++){
+      const hist = new Uint16Array(256); let n = 0;
+      for (let yy = ty * T; yy < Math.min(H, (ty + 1) * T); yy += 2) for (let xx = tx * T; xx < Math.min(W, (tx + 1) * T); xx += 2){ hist[g[yy * W + xx]]++; n++; }
+      let k = 255, a = 0; while (k > 0 && (a += hist[k]) < n * 0.25) k--; bg[ty * tw + tx] = Math.max(40, k);
+    }
+    // Papier finden: helle Kacheln vom dunkleren Untergrund trennen, größte zusammenhängende Fläche behalten
+    const paper = bonPaper(bg, tw, th), box = paper.box;
+    const at = (tx, ty) => bg[Math.max(0, Math.min(th - 1, ty)) * tw + Math.max(0, Math.min(tw - 1, tx))];
+    for (let yy = 0; yy < H; yy++){
+      const fy = yy / T - 0.5, y0 = Math.floor(fy), wy = fy - y0;
+      for (let xx = 0; xx < W; xx++){
+        const fx = xx / T - 0.5, x0 = Math.floor(fx), wx = fx - x0;
+        const b = (at(x0, y0) * (1 - wx) + at(x0 + 1, y0) * wx) * (1 - wy) + (at(x0, y0 + 1) * (1 - wx) + at(x0 + 1, y0 + 1) * wx) * wy;
+        const j = yy * W + xx, v = paper.mask && !paper.mask[Math.min(th - 1, Math.floor(yy / T)) * tw + Math.min(tw - 1, Math.floor(xx / T))] ? 255 : Math.max(0, Math.min(255, (g[j] / b - 0.45) * 425)); px[j * 4] = px[j * 4 + 1] = px[j * 4 + 2] = v;
+      }
+    }
+    x.putImageData(d, 0, 0);
+    if (!box) return c;
+    const pad = 24, cx = box[0] * T, cy = box[1] * T, cw = Math.min(W, (box[2] + 1) * T) - cx, ch = Math.min(H, (box[3] + 1) * T) - cy;
+    const out = mk(cw + pad * 2, ch + pad * 2), o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, out.width, out.height);
+    o.drawImage(c, cx, cy, cw, ch, pad, pad, cw, ch); return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+let bonWorker = null, bonProg = null;
+async function bonOcr(canvas){
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  if (!bonWorker){
+    bonWorker = await Tesseract.createWorker('deu', 1, { logger: m => { if (bonProg) bonProg(m); } });
+    await bonWorker.setParameters({ tessedit_pageseg_mode: '4', preserve_interword_spaces: '1', user_defined_dpi: '200' });
+  }
+  const r = await bonWorker.recognize(canvas);
+  return (r && r.data && r.data.text) || '';
+}
+async function bonDone(){ const w = bonWorker; bonWorker = null; bonProg = null; if (w) try { await w.terminate(); } catch (e) {} }
+
+// ---------- Preise ----------
+const DEF_STORES = ['Aldi', 'Lidl', 'Rewe', 'Edeka', 'Kaufland', 'Penny', 'Netto', 'dm', 'Rossmann', 'Fressnapf'];
+const rawKey = s => norm(s).replace(/\s+/g, ' ');
+let _prSrc = null, _prLen = -1, _prIdx = null;
+function priceIndex(){
+  if (_prSrc !== state.prices || _prLen !== state.prices.length){
+    _prSrc = state.prices; _prLen = _prSrc.length; _prIdx = { id: new Map(), nm: new Map(), raw: new Map() };
+    const add = (m, k, v) => { if (!k) return; const a = m.get(k); a ? a.push(v) : m.set(k, [v]); };
+    _prSrc.slice().sort((a, b) => String(b.day).localeCompare(String(a.day)) || String(b.created_at || '').localeCompare(String(a.created_at || '')))
+      .forEach(x => { add(_prIdx.id, x.pantry_id, x); add(_prIdx.nm, norm(x.name), x); add(_prIdx.raw, x.raw && rawKey(x.raw), x); });
+  }
+  return _prIdx;
+}
+// alle Preise eines Produkts, neueste zuerst
+function pricesOf(p){ const ix = priceIndex(); const a = (p.id && ix.id.get(p.id)) || []; return a.length ? a : (ix.nm.get(norm(p.name)) || []).filter(x => !x.pantry_id || !state.pantry.some(y => y.id === x.pantry_id)); }
+function priceInfo(p){
+  const all = pricesOf(p); if (!all.length) return null;
+  const same = all.filter(x => x.unit === all[0].unit), by = {};
+  same.forEach(x => { const s = x.store || 'Ohne Laden'; if (!by[s]) by[s] = x; });
+  const stores = Object.values(by).sort((a, b) => a.price - b.price);
+  return { last: all[0], prev: same[1] || null, stores, best: stores[0], list: same };
+}
+const priceTxt = x => EUR.format(Number(x.price)) + (x.unit === 'kg' ? '/kg' : '');
+function priceTrend(now, before){ if (!before || !(before > 0)) return null; const d = (now - before) / before; return Math.abs(d) < 0.03 ? null : { up: d > 0, pct: Math.round(Math.abs(d) * 100) }; }
+function storeSelect(initial, onChange){
+  const used = [...new Set(state.prices.map(x => x.store).filter(Boolean))];
+  const all = [...new Set([initial].concat(used, DEF_STORES).filter(Boolean))];
+  const inp = h('input', { placeholder: 'Laden', value: initial || '' });
+  const chips = h('div', { class: 'chips scroll', style: 'margin-top:6px' });
+  const draw = () => chips.replaceChildren(...all.map(s => h('button', { type: 'button', class: 'chip sm' + (inp.value.trim() === s ? ' on' : ''), onclick: () => { inp.value = inp.value.trim() === s ? '' : s; draw(); if (onChange) onChange(); } }, s)));
+  inp.addEventListener('input', () => { draw(); if (onChange) onChange(); }); draw();
+  const el = h('div', {}, inp, chips); el.get = () => inp.value.trim() || null; return el;
+}
+function priceBox(p){
+  const pi = priceInfo(p); if (!pi) return null;
+  const t = pi.prev && priceTrend(pi.last.price, pi.prev.price);
+  return field('Preise', h('div', { class: 'pbox' },
+    pi.stores.slice(0, 4).map((x, i) => h('div', { class: 'mline' }, h('span', { class: 'grow' }, x.store || 'Ohne Laden', h('span', { class: 'meta', style: 'margin:0 0 0 8px;display:inline' }, fmtDate(x.day))),
+      i === 0 && pi.stores.length > 1 ? h('span', { class: 'okc', style: 'font-size:12.5px;font-weight:600' }, 'am günstigsten') : null, h('b', {}, priceTxt(x)))),
+    t ? h('div', { class: 'meta ' + (t.up ? 'warnc' : 'okc'), style: 'margin-top:4px' }, 'Zuletzt ' + t.pct + ' % ' + (t.up ? 'teurer' : 'günstiger') + ' als davor') : null,
+    pi.list.length > 1 ? h('button', { type: 'button', class: 'link', style: 'font-size:13px;margin-top:4px', onclick: () => priceHistory(p.name, pi.list) }, 'Alle ' + pi.list.length + ' Preise', icon('chev-right', 14)) : null));
+}
+function priceHistory(title, list){
+  let rows = list.slice(); const box = h('div', {});
+  const draw = () => box.replaceChildren(...rows.map(x => h('div', { class: 'mline' }, h('span', { class: 'grow' }, fmtDate(x.day), h('span', { class: 'meta', style: 'margin:0 0 0 8px;display:inline' }, x.store || '')), h('b', {}, priceTxt(x)),
+    h('button', { class: 'mbtn', 'aria-label': 'Löschen', onclick: async () => { if (await run(sb.from('prices').delete().eq('id', x.id))){ rows = rows.filter(y => y !== x); draw(); reload('prices'); toast('Preis gelöscht', async () => { await sb.from('prices').insert(cleanRow(x)); reload('prices'); }); } } }, icon('x', 16)))));
+  draw(); openSheet(title, [box]);
+}
+function pricesSheet(){
+  const q = h('input', { type: 'search', placeholder: 'Produkt suchen …' }), box = h('div', {});
+  const seen = new Map();
+  state.prices.forEach(x => { const live = x.pantry_id && state.pantry.find(p => p.id === x.pantry_id); const k = live ? live.id : norm(x.name); if (!seen.has(k)) seen.set(k, live || { name: x.name }); });
+  const all = [...seen.values()].map(p => ({ p, pi: priceInfo(p) })).filter(x => x.pi).sort((a, b) => coll.compare(a.p.name, b.p.name));
+  const draw = () => { const t = norm(q.value), l = all.filter(x => !t || norm(x.p.name).includes(t));
+    box.replaceChildren(...(l.length ? l.map(({ p, pi }) => { const tr = pi.prev && priceTrend(pi.last.price, pi.prev.price);
+      return h('div', { class: 'item', onclick: () => priceHistory(p.name, pi.list) }, h('div', { class: 'grow' }, h('div', { class: 'title' }, p.name),
+        h('div', { class: 'meta' }, h('span', {}, pi.stores.length > 1 ? 'am günstigsten: ' + (pi.best.store || '–') + ' ' + priceTxt(pi.best) : (pi.last.store || '') + ' ' + fmtDate(pi.last.day)))),
+        h('div', { style: 'text-align:right' }, h('b', {}, priceTxt(pi.last)), tr ? h('div', { class: tr.up ? 'warnc' : 'okc', style: 'font-size:12px;font-weight:600' }, (tr.up ? '↑ ' : '↓ ') + tr.pct + ' %') : null)); })
+      : [empty('tag', all.length ? 'Nichts gefunden' : 'Noch keine Preise', all.length ? '' : 'Scann einen Kassenbon oder trag beim Einkauf einen Preis ein.')])); };
+  q.addEventListener('input', draw); draw();
+  openSheet('Preise', [all.length > 6 ? h('div', { class: 'addrow' }, q) : null, box]);
+}
+// Schätzung für den Einkaufszettel
+function shopEstimate(buy){
+  let sum = 0, n = 0;
+  buy.forEach(p => { const pi = priceInfo(p); if (pi && pi.last.unit !== 'kg'){ sum += Number(pi.last.price); n++; } });
+  return n ? { sum: r2(sum), n } : null;
+}
+
+// ---------- Kassenbon: Artikel dem Vorrat zuordnen ----------
+const foldDe = s => norm(String(s).replace(/ä/gi, 'a').replace(/ö/gi, 'o').replace(/ü/gi, 'u').replace(/ae/gi, 'a').replace(/oe/gi, 'o').replace(/ue/gi, 'u').replace(/ß/g, 'ss'));
+function matchPantry(it, taken){
+  const known = priceIndex().raw.get(rawKey(it.raw)); // schon mal zugeordnet?
+  if (known){ const p = known.map(x => state.pantry.find(y => y.id === x.pantry_id)).find(Boolean); if (p && !taken.has(p.id)) return p; }
+  const a = foldDe(it.name).split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w)); if (!a.length) return null;
+  let best = null, bs = 0;
+  for (const p of state.pantry){
+    if (taken.has(p.id)) continue;
+    const b = foldDe(p.name).split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w)); if (!b.length) continue;
+    const hit = (w, l) => l.some(x => x === w || (w.length >= 4 && x.startsWith(w)) || (x.length >= 4 && w.startsWith(x)) || (Math.min(w.length, x.length) >= 5 && (x.endsWith(w) || w.endsWith(x))));
+    const len = l => l.reduce((s, w) => s + w.length, 0);
+    const sc = (len(a.filter(w => hit(w, b))) / len(a) + len(b.filter(w => hit(w, a))) / len(b)) / 2;
+    if (sc > bs){ bs = sc; best = p; }
+  }
+  return bs >= 0.7 ? best : null;
+}
+function receiptStart(){
+  const file = h('input', { type: 'file', accept: 'image/*', multiple: true, style: 'display:none' });
+  const status = h('div', { class: 'meta', style: 'justify-content:center;margin-top:12px;min-height:20px' });
+  const bar = h('i', { style: 'width:0%' }), barBox = h('div', { class: 'gbar', style: 'display:none;margin-top:12px' }, bar);
+  let gone = false;
+  const btn = h('button', { class: 'btn primary block', onclick: () => file.click() }, icon('camera', 18), 'Bon fotografieren oder Bild wählen');
+  file.addEventListener('change', async () => {
+    const fs = [...file.files]; file.value = ''; if (!fs.length) return;
+    btn.disabled = true; barBox.style.display = ''; const texts = [];
+    try {
+      for (let i = 0; i < fs.length; i++){
+        const pre = fs.length > 1 ? 'Bild ' + (i + 1) + ' von ' + fs.length + ': ' : '';
+        status.textContent = pre + 'Bild wird vorbereitet …';
+        const c = await bonCanvas(fs[i]);
+        bonProg = m => { const read = m.status === 'recognizing text'; status.textContent = pre + (read ? 'Bon wird gelesen … ' + Math.round(m.progress * 100) + ' %' : 'Texterkennung wird geladen (nur beim ersten Mal) …'); if (read) bar.style.width = Math.round((i + m.progress) / fs.length * 100) + '%'; };
+        texts.push(await bonOcr(c)); if (gone) return;
+      }
+      const r = parseReceipt(texts.join('\n'), todayStr());
+      if (!r.items.length){ status.textContent = 'Keine Artikel erkannt. Leg den Bon glatt hin, geh näher ran und achte auf gutes Licht.'; btn.disabled = false; barBox.style.display = 'none'; return; }
+      close(); setTimeout(() => receiptReview(r), 220);
+    } catch (e) { status.textContent = navigator.onLine ? 'Das hat nicht geklappt – bitte nochmal versuchen.' : 'Beim ersten Mal braucht die Texterkennung Internet.'; btn.disabled = false; barBox.style.display = 'none'; }
+    finally { bonDone(); }
+  });
+  const close = openSheet('Kassenbon scannen 🧾', [
+    h('p', { class: 'hint' }, 'Die App trägt die Ausgabe ein, füllt den Vorrat auf und merkt sich die Preise. Vorher kannst du alles prüfen.'),
+    btn, file, barBox, status,
+    h('ul', { class: 'clist' }, h('li', {}, 'Bon glatt hinlegen, möglichst nur den Bon im Bild'), h('li', {}, 'Langer Bon? Einfach mehrere Fotos auf einmal auswählen, von oben nach unten'), h('li', {}, 'Das Foto bleibt auf deinem Handy, es wird nirgends hochgeladen'))], () => { gone = true; });
+}
+function receiptReview(r){
+  const taken = new Set();
+  const rows = r.items.map(it => { const m = it.deposit ? null : matchPantry(it, taken); if (m) taken.add(m.id);
+    return Object.assign({}, it, { match: m, stock: !it.deposit && !/tasche|t[üu]te\b/i.test(it.name), keep: true }); });
+  const store = storeSelect(r.store, () => drawSum()), day = h('input', { type: 'date', value: r.day || todayStr() });
+  const total = h('input', { type: 'text', inputmode: 'decimal', value: EUR.format(r.total != null ? r.total : r.sum).replace(/\s?€/, ''), oninput: () => { totTouched = true; drawSum(); } });
+  let totTouched = false;
+  const cat = chipSelect(EXP_CATS.filter(c => c[0] !== 'Fixkosten').map(([c, i]) => ({ v: c, l: [icon(i, 14), c] })), STORE_CAT[r.store] || 'Lebensmittel', null, 'scroll');
+  const payer = chipSelect(state.profiles.map(p => ({ v: p.id, l: [avatar(p.id, 18), p.name] })), me());
+  const split = h('input', { type: 'checkbox', class: 'switch', checked: true });
+  const bookIt = h('input', { type: 'checkbox', class: 'switch', checked: true, onchange: () => { expBox.style.display = bookIt.checked ? '' : 'none'; } });
+  const box = h('div', { class: 'bonlist' }), sumEl = h('div', { class: 'note', style: 'margin:10px 0' });
+  const live = () => rows.filter(x => x.keep);
+  function drawSum(){
+    const s = r2(live().reduce((a, x) => a + x.price, 0)), t = parseNum(total.value), diff = r2(t - s);
+    const dup = state.expenses.some(e => e.kind !== 'settle' && String(e.day) === day.value && Math.abs(Number(e.amount) - t) < 0.005);
+    const noSum = r.total == null && !totTouched;
+    if (noSum){ sumEl.className = 'note warnbox'; sumEl.replaceChildren(icon('alert', 17), h('span', {}, 'Die Summe konnte ich auf dem Bon nicht lesen. Die Artikel ergeben ' + EUR.format(s) + ' – bitte mit dem Bon vergleichen.')); return; }
+    sumEl.className = 'note' + (Math.abs(diff) < 0.01 && !dup ? '' : ' warnbox');
+    sumEl.replaceChildren(icon(Math.abs(diff) < 0.01 && !dup ? 'check-circle' : 'alert', 17), h('span', {}, Math.abs(diff) < 0.01 ? 'Artikel und Summe stimmen überein: ' + EUR.format(s)
+      : 'Artikel ergeben ' + EUR.format(s) + ', auf dem Bon stehen ' + EUR.format(t || 0) + '. Schau kurz drüber, ob etwas falsch gelesen wurde.', dup ? h('b', {}, ' Achtung: Eine Ausgabe mit diesem Betrag gibt es an dem Tag schon.') : null));
+  }
+  const draw = () => { box.replaceChildren(...rows.map(x => {
+    if (!x.keep) return h('div', { class: 'bonrow off', onclick: () => { x.keep = true; draw(); } }, h('span', { class: 'grow' }, x.name), h('span', { class: 'link' }, 'Zurückholen'));
+    const old = !x.deposit && (() => { const pi = priceInfo(x.match || { name: x.name }); return pi && pi.last.unit === (x.kg ? 'kg' : 'Stk') ? priceTrend(x.unitPrice, pi.last.price) : null; })();
+    return h('div', { class: 'bonrow', onclick: () => bonItemSheet(x, taken, draw) }, 
+      h('button', { type: 'button', class: 'check sm' + (x.stock ? ' on' : ''), 'aria-label': 'In den Vorrat', disabled: x.deposit ? true : null, onclick: e => { e.stopPropagation(); x.stock = !x.stock; draw(); } }, x.stock ? icon('check', 13) : ''),
+      h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, x.name),
+        h('div', { class: 'meta', style: 'margin:0' }, x.deposit ? 'Pfand' : !x.stock ? 'nicht in den Vorrat' : x.match ? h('span', { class: 'okc' }, '→ ' + x.match.name) : h('span', {}, 'neu im Vorrat'),
+          x.kg ? h('span', {}, fmtNum(x.kg) + ' kg') : x.qty > 1 ? h('span', {}, x.qty + ' × ' + EUR.format(x.unitPrice)) : null, old ? h('span', { class: old.up ? 'warnc' : 'okc' }, (old.up ? '↑ ' : '↓ ') + old.pct + ' %') : null)),
+      h('b', {}, EUR.format(x.price)));
+  })); drawSum(); };
+  day.addEventListener('change', drawSum);
+  const expBox = h('div', {}, field('Kategorie', cat), field('Wer hat bezahlt?', payer), h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch teilen (' + splitCfg().pct + '/' + (100 - splitCfg().pct) + ')'), split)));
+  const save = h('button', { class: 'btn primary block', onclick: async () => {
+    const t = parseNum(total.value); if (bookIt.checked && !(t > 0)) return total.focus();
+    save.disabled = true;
+    const ok = await saveReceipt(live(), { store: store.get(), day: day.value || todayStr(), expense: bookIt.checked ? { amount: r2(t), category: cat.get(), paid_by: payer.get(), split: split.checked } : null });
+    if (ok) close(); else save.disabled = false;
+  } }, icon('check', 18), 'Alles übernehmen');
+  const close = openSheet('Bon prüfen', [field('Laden', store), h('div', { class: 'row', style: 'gap:10px;align-items:flex-start' }, h('div', { class: 'grow' }, field('Datum', day)), h('div', { class: 'grow' }, field('Summe', total))), sumEl,
+    h('div', { class: 'section' }, icon('list', 15), r.items.length + ' Artikel'), h('p', { class: 'hint', style: 'margin:0 0 6px' }, 'Haken = kommt in den Vorrat. Antippen zum Ändern.'), box,
+    h('button', { type: 'button', class: 'btn ghost block', onclick: () => {
+      const miss = r2(parseNum(total.value) - live().reduce((a, x) => a + x.price, 0)), v = miss > 0 ? miss : 0;
+      const n = { raw: '', name: '', price: v, qty: 1, kg: null, unitPrice: v, deposit: false, match: null, stock: true, keep: true };
+      bonItemSheet(n, taken, () => { if (n.keep && n.name && !rows.includes(n)) rows.push(n); draw(); }); } }, icon('plus', 17), 'Fehlenden Artikel ergänzen'),
+    h('div', { class: 'swlist', style: 'margin-top:12px' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Als Ausgabe eintragen'), bookIt)), expBox, save], null, { full: true });
+  draw();
+}
+function bonItemSheet(x, taken, after){
+  const name = h('input', { value: x.name }), price = h('input', { type: 'text', inputmode: 'decimal', value: x.price.toFixed(2).replace('.', ',') });
+  const qty = h('input', { type: 'number', inputmode: 'numeric', min: '1', step: '1', value: x.qty });
+  let match = x.match;
+  const q = h('input', { type: 'search', placeholder: 'Im Vorrat suchen …' }), list = h('div', { class: 'chips', style: 'margin-top:8px' });
+  const draw = () => { const t = norm(q.value); const c = state.pantry.filter(p => p === match || (!taken.has(p.id) && (t ? norm(p.name).includes(t) : false))).slice(0, 12);
+    list.replaceChildren(h('button', { type: 'button', class: 'chip' + (!match ? ' on' : ''), onclick: () => { match = null; draw(); } }, '＋ Neu anlegen'), ...c.map(p => h('button', { type: 'button', class: 'chip' + (p === match ? ' on' : ''), onclick: () => { match = p; draw(); } }, p.name))); };
+  q.addEventListener('input', draw); draw();
+  const close = openSheet(x.raw ? 'Artikel ändern' : 'Artikel ergänzen', [x.raw ? h('p', { class: 'hint' }, 'Auf dem Bon: ' + x.raw) : null, field('Name', withMic(name)), h('div', { class: 'row', style: 'gap:10px' }, h('div', { class: 'grow' }, field('Preis gesamt', price)), x.kg || x.deposit ? null : h('div', { class: 'grow' }, field('Anzahl', qty))),
+    x.deposit ? null : field('Gehört zu', q, list, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Die App merkt sich das für den nächsten Bon.')),
+    h('button', { class: 'btn primary block', onclick: () => { const v = parseNum(price.value); if (!name.value.trim()) return name.focus(); if (isNaN(v)) return price.focus();
+      if (x.match) taken.delete(x.match.id); if (match) taken.add(match.id);
+      x.match = match; x.name = name.value.trim() || x.name; x.price = r2(v); if (!x.kg){ x.qty = Math.max(1, Math.round(Number(qty.value) || 1)); x.unitPrice = r2(v / x.qty); } else x.unitPrice = r2(v / x.kg);
+      close(); after(); } }, 'Übernehmen'),
+    h('button', { class: 'btn danger block', onclick: () => { x.keep = false; close(); after(); } }, icon('x', 17), x.raw ? 'Steht nicht auf dem Bon' : 'Abbrechen')]);
+}
+async function saveReceipt(rows, o){
+  const undo = [], fail = async r => { toast('Fehler: ' + (r.error.message || 'Speichern')); for (const f of undo.reverse()) await f(); reload('expenses', 'pantry', 'prices', 'pantry_log'); return false; };
+  const eid = o.expense ? crypto.randomUUID() : null;
+  if (o.expense){
+    const r = await sb.from('expenses').insert(Object.assign({ id: eid, title: o.store ? 'Einkauf ' + o.store : 'Einkauf', day: o.day, kind: 'expense', split_pct: Math.round(shareOf(o.expense.paid_by) * 100) }, o.expense));
+    if (r.error) return fail(r); undo.push(() => sb.from('expenses').delete().eq('id', eid));
+  }
+  const news = [], prices = [], logs = []; let nOld = 0;
+  for (const x of rows){
+    if (x.deposit) continue;
+    let pid = x.match ? x.match.id : null;
+    if (x.stock && x.match){
+      const cur = state.pantry.find(p => p.id === pid) || x.match, ch = boughtChange(cur), prev = {};
+      if (cur.qty != null && !['g', 'ml', 'kg', 'l'].includes(cur.unit)){ ch.qty = r2((cur.level === 'leer' ? 0 : Number(cur.qty) || 0) + x.qty); ch.level = cur.min_qty != null ? levelFor(ch.qty, cur.min_qty, 'voll') : 'voll'; }
+      for (const k of Object.keys(ch)) prev[k] = cur[k] === undefined ? null : cur[k];
+      const r = await sb.from('pantry').update(ch).eq('id', pid); if (r.error) return fail(r);
+      undo.push(() => sb.from('pantry').update(prev).eq('id', pid)); nOld++;
+      logs.push({ id: crypto.randomUUID(), name: cur.name, action: 'gekauft', pantry_id: pid });
+    } else if (x.stock){
+      pid = crypto.randomUUID(); const fw = petFor(x.name) || ['menschen'], c = categoryFor({ name: x.name, for_whom: fw });
+      news.push({ id: pid, name: x.name, qty: x.kg ? null : x.qty, unit: x.kg ? null : 'Stk', level: 'voll', for_whom: fw, location: catDefaultLoc(c), updated_at: nowIso() });
+    }
+    if (x.unitPrice > 0) prices.push({ id: crypto.randomUUID(), name: x.match ? x.match.name : x.name, raw: x.raw || null, pantry_id: pid, store: o.store, price: x.unitPrice, qty: x.kg || x.qty, unit: x.kg ? 'kg' : 'Stk', day: o.day, expense_id: eid });
+  }
+  for (const [t, l] of [['pantry', news], ['prices', prices], ['pantry_log', logs]]){
+    if (!l.length) continue; const r = await sb.from(t).insert(l); if (r.error) return fail(r);
+    undo.push(() => sb.from(t).delete().in('id', l.map(y => y.id)));
+  }
+  reload('expenses', 'pantry', 'prices', 'pantry_log'); vibe([20, 30, 20]); sound('done');
+  const parts = [o.expense ? eur(o.expense.amount) + ' eingetragen' : null, nOld ? nOld + ' aufgefüllt' : null, news.length ? news.length + ' neu im Vorrat' : null].filter(Boolean);
+  toast('🧾 ' + (parts.join(' · ') || 'Preise gemerkt'), async () => { for (const f of undo.reverse()) await f(); reload('expenses', 'pantry', 'prices', 'pantry_log'); });
+  return true;
+}
+
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.5', 'Kassenbon & Preise', [
+    'Kassenbon scannen: Foto machen, kurz prüfen – Ausgabe, Vorrat und Preise werden auf einmal eingetragen',
+    'Erkennt Aldi, Lidl, Rewe, Edeka, Kaufland, dm und viele mehr, mit Rabatten, Pfand, Mengen und Gewicht',
+    'Zuordnungen merkt sich die App: Was einmal stimmt, passt beim nächsten Bon von allein',
+    'Preise merken: letzter Preis, günstigster Laden und ob etwas teurer geworden ist',
+    'Der Einkaufszettel schätzt, was der Einkauf ungefähr kostet',
+    'Das Foto bleibt auf dem Handy']],
   ['1.4.6', 'Schneller', [
     'Vorrat, Essen und Heute öffnen deutlich schneller, auch bei vielen Einträgen',
     'Kein unnötiges Neuzeichnen mehr nach jedem Antippen',
@@ -4591,7 +4958,7 @@ function viewPantry(){
   const search = h('input', { id: 'pantry-search', type: 'search', placeholder: 'Im Vorrat suchen …', value: state.pantryQuery, oninput: e => { state.pantryQuery = e.target.value; render(); } });
   const lchip = (v, l, ic) => h('button', { class: 'chip' + (state.loc === v ? ' on' : ''), onclick: () => { state.loc = v; render(); } }, ic ? icon(ic, 15) : null, l);
   return h('div', {},
-    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: startScan }, icon('scan', 18), 'Barcode scannen'), h('button', { class: 'btn', onclick: () => leftoverSheet() }, '🍱 Reste')),
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: startScan }, icon('scan', 18), 'Barcode'), h('button', { class: 'btn', onclick: () => leftoverSheet() }, '🍱 Reste'), h('button', { class: 'btn', onclick: receiptStart }, '🧾 Bon')),
     state.pantry.length ? h('div', { class: 'addrow' }, search) : null,
     state.pets.length ? h('div', { class: 'filters' }, [['alle', 'Alle', ''], ...WHO()].map(([v, l, e]) =>
       h('button', { class: 'chip' + (state.forWho === v ? ' on' : ''), onclick: () => { state.forWho = v; render(); } }, e ? e + ' ' + l : l))) : null,
@@ -4611,9 +4978,9 @@ function viewPantry(){
 // Einkaufszettel: kompakt, nach Kategorie, eingeklappt
 function shopCard(buy){
   const open = local('shopOpen', true), all = !!state.shopAll, LIMIT = 6;
-  const leer = buy.filter(p => p.level === 'leer').length;
+  const leer = buy.filter(p => p.level === 'leer').length, est = shopEstimate(buy);
   const head = h('div', { class: 'shophead', onclick: () => { setLocal('shopOpen', !open); render(); } },
-    icon('cart', 17), h('span', { class: 'grow' }, h('b', {}, 'Einkaufszettel'), h('span', { class: 'shopn' }, buy.length + (leer ? ' · ' + leer + ' leer' : ''))),
+    icon('cart', 17), h('span', { class: 'grow' }, h('b', {}, 'Einkaufszettel'), h('span', { class: 'shopn' }, buy.length + (leer ? ' · ' + leer + ' leer' : '')), est ? h('div', { class: 'meta', style: 'margin:0' }, 'ca. ' + EUR.format(est.sum) + (est.n < buy.length ? ' für ' + est.n + ' mit bekanntem Preis' : '')) : null),
     h('button', { class: 'ibtn', title: 'Teilen', onclick: e => { e.stopPropagation(); shareList(buy); } }, icon('share', 17)),
     icon(open ? 'chev-up' : 'chev-down', 18));
   if (!open) return h('div', { class: 'card shop' }, head);
@@ -4763,8 +5130,11 @@ function itemSheet(existing = null, pre = {}, restock = false){
     dq('+3 Tage', bb, () => plusDays(3)), dq('+1 Woche', bb, () => plusDays(7)),
     dq('+1 Monat', bb, () => { return ymd(addMonths(new Date(), 1)); }), dq('Keins', bb, () => ''));
   const openChips = h('div', { class: 'chips' }, dq('Noch zu', opened, () => ''), dq('Heute geöffnet', opened, todayStr));
+  const prIn = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Preis pro Stück, z. B. 1,29', oninput: () => { prStore.style.display = prIn.value.trim() ? '' : 'none'; } });
+  const prStore = storeSelect(local('lastStore', null)); prStore.style.display = 'none'; prStore.style.marginTop = '8px';
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     const n = name.value.trim(); if (!n) return name.focus();
+    const newId = existing ? existing.id : uuid(), prV = parseNum(prIn.value);
     let qv = qty.value === '' ? null : Number(String(qty.value).replace(',', '.'));
     if (qv != null && isNaN(qv)) qv = null;
     let lv = level.get(); if (qv === 0) lv = 'leer';
@@ -4772,13 +5142,16 @@ function itemSheet(existing = null, pre = {}, restock = false){
     if (mv != null && !isNaN(mv) && qv != null) lv = levelFor(qv, mv, lv);
     const row = { min_qty: mv != null && !isNaN(mv) ? mv : null, name: n, brand: p.brand || null, barcode: p.barcode || null, image_url: safeImg(p.image_url), qty: qv, unit: unit.get(), level: lv, for_whom: whoSel.get(), category: catManual, location: loc.get(),
       best_before: bb.value || null, opened_at: opened.value || null, keep_days: keep.value === '' ? null : parseInt(keep.value, 10), updated_at: nowIso() };
+    if (!existing && newId) row.id = newId;
     save.disabled = true;
     const send = r => existing ? sb.from('pantry').update(r).eq('id', existing.id) : sb.from('pantry').insert(r);
     let res = await send(row);
     if (res.error && /min_qty|category|column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){ delete row.min_qty; res = await send(row); }
     if (res.error && /category|column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){ delete row.category; res = await send(row); }
     const ok = await run(Promise.resolve(res), restock ? 'Aufgefüllt ✓' : 'Gespeichert');
-    if (ok){ if (restock && existing) logBought(existing); if (!existing) logAct('pantry_add'); close(); reload('pantry', 'pantry_log'); } else save.disabled = false;
+    if (ok){ if (restock && existing) logBought(existing); if (!existing) logAct('pantry_add');
+      if (prV > 0){ setLocal('lastStore', prStore.get()); await sb.from('prices').insert({ name: n, pantry_id: newId, store: prStore.get(), price: r2(prV), qty: 1, unit: 'Stk', day: todayStr() }); reload('prices'); }
+      close(); reload('pantry', 'pantry_log'); } else save.disabled = false;
   } }, restock ? [icon('check', 18), 'Gekauft & eingeräumt'] : existing ? 'Speichern' : 'In den Vorrat');
   const gone = existing && !restock && existing.level !== 'leer' ? h('div', { class: 'btnrow', style: 'margin-top:10px' },
     h('button', { class: 'btn ghost', onclick: () => { close(); markGone(existing, 'verbraucht'); } }, icon('check', 17), 'Aufgebraucht'),
@@ -4803,7 +5176,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
     field('Mindestens haltbar bis (MHD)', bb, bbChips),
     field('Geöffnet am', opened, openChips),
     field('Hält geöffnet (Tage)', keep),
-    advice, effLine, save, gone, del]);
+    advice, effLine, existing ? priceBox(existing) : null, field(restock ? 'Preis (optional)' : 'Preis eintragen (optional)', prIn, prStore), save, gone, del]);
   upd();
 }
 
@@ -5173,7 +5546,7 @@ async function backup(){
   if (acts.error || feeds.error || state.offline){ toast('Backup braucht eine Internetverbindung – bitte nochmal versuchen'); return; }
   const data = { activity: acts.data, app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: feeds.data, expenses: state.expenses, contracts: state.contracts, combos: state.combos,
     profiles: state.profiles.map(p => Object.assign({}, p, { avatar: undefined })), menu_items: state.menu, orders: state.orders,
-    ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows, devices: state.devices, savings: state.savings };
+    ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows, devices: state.devices, savings: state.savings, prices: state.prices };
   const fname = 'unser-zuhause-backup-' + todayStr() + '.json';
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   try {

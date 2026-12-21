@@ -2,7 +2,7 @@
 <html lang="de" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Unser Zuhause</title>
 <meta name="theme-color" content="#fbf6ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,8 @@
 :root[data-theme=dark]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#1c1917;--card:#28231f;--ink:#f5efe8;--muted:#a8998c;--line:#3a332d;--ok:#69db7c;--warn:#ffa94d;--late:#ff6b5a;--star:#ffc23d;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{overscroll-behavior-y:contain}
+html,body{overscroll-behavior:none;overflow-x:clip;max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
 html{background-color:var(--bg);background-image:var(--pattern,none);background-size:200px 200px;background-attachment:fixed}
 html,body{margin:0;color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh;background-attachment:fixed;zoom:var(--zoom,1)}
@@ -389,6 +390,14 @@ details.help[open] .chev{transform:rotate(90deg)}
 .colpick{display:flex;flex-wrap:wrap;gap:10px}
 .colpick button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
 .colpick button.on{border-color:var(--ink)}
+.foodlist{display:flex;flex-direction:column;gap:6px}
+.food{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:calc(14px*var(--rk,1));background:var(--bg);border:1.5px solid transparent;cursor:pointer}
+.food.on{border-color:var(--accent);background:var(--soft)}
+.fchk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent-ink)}
+.food.on .fchk{background:var(--accent);border-color:var(--accent)}
+.fstep{display:flex;align-items:center;gap:6px}
+.fstep b{min-width:44px;text-align:center;font-size:13.5px;white-space:nowrap}
+.fedwhat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .amtrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:10px}
 .amtrow b{min-width:34px;text-align:center;font-size:17px}
 .seglite{display:flex;gap:4px}
@@ -479,6 +488,71 @@ main.slide-r{animation:slider .22s ease-out}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-10px)}}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 1.4 Kachel-Design ===== */
+:root[data-ui=bento]{--r:calc(22px*var(--rk,1));--glass:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));--edge:rgba(255,255,255,.07);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.35);--soft:color-mix(in srgb,var(--accent) 16%,var(--card));--glow:0 0 18px color-mix(in srgb,var(--accent) 38%,transparent)}
+:root[data-ui=bento] body{background-image:radial-gradient(900px 520px at 50% -160px,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%);background-repeat:no-repeat}
+:root[data-ui=bento] header{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+:root[data-ui=bento] header h1{font-weight:800;letter-spacing:-.03em}
+:root[data-ui=bento] .card,:root[data-ui=bento] .item,:root[data-ui=bento] .task,:root[data-ui=bento] .mini,:root[data-ui=bento] .dish,:root[data-ui=bento] .cathead{background:var(--glass),var(--card);border:1px solid var(--edge)}
+:root[data-ui=bento] .card{padding:14px;border-radius:var(--r)}
+:root[data-ui=bento] .chead{text-transform:uppercase;font-size:11.5px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin-bottom:10px}
+:root[data-ui=bento] .chead>.ico:first-child{width:24px;height:24px;padding:5px;border-radius:50%;background:rgba(255,255,255,.06);box-sizing:border-box}
+:root[data-ui=bento] .chead .link{text-transform:none;letter-spacing:0;font-size:13px}
+:root[data-ui=bento] .section{letter-spacing:.13em;font-size:11.5px}
+:root[data-ui=bento] .btn.primary,:root[data-ui=bento] .addrow>button,:root[data-ui=bento] .chip.on,:root[data-ui=bento] .seg button.on{box-shadow:var(--glow)}
+:root[data-ui=bento] .btn.ghost,:root[data-ui=bento] .ibtn,:root[data-ui=bento] .qbtn{background:rgba(255,255,255,.055);border:1px solid var(--edge)}
+:root[data-ui=bento] .btn{border-radius:calc(14px*var(--rk,1))}
+:root[data-ui=bento] .seg{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:99px;padding:4px}
+:root[data-ui=bento] .seg button{border-radius:99px}
+:root[data-ui=bento] .chip{background:rgba(255,255,255,.04);border-color:var(--edge);border-radius:99px}
+:root[data-ui=bento] .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:root[data-ui=bento] .filters .chip{background:rgba(255,255,255,.04)}
+:root[data-ui=bento] .filters .chip.on{background:var(--accent)}
+:root[data-ui=bento] .toolbar .btn{background:var(--glass),var(--card);border:1px solid var(--edge)}
+:root[data-ui=bento] input,:root[data-ui=bento] textarea,:root[data-ui=bento] select{background:rgba(255,255,255,.04);border-color:var(--edge)}
+:root[data-ui=bento] input:focus,:root[data-ui=bento] textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+:root[data-ui=bento] .note,:root[data-ui=bento] .streak,:root[data-ui=bento] .feedchip,:root[data-ui=bento] .actbtn,:root[data-ui=bento] .amtrow,:root[data-ui=bento] .food,:root[data-ui=bento] .sgroup{background:rgba(255,255,255,.04)}
+:root[data-ui=bento] .food.on{background:var(--soft)}
+:root[data-ui=bento] .feedchip{border-color:var(--edge);border-radius:99px}
+:root[data-ui=bento] .feedchip.on{box-shadow:0 0 12px color-mix(in srgb,var(--ok) 30%,transparent)}
+:root[data-ui=bento] .sheet{background:var(--glass),var(--card);border:1px solid var(--edge);border-bottom:0}
+:root[data-ui=bento] .overlay{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:root[data-ui=bento] .check{border-color:color-mix(in srgb,var(--muted) 45%,transparent)}
+:root[data-ui=bento] .check.on{box-shadow:0 0 10px color-mix(in srgb,var(--ok) 45%,transparent)}
+:root[data-ui=bento] .streak .sn{font-size:30px;letter-spacing:-.02em}
+:root[data-ui=bento] .streak.on .sn{color:var(--accent)}
+/* schwebende Leiste unten */
+:root[data-ui=bento] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;padding:7px 4px;border:1px solid var(--edge);
+  background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+:root[data-ui=bento] nav .i{border-radius:99px;padding:5px 18px}
+:root[data-ui=bento] nav button.on .i{background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:var(--glow)}
+:root[data-ui=bento] .fab{bottom:calc(92px + env(safe-area-inset-bottom));border-radius:50%;box-shadow:var(--glow),0 8px 22px rgba(0,0,0,.45)}
+:root[data-ui=bento] main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+:root[data-ui=bento] .hello .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+/* Raster */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.bento>*{grid-column:1/-1;min-width:0}
+.bento>.card,.bento>.section{margin:0}
+.bento>.hello{margin-bottom:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;text-align:left;padding:12px 12px 13px;border-radius:var(--r);background:var(--glass,none),var(--card);border:1px solid var(--edge,var(--line));box-shadow:var(--shadow);color:var(--ink);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tlab{display:flex;align-items:center;gap:7px;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin-bottom:8px}
+.tic{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--accent)}
+.trow{display:flex;align-items:center;gap:10px}
+.tbig{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.tsub{font-size:12px;color:var(--muted);margin-top:3px}
+.ring{position:relative;width:50px;height:50px;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0}
+.ring .rbg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
+.ring .rfg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 60%,transparent));transition:stroke-dasharray .5s}
+.ring b{font-size:11.5px;position:relative}
+.tdots{display:grid;grid-template-columns:repeat(5,7px);gap:4px;width:50px;justify-content:center;flex:none}
+.tdots i{width:7px;height:18px;border-radius:4px;background:rgba(255,255,255,.08)}
+.tdots i.on{background:var(--accent);box-shadow:0 0 6px color-mix(in srgb,var(--accent) 50%,transparent)}
+.tdots i.on.warn{background:var(--warn);box-shadow:0 0 6px color-mix(in srgb,var(--warn) 50%,transparent)}
 </style>
 </head>
 <body>
@@ -488,7 +562,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -496,6 +570,7 @@ const app = document.getElementById('app');
 
 // ---------- Icons (Linien-Stil) ----------
 const ICONS = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
   utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
   book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
@@ -873,15 +948,22 @@ function themePalette(t, dark){
     ? { bg: hsl(hu, Math.round(sa * 0.35), 9), card: hsl(hu, Math.round(sa * 0.3), 14), ink: hsl(hu, 20, 94), muted: hsl(hu, 10, 64), line: hsl(hu, Math.round(sa * 0.25), 22) }
     : { bg: hsl(hu, sa, 96), card: hsl(hu, Math.round(sa * 0.6), 99.5), ink: hsl(hu, 22, 15), muted: hsl(hu, 9, 47), line: hsl(hu, Math.round(sa * 0.55), 89) };
 }
+const uiMode = () => { try { return JSON.parse(localStorage.getItem('wz-ui')) || 'bento'; } catch (e) { return 'bento'; } };
+function bentoPalette(t){
+  const [, , hu, sa] = t, s1 = Math.round(Math.min(sa, 55) * 0.5), s2 = Math.round(Math.min(sa, 55) * 0.42);
+  return { bg: hsl(hu, s1, 5), card: hsl(hu, s2, 9.5), ink: hsl(hu, 18, 95), muted: hsl(hu, 10, 63), line: 'hsla(' + hu + ',30%,85%,.09)' };
+}
 function applyTheme(){
   const p = myProfile();
   const pick = (k, d) => p[k] || themeCache[k] || d;
   const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
   const root = document.documentElement;
-  root.dataset.theme = mode;
-  const dark = mode === 'dark' || (mode === 'auto' && darkMQ.matches);
+  const bento = uiMode() === 'bento';
+  root.dataset.ui = bento ? 'bento' : 'klassisch';
+  root.dataset.theme = bento ? 'dark' : mode;
+  const dark = bento || mode === 'dark' || (mode === 'auto' && darkMQ.matches);
   const t = THEMES.find(x => x[0] === theme) || THEMES[0];
-  const pal = themePalette(t, dark);
+  const pal = bento ? bentoPalette(t) : themePalette(t, dark);
   for (const [k, v] of Object.entries(pal)) root.style.setProperty('--' + k, v);
   let light, darkC;
   if (safeColor(acc)){ light = acc; darkC = hexMix(acc, '#ffffff', 0.3); }
@@ -1500,10 +1582,12 @@ function viewToday(){
   const buyN = state.pantry.filter(p => p.level === 'leer').length;
   const toRate = state.orders.filter(o => o.status === 'fertig' && !myRating(o) && dayDiff(localDay(o.finished_at || o.created_at)) >= -7).slice(0, 4);
   const link = (txt, fn) => h('button', { class: 'link', onclick: fn }, txt, icon('chev-right', 16));
-  return h('div', {}, pushBanner(),
+  const bento = uiMode() === 'bento';
+  return h('div', { class: bento ? 'bento' : '' }, pushBanner(),
     h('div', { class: 'hello' }, h('div', { class: 'big' }, greet + ', ' + nameOf(mine) + '!'),
       h('div', { class: 'meta' }, new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })),
       (() => { const d = activeDeco(); return d && d.greet ? h('div', { class: 'season' }, d.greet) : null; })()),
+    bento ? kpiTiles(tasks, soon, buyN) : null,
     h('div', { class: 'card' }, cardHead('utensils', 'Heute auf dem Tisch', link('Woche', () => { state.essenView = 'woche'; setTab('essen'); })),
       todays.length ? todays.map(planLine) : [h('div', { class: 'meta', style: 'margin:2px 0 8px' }, 'Noch nichts geplant.'),
         h('div', { class: 'btnrow' }, h('button', { class: 'btn ghost', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad'),
@@ -1523,9 +1607,30 @@ function viewToday(){
     soon.length ? h('div', { class: 'card' }, cardHead('clock', 'Bald verbrauchen', link('Vorrat', () => setTab('vorrat'))),
       soon.map(p => h('div', { class: 'pline', onclick: () => itemSheet(p) }, h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, p.name)),
         h('span', { class: 'pill ' + expiryClass(effExpiry(p)) }, expiryLabel(effExpiry(p)))))) : null,
-    buyN ? h('div', { class: 'card', style: 'cursor:pointer', onclick: () => setTab('vorrat') },
+    buyN && !bento ? h('div', { class: 'card', style: 'cursor:pointer', onclick: () => setTab('vorrat') },
       h('div', { class: 'row' }, h('div', { class: 'emoji' }, icon('cart', 20)), h('div', { class: 'grow' }, h('b', {}, buyN + (buyN === 1 ? ' Sache' : ' Sachen') + ' zum Nachkaufen'),
         h('div', { class: 'meta' }, state.pantry.filter(p => p.level === 'leer').slice(0, 4).map(p => p.name).join(', '))), icon('chev-right', 18))) : null);
+}
+
+function ring(pct, label){
+  const C = 2 * Math.PI * 21, v = Math.max(0, Math.min(1, pct || 0));
+  return h('span', { class: 'ring' }, s('svg', { viewBox: '0 0 50 50', width: 50, height: 50 },
+    s('circle', { cx: 25, cy: 25, r: 21, class: 'rbg' }),
+    s('circle', { cx: 25, cy: 25, r: 21, class: 'rfg', 'stroke-dasharray': (C * v).toFixed(1) + ' ' + C.toFixed(1), transform: 'rotate(-90 25 25)' })),
+    h('b', {}, label));
+}
+function kpiTiles(openTasks, soon, buyN){
+  const td = todayStr();
+  const doneT = state.tasks.filter(x => x.done_at && localDay(x.done_at) === td && (x.assignee === me() || !x.assignee)).length;
+  const allF = state.pets.flatMap(p => (p.feed_times || []).map(sl => [p, sl])), fedN = allF.filter(([p, sl]) => fedRow(p, sl)).length;
+  const tile = (ic, title, big, sub, vis, fn) => h('button', { class: 'tile', onclick: fn },
+    h('div', { class: 'tlab' }, h('span', { class: 'tic' }, icon(ic, 13)), title), h('div', { class: 'trow' }, vis, h('div', {}, h('div', { class: 'tbig' }, big), h('div', { class: 'tsub' }, sub))));
+  const tt = doneT + openTasks.length;
+  return h('div', { class: 'tiles' },
+    tile('check-circle', 'Aufgaben', String(openTasks.length), openTasks.length === 1 ? 'offen heute' : 'offen heute', ring(tt ? doneT / tt : 1, tt ? Math.round(doneT / tt * 100) + '%' : '✓'), () => setTab('aufgaben')),
+    state.pets.length ? tile('paw', 'Füttern', fedN + '/' + allF.length, fedN === allF.length ? 'alle satt' : 'gefüttert', ring(allF.length ? fedN / allF.length : 1, petEmoji(state.pets[0])), () => { state.homeView = 'tiere'; setTab('zuhause'); }) : null,
+    tile('clock', 'Bald weg', String(soon.length), soon.length === 1 ? 'läuft bald ab' : 'laufen bald ab', h('span', { class: 'tdots' }, [0, 1, 2, 3, 4].map(i => h('i', { class: i < soon.length ? 'on warn' : '' }))), () => setTab('vorrat')),
+    tile('cart', 'Einkauf', String(buyN), 'nachkaufen', h('span', { class: 'tdots' }, [0, 1, 2, 3, 4].map(i => h('i', { class: i < buyN ? 'on' : '' }))), () => { state.forWho = 'alle'; setTab('vorrat'); }));
 }
 
 // ---------- Essen ----------
@@ -2263,8 +2368,8 @@ const fedRow = (p, slot) => state.feedings.find(f => f.pet_id === p.id && f.slot
 const curSlot = () => { const hr = new Date().getHours(); return hr < 11 ? 'morgens' : hr < 16 ? 'mittags' : 'abends'; };
 async function toggleFeed(p, slot){
   const f = fedRow(p, slot);
-  if (f && f.pantry_id){ await unFeed(p, slot, f); return; }
-  if (!f && isCat(p) && !state._groupFeed){ feedPicker([p], slot); return; }
+  if (f && (f.pantry_id || (Array.isArray(f.items) && f.items.length))){ await unFeed(p, slot, f); return; }
+  if (!f && !state._groupFeed && petFoods(p.kind).length){ feedPicker([p], slot); return; }
   if (f){
     state.feedings = state.feedings.filter(x => x !== f); render();
     if (await run(sb.from('feedings').delete().eq('id', f.id))) toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen', async () => {
@@ -2280,7 +2385,7 @@ async function toggleFeed(p, slot){
 }
 async function feedGroup(ps, slot){
   const todo = ps.filter(p => (p.feed_times || []).includes(slot) && !fedRow(p, slot));
-  if (todo.length && todo.every(isCat)){ feedPicker(todo, slot); return; }
+  if (todo.length && todo.every(p => p.kind === todo[0].kind) && petFoods(todo[0].kind).length){ feedPicker(todo, slot); return; }
   state._groupFeed = true;
   for (const p of todo) await toggleFeed(p, slot);
   state._groupFeed = false;
@@ -2302,7 +2407,9 @@ function feedCard(){
         h('div', { class: 'feedhead' }, h('span', {}, PET_KIND[k][1] + ' ' + PET_KIND[k][2]),
           open ? h('button', { class: 'btn sm ghost', onclick: () => feedGroup(ps, cs) }, icon('check', 14), 'Alle ' + SLOT_L[cs].toLowerCase()) : null),
         ps.map(p => h('div', { class: 'feedrow' }, petAvatar(p, 30), h('span', { class: 'grow', style: 'font-weight:600' }, p.name,
-            (p.feed_plan || {})[cs] ? h('div', { class: 'meta', style: 'margin:0;font-weight:500' }, p.feed_plan[cs]) : null),
+            (() => { const lf = ['abends', 'mittags', 'morgens'].map(s => fedRow(p, s)).find(f => f && feedItems(f).length);
+              return lf ? h('div', { class: 'meta fedwhat', style: 'margin:0;font-weight:500' }, '🍽️ ' + itemsLabel(feedItems(lf)))
+                : (p.feed_plan || {})[cs] ? h('div', { class: 'meta', style: 'margin:0;font-weight:500' }, p.feed_plan[cs]) : null; })()),
           ['morgens', 'mittags', 'abends'].filter(s => (p.feed_times || []).includes(s)).map(s => {
             const f = fedRow(p, s);
             return h('button', { class: 'feedchip' + (f ? ' on' : ''), onclick: () => toggleFeed(p, s) },
@@ -2592,7 +2699,7 @@ function petFor(name, extra){
 const HELP = [
   ['sun', 'Heute', [
     ['Überblick', 'Die Startseite zeigt alles, was heute wichtig ist: was auf den Tisch kommt, Tiere füttern, offene Wünsche an dich, Antworten auf deine Wünsche, Serien, Kündigungsfristen, fällige Aufgaben, bald Ablaufendes und was nachgekauft werden muss.'],
-    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für die eingestellten Zeiten (morgens, mittags, abends). Unter dem Namen steht der Futterplan. Bei den Katzen fragt die App nach dem Antippen, welches Futter es gab, und zieht die Menge vom Vorrat ab („Gefüttert, ohne abzuziehen“ geht auch). Der kleine Kreis zeigt, wer gefüttert hat. „Alle morgens/mittags/abends“ füttert alle Katzen bzw. Kaninchen auf einmal. Nochmal tippen = wieder offen, das Futter wird zurückgebucht.'],
+    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für die eingestellten Zeiten (morgens, mittags, abends). Unter dem Namen steht der Futterplan. Nach dem Antippen fragt die App, was es gab – bei Katzen und Kaninchen. Ihr könnt mehrere Sorten antippen (z. B. Heu + Möhren + Pellets) und mit − / + die Menge einstellen; sie wird vom Vorrat abgezogen. Auf „–“ gestellt wird nichts abgezogen, ohne Auswahl heißt es „Gefüttert, ohne Angabe“. Beim nächsten Mal ist die letzte Auswahl schon vorausgewählt, und unter dem Namen steht, was es zuletzt gab. Der kleine Kreis zeigt, wer gefüttert hat. „Alle morgens/mittags/abends“ füttert alle Katzen bzw. Kaninchen auf einmal. Nochmal tippen = wieder offen, das Futter wird zurückgebucht.'],
     ['Kaninchen-Check', 'Nach dem ersten Füttern der Kaninchen am Tag fragt die App einmal: „Heu & Gemüse noch genug?“. Bei „Wird knapp“ stellst du direkt ein, was wenig oder leer ist.'],
     ['Serien', 'Zählt, wie viele Tage am Stück ihr euch etwas gewünscht, Aufgaben erledigt oder zusammen gegessen habt. Der Rekord wird gespeichert. Am Abend kann eine Push-Erinnerung kommen, damit die Serie nicht reißt.'],
     ['Kündigungsfristen', 'Läuft bei einem Vertrag in den nächsten 30 Tagen die Kündigungsfrist ab, erscheint er hier.'],
@@ -2688,7 +2795,9 @@ const HELP = [
     ['Verspielte Texte', 'Die Nachrichten haben wechselnde, lustige Texte – z. B. „Napf-Alarm: Mailo & Judy organisieren gleich einen Hungerstreik 🪧“.']]],
   ['heart', 'Aussehen & Einstellungen', [
     ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
-    ['Farben & Design', 'Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
+    ['Heute-Kacheln', 'Oben auf der Heute-Seite zeigen vier Kacheln mit Ring auf einen Blick: offene Aufgaben, wie viele Tiere schon gefüttert sind, was bald abläuft und was nachgekauft werden muss. Antippen springt direkt dorthin.'],
+    ['iPhone', 'Die App lässt sich nicht mehr versehentlich reinzoomen oder hin und her schieben – sie fühlt sich an wie eine echte App.'],
+    ['Farben & Design', 'Design: „Kacheln“ (neues dunkles Design mit Glas-Kacheln und schwebender Leiste) oder „Klassisch“ – gilt pro Handy. Dazu Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel (nur im klassischen Design), Schriftgröße, Ecken und Hintergrundmuster.'],
     ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.'],
     ['Anpassen', 'Kategorien & Lagerorte, Wunsch-Vorlagen, Aufteilung im Haushaltsbuch und ab wann „bald ablaufend“ gilt – gilt für euch beide.'],
     ['Dieses Handy', 'Vibration, Töne beim Abhaken & Feiern und relative Datumsanzeige („in 3 Tagen“) – nur für dieses Handy.']]],
@@ -2806,7 +2915,7 @@ function rankingCard(){
 function usageCard(){
   const cnt = (act) => { const c = {}; state.plog.filter(l => l.action === act).forEach(l => { const k = norm(l.name); if (!c[k]) c[k] = [l.name, 0]; c[k][1]++; }); return Object.values(c).sort((a, b) => b[1] - a[1]).slice(0, 6); };
   const used = cnt('verbraucht'), bought = cnt('gekauft');
-  const fed = {}; state.feedings.filter(f => f.pantry_id && f.amount).forEach(f => { const p = state.pantry.find(x => x.id === f.pantry_id); const k = p ? p.name : '?'; fed[k] = (fed[k] || 0) + Number(f.amount); });
+  const fed = {}; state.feedings.forEach(f => feedItems(f).forEach(it => { if (it.amount) fed[it.name] = (fed[it.name] || 0) + Number(it.amount); }));
   const fedL = Object.entries(fed).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (!used.length && !bought.length && !fedL.length) return null;
   const bars = (list, unit) => { const mx = list.length ? list[0][1] : 1; return list.map(([n, v]) => h('div', { class: 'bar' }, h('span', { class: 'bl' }, n), h('div', { class: 'bt' }, h('div', { class: 'bf', style: 'width:' + Math.round(v / mx * 100) + '%' })), h('b', {}, unit ? fmtNum(v) : v + '×'))); };
@@ -2994,8 +3103,8 @@ function csvSheet(){
 
 // ---------- Datenbank-Check ----------
 const DB_CHECKS = [['pantry', 'category', '1.0.2'], ['tasks', 'priority', '1.1'], ['pets', 'feed_plan', '1.1'], ['pets', 'portion', '1.1'], ['menu_items', 'tags', '1.1'],
-  ['expenses', 'split_pct', '1.1'], ['contracts', 'auto_expense', '1.1'], ['pantry', 'min_qty', '1.2'], ['tasks', 'sort_order', '1.2'], ['menu_items', 'sort_order', '1.2'], ['pets', 'portions', '1.2 (Menge je Tageszeit)'], ['tasks', 'rotate', '1.3']];
-const TBL_STATE = { pantry: 'pantry', tasks: 'tasks', pets: 'pets', menu_items: 'menu', expenses: 'expenses', contracts: 'contracts' };
+  ['expenses', 'split_pct', '1.1'], ['contracts', 'auto_expense', '1.1'], ['pantry', 'min_qty', '1.2'], ['tasks', 'sort_order', '1.2'], ['menu_items', 'sort_order', '1.2'], ['pets', 'portions', '1.2 (Menge je Tageszeit)'], ['tasks', 'rotate', '1.3'], ['feedings', 'items', '1.4']];
+const TBL_STATE = { pantry: 'pantry', tasks: 'tasks', pets: 'pets', menu_items: 'menu', expenses: 'expenses', contracts: 'contracts', feedings: 'feedings' };
 function dbMissing(only){
   return DB_CHECKS.filter(([t, c]) => (!only || only.includes(t + '.' + c)) && (state[TBL_STATE[t]] || []).length && !(c in state[TBL_STATE[t]][0]));
 }
@@ -3303,8 +3412,20 @@ async function flushOutbox(){
 window.addEventListener('online', () => setTimeout(flushOutbox, 800));
 setInterval(() => { if (outbox().length && navigator.onLine) flushOutbox(); }, 20000);
 
+// iPhone: Zoomen per Zwei-Finger und Doppeltipp verhindern
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.4', 'Neues Kachel-Design', [
+    'Komplett neues dunkles Design: Glas-Kacheln, leuchtende Knöpfe, schwebende Leiste unten – eure Akzentfarbe bleibt',
+    'Heute-Seite als Kachel-Raster mit Fortschrittsringen: Aufgaben, Füttern, bald ablaufend, Einkauf',
+    'Füttern: mehrere Sorten pro Mahlzeit auswählen (z. B. Heu + Möhren + Pellets) – Mengen werden vom Vorrat abgezogen',
+    'Gilt für Kaninchen und Katzen; die letzte Auswahl ist beim nächsten Mal schon vorausgewählt',
+    'In der Tierkarte steht, was es zuletzt gab',
+    'iPhone: kein versehentliches Reinzoomen oder Verschieben mehr',
+    'Einstellungen → Aussehen → Design: zurück zum klassischen Look möglich (pro Handy)']],
   ['1.3', 'Putzplan, Garantien & Sparziele', [
     'Putzplan: Hausarbeiten wechseln nach dem Erledigen automatisch zum anderen – mit Vorlagen (Bad, Staubsaugen, Müll …)',
     'Verlauf bei wiederkehrenden Aufgaben: wer hat es wann gemacht',
@@ -3595,65 +3716,111 @@ const isCat = p => p.kind === 'katze';
 const portionOf = (p, slot) => { const ps = p.portions || {}; if (slot && ps[slot] != null && ps[slot] !== '') return Number(ps[slot]); return p.portion != null && p.portion !== '' ? Number(p.portion) : 1; };
 const fmtNum = v => { const n = Math.round(Number(v) * 100) / 100; return String(n).replace('.', ','); };
 const unitPl = (u, q) => !u ? '' : Number(q) === 1 ? u : ({ Dose: 'Dosen', Glas: 'Gläser', Fl: 'Flaschen' }[u] || u);
-function catFoods(){
+const NOT_FOOD = /streu|spielzeug|kratz|catsan|stroh|einstreu|bürste|shampoo|sand\b|toilette|leine|napf|transportbox/i;
+const KIND_FOR = { katze: 'katzen', kaninchen: 'kaninchen' };
+function petFoods(kind){
   const last = {};
-  state.feedings.filter(f => f.pantry_id).forEach(f => { if (!last[f.pantry_id] || String(f.created_at) > last[f.pantry_id]) last[f.pantry_id] = String(f.created_at); });
-  return state.pantry.filter(p => forWhom(p).includes('katzen') && p.level !== 'leer' && !/streu|spielzeug|kratz|catsan/i.test(p.name))
+  state.feedings.forEach(f => feedItems(f).forEach(it => { if (it.id && (!last[it.id] || String(f.created_at) > last[it.id])) last[it.id] = String(f.created_at); }));
+  return state.pantry.filter(p => forWhom(p).includes(KIND_FOR[kind] || kind) && p.level !== 'leer' && !NOT_FOOD.test(p.name))
     .sort((a, b) => (last[b.id] || '').localeCompare(last[a.id] || '') || coll.compare(a.name, b.name));
 }
+const catFoods = () => petFoods('katze');
+// Was gab es? – neue Mehrfach-Angabe (items) oder alte Einzel-Angabe (pantry_id)
+function feedItems(f){
+  if (Array.isArray(f.items) && f.items.length) return f.items;
+  if (f.pantry_id){ const p = state.pantry.find(x => x.id === f.pantry_id); return [{ id: f.pantry_id, name: p ? p.name : 'Futter', amount: f.amount, unit: p ? p.unit : null }]; }
+  return [];
+}
+const itemsLabel = its => its.map(it => it.name + (it.amount ? ' ' + fmtNum(it.amount) + (it.unit ? ' ' + unitPl(it.unit, it.amount) : '') : '')).join(' · ');
+const feedStep = (f, kind) => { const u = String(f.unit || '').toLowerCase();
+  return u === 'kg' || u === 'l' ? [0.05, 0.1] : u === 'g' || u === 'ml' ? [25, 100] : kind === 'katze' ? [0.25, 1] : [0.5, 1]; };
 function feedPicker(pets, slot){
-  const foods = catFoods();
-  let amount = Math.round(pets.reduce((s, p) => s + portionOf(p, slot), 0) * 100) / 100;
-  const amt = h('b', {}, fmtNum(amount));
-  const step = d => { amount = Math.max(0.25, Math.round((amount + d) * 4) / 4); amt.textContent = fmtNum(amount); };
+  const kind = pets[0].kind, foods = petFoods(kind);
+  const sumPortion = Math.round(pets.reduce((s, p) => s + portionOf(p, slot), 0) * 100) / 100;
+  // zuletzt gefüttert in dieser Tageszeit → vorauswählen
+  const kin = state.pets.filter(p => p.kind === kind);
+  const prev = state.feedings.filter(f => (pets.some(p => p.id === f.pet_id) ? 2 : kin.some(p => p.id === f.pet_id) ? 1 : 0) && feedItems(f).length)
+    .sort((a, b) => ((b.slot === slot) - (a.slot === slot)) || (pets.some(p => p.id === b.pet_id) - pets.some(p => p.id === a.pet_id)) || String(b.created_at).localeCompare(String(a.created_at)))[0];
+  const sel = new Map();
+  if (prev){
+    const mult = kind === 'katze' ? sumPortion / (portionOf(state.pets.find(p => p.id === prev.pet_id) || pets[0], slot) || 1) : pets.length;
+    feedItems(prev).forEach(it => { const fd = foods.find(x => x.id === it.id); if (fd) sel.set(fd.id, fd.qty != null ? (it.amount != null ? Math.round(Number(it.amount) * mult * 100) / 100 : feedStep(fd, kind)[1] * pets.length) : null); });
+  } else if (foods.length === 1 || kind === 'katze') {
+    if (foods[0]) sel.set(foods[0].id, foods[0].qty != null ? sumPortion : null);
+  }
   const plan = pets.map(p => (p.feed_plan || {})[slot] ? p.name + ': ' + p.feed_plan[slot] : null).filter(Boolean);
+  const list = h('div', { class: 'foodlist' });
+  const go = h('button', { class: 'btn primary block', style: 'margin-top:12px' });
+  const draw = () => {
+    list.replaceChildren(...foods.map(f => {
+      const on = sel.has(f.id), a = sel.get(f.id);
+      const st = feedStep(f, kind)[0];
+      const stepA = (d, e) => { e.stopPropagation(); sel.set(f.id, Math.max(0, Math.round(((a || 0) + d * st) * 100) / 100)); draw(); };
+      return h('div', { class: 'food' + (on ? ' on' : ''), onclick: () => { if (on) sel.delete(f.id); else sel.set(f.id, f.qty != null ? (kind === 'katze' ? sumPortion : feedStep(f, kind)[1] * pets.length) : null); vibe(8); draw(); } },
+        h('span', { class: 'fchk' }, on ? icon('check', 15) : null), thumb(f),
+        h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, f.name),
+          h('div', { class: 'meta', style: 'margin:0' }, f.qty != null ? 'noch ' + fmtNum(f.qty) + ' ' + unitPl(f.unit, f.qty) : (LEVELS[f.level] || ''))),
+        on && a != null ? h('span', { class: 'fstep' }, h('button', { class: 'qbtn', onclick: e => stepA(-1, e) }, '−'), h('b', {}, a ? fmtNum(a) + (f.unit ? ' ' + unitPl(f.unit, a) : '') : '–'), h('button', { class: 'qbtn', onclick: e => stepA(1, e) }, '+')) : null);
+    }));
+    go.replaceChildren(icon('check', 18), sel.size ? 'Gefüttert · ' + sel.size + (sel.size === 1 ? ' Sorte' : ' Sorten') : 'Gefüttert, ohne Angabe');
+  };
   let close;
-  const pick = async food => { close(); await doFeed(pets, slot, food, food ? amount : null); };
+  go.onclick = async () => { close(); const its = [...sel].map(([id, amount]) => ({ food: foods.find(x => x.id === id), amount })); await doFeed(pets, slot, its); };
+  draw();
   close = openSheet(pets.map(p => p.name).join(' & ') + ' · ' + SLOT_L[slot], [
     plan.length ? h('div', { class: 'note', style: 'margin:0 0 12px' }, icon('clipboard', 16), h('span', {}, 'Futterplan: ' + plan.join(' · '))) : null,
-    h('div', { class: 'meta', style: 'margin:0 0 8px' }, 'Was gab es? Wird vom Vorrat abgezogen:'),
-    h('div', { class: 'amtrow' }, h('span', { class: 'grow' }, 'Menge'), h('button', { class: 'qbtn', onclick: () => step(-0.25) }, '−'), amt, h('button', { class: 'qbtn', onclick: () => step(0.25) }, '+')),
-    foods.length ? h('div', { class: 'actlist' }, foods.map(f => h('button', { class: 'actbtn', onclick: () => pick(f) },
-      thumb(f), h('span', {}, f.name), h('span', { class: 'sub' }, f.qty != null ? 'noch ' + fmtNum(f.qty) + ' ' + unitPl(f.unit, f.qty) : (LEVELS[f.level] || ''))))) 
-      : h('p', { class: 'hint' }, 'Noch kein Katzenfutter im Vorrat. Leg es im Vorrat an und wähle bei „Für wen?“ die Katzen.'),
-    h('button', { class: 'btn ghost block', style: 'margin-top:10px', onclick: () => pick(null) }, icon('check', 17), 'Gefüttert, ohne abzuziehen')]);
+    h('div', { class: 'meta', style: 'margin:0 0 8px' }, 'Was gab es? Mehrere antippen – Mengen werden vom Vorrat abgezogen (auf – stellen = nicht abziehen).'),
+    foods.length ? list : h('p', { class: 'hint' }, 'Noch kein Futter im Vorrat. Leg es im Vorrat an und wähle bei „Für wen?“ die ' + PET_KIND[kind][2] + '.'),
+    go]);
 }
-async function doFeed(pets, slot, food, amount){
-  const day = todayStr(), per = food && amount ? pets.map(p => portionOf(p, slot)) : [];
+async function doFeed(pets, slot, picks){
+  // Rückwärts-kompatibel: doFeed(pets, slot, food, amount)
+  if (!Array.isArray(picks)) picks = picks ? [{ food: picks, amount: arguments[3] }] : [];
+  const day = todayStr(), per = pets.map(p => pets.length > 1 && isCat(p) ? portionOf(p, slot) : 1);
   const sumP = per.reduce((a, b) => a + b, 0) || 1;
   const rows = pets.map((p, i) => { const r = { pet_id: p.id, slot, day, user_id: me() }; const id = uuid(); if (id) r.id = id;
-    if (food){ r.pantry_id = food.id; r.amount = Math.round(amount * per[i] / sumP * 100) / 100; } return r; });
+    if (picks.length){
+      r.items = picks.map(({ food, amount }) => ({ id: food.id, name: food.name, unit: food.unit || null, amount: amount ? Math.round(amount * per[i] / sumP * 1000) / 1000 : null }));
+      r.pantry_id = picks[0].food.id; r.amount = r.items[0].amount;
+    } return r; });
   state.feedings.push(...rows.map(r => Object.assign({ created_at: nowIso() }, r))); render(); vibe(15); sound('done');
   let res = await sb.from('feedings').insert(rows);
   if (res.error && /column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || ''))){
-    res = await sb.from('feedings').insert(rows.map(r => { const c = Object.assign({}, r); delete c.pantry_id; delete c.amount; return c; }));
+    res = await sb.from('feedings').insert(rows.map(r => { const c = Object.assign({}, r); delete c.items; return c; }));
+    if (res.error && /column|schema cache|PGRST204/i.test((res.error.message || '') + (res.error.code || '')))
+      res = await sb.from('feedings').insert(rows.map(r => { const c = Object.assign({}, r); delete c.items; delete c.pantry_id; delete c.amount; return c; }));
+    if (!res.error) dbWarn('Update 1.4 fehlt – es wird nur die erste Futtersorte gespeichert.');
   }
   if (res.error){ toast('Fehler: ' + res.error.message); reload('feedings'); return; }
   rows.forEach(() => logAct('feed'));
-  let prevQty = null;
-  if (food && amount && food.qty != null){
-    prevQty = { qty: food.qty, level: food.level };
+  const prevQ = [];
+  for (const { food, amount } of picks){
+    if (!amount || food.qty == null) continue;
+    prevQ.push([food.id, { qty: food.qty, level: food.level }]);
     const q = Math.max(0, Math.round((Number(food.qty) - amount) * 100) / 100);
     const ch = { qty: q, updated_at: nowIso() }; ch.level = food.min_qty != null ? levelFor(q, food.min_qty, food.level) : q === 0 ? 'leer' : food.level === 'voll' && q <= 2 ? 'wenig' : food.level;
     Object.assign(food, ch);
     await sb.from('pantry').update(ch).eq('id', food.id);
   }
   reload('feedings', 'pantry');
-  const msg = pets.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(pets[0]) + (food && amount ? ' · −' + fmtNum(amount) + ' ' + unitPl(food.unit, amount) + ' ' + food.name : '');
+  const msg = pets.map(p => p.name).join(' & ') + ' gefüttert ' + petEmoji(pets[0]) + (picks.length ? ' · ' + picks.map(x => x.food.name).join(', ') : '');
   toast(msg, async () => {
     for (const r of rows) await sb.from('feedings').delete().eq('pet_id', r.pet_id).eq('slot', slot).eq('day', day);
-    if (prevQty) await sb.from('pantry').update(prevQty).eq('id', food.id);
+    for (const [id, pq] of prevQ) await sb.from('pantry').update(pq).eq('id', id);
     reload('feedings', 'pantry');
   });
-  if (pets.some(p => p.kind === 'kaninchen')) rabbitCheck();
+  if (pets.some(p => p.kind === 'kaninchen') && !picks.length) rabbitCheck();
 }
 async function unFeed(p, slot, f){
   state.feedings = state.feedings.filter(x => x !== f); render();
   if (!await run(sb.from('feedings').delete().eq('id', f.id))) return;
-  const food = f.pantry_id && f.amount ? state.pantry.find(x => x.id === f.pantry_id) : null;
-  if (food && food.qty != null){ const q = Math.round((Number(food.qty) + Number(f.amount)) * 100) / 100; await sb.from('pantry').update({ qty: q, level: food.level === 'leer' ? 'wenig' : food.level }).eq('id', food.id); }
+  let back = 0;
+  for (const it of feedItems(f)){
+    const food = it.amount ? state.pantry.find(x => x.id === it.id) : null;
+    if (food && food.qty != null){ back++; const q = Math.round((Number(food.qty) + Number(it.amount)) * 100) / 100; await sb.from('pantry').update({ qty: q, level: food.level === 'leer' ? 'wenig' : food.level }).eq('id', food.id); }
+  }
   reload('feedings', 'pantry');
-  toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen' + (food ? ' · Futter zurückgebucht' : ''));
+  toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen' + (back ? ' · Futter zurückgebucht' : ''));
 }
 function rabbitCheck(){
   if (local('rabbitcheck', '') === todayStr()) return;
@@ -4860,6 +5027,8 @@ function settingsSheet(){
     colorInput(safeColor(p.accent) || '#e85d3f', c => { saveP({ accent: c }); drawAcc(); }),
     ...(safeColor(p.accent) ? [h('span', { class: 'sw on', style: 'background:' + p.accent })] : []));
   drawAcc();
+  const modeWrap = h('div', {});
+  const uiSel = chipSelect([{ v: 'bento', l: [icon('grid', 15), 'Kacheln'] }, { v: 'klassisch', l: [icon('list', 15), 'Klassisch'] }], uiMode(), v => { setLocal('ui', v); applyTheme(); render(); modeWrap.style.display = v === 'bento' ? 'none' : ''; });
   const mode = chipSelect([{ v: 'auto', l: [icon('phone', 15), 'Automatisch'] }, { v: 'light', l: [icon('sun', 15), 'Hell'] }, { v: 'dark', l: [icon('moon', 15), 'Dunkel'] }], p.mode || 'auto', v => saveP({ mode: v }));
   const bg = chipSelect(BGS.map(([v, l]) => ({ v, l })), p.bg || 'plain', v => saveP({ bg: v }));
   const font = chipSelect(FONTS.map(([v, l]) => ({ v, l })), p.font || 'normal', v => saveP({ font: v }));
@@ -4939,9 +5108,10 @@ function settingsSheet(){
       field('Dein Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An eurem Geburtstag feiert die App mit 🎂')),
       field('Deine Farbe', colors)),
     group('Aussehen',
-      field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Jede Farbwelt hat eine helle und eine dunkle Variante.')),
+      field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, uiMode() === 'bento' ? 'Färbt im Kachel-Design den dunklen Hintergrund leicht ein.' : 'Jede Farbwelt hat eine helle und eine dunkle Variante.')),
       field('Akzentfarbe', accents),
-      field('Hell oder dunkel', mode),
+      field('Design', uiSel, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Kacheln = neues dunkles Design. Gilt nur für dieses Handy.')),
+      (modeWrap.style.display = uiMode() === 'bento' ? 'none' : '', modeWrap.append(field('Hell oder dunkel', mode)), modeWrap),
       field('Schriftgröße', font),
       field('Ecken', shape),
       field('Hintergrund', bg),

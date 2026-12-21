@@ -1274,11 +1274,18 @@ async function run(promise, okMsg){
   return true;
 }
 async function deleteRow(table, row, msg){
+  let kids = [];
+  if (table === 'pets'){ const r = await allRows(() => sb.from('feedings').select('*').eq('pet_id', row.id)); kids = r.error ? state.feedings.filter(f => f.pet_id === row.id).map(cleanRow) : r.data; }
+  const linked = table === 'menu_items' ? state.orders.filter(o => o.menu_item_id === row.id).map(o => o.id) : [];
   if (!await run(sb.from(table).delete().eq('id', row.id))) return false;
+  if (table === 'expenses' && row.contract_id && row.period) await setCfg('fix_skip', cfg('fix_skip', []).concat([row.contract_id + ':' + row.period]).slice(-60));
   const clean = cleanRow(row);
   const tr = await toTrash(table, [clean]);
   reload(table, 'trash');
-  toast(msg, async () => { if (await run(sb.from(table).insert(clean), 'Wiederhergestellt')){ if (tr.length) await sb.from('trash').delete().in('id', tr); reload(table, 'trash'); } });
+  toast(msg, async () => { if (await run(sb.from(table).insert(clean), 'Wiederhergestellt')){
+    if (kids.length){ await sb.from('feedings').insert(kids); reload('feedings'); }
+    if (linked.length){ await sb.from('orders').update({ menu_item_id: row.id }).in('id', linked); reload('orders'); }
+    if (tr.length) await sb.from('trash').delete().in('id', tr); reload(table, 'trash'); } });
   return true;
 }
 async function changeRow(table, row, changes, msg, onUndo){
@@ -1594,7 +1601,7 @@ function viewToday(){
     contractsDueCard(),
     forMe.length ? [h('div', { class: 'section' }, icon('bell', 15), 'Wünsche an dich'), forMe.map(orderCard)] : null,
     answers.length ? [h('div', { class: 'section' }, icon('message', 15), 'Antwort auf deine Wünsche'), answers.map(orderCard)] : null,
-    goalsCard(),
+    nextGoalsCard(),
     toRate.length ? h('div', { class: 'card' }, cardHead('star', 'Noch bewerten'),
       toRate.map(o => h('div', { class: 'pline', onclick: () => rateSheet(o) }, h('span', { class: 'e' }, dishEmoji(o)),
         h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, o.dish), h('div', { class: 'meta' }, dayLabel(localDay(o.finished_at || o.created_at)))),
@@ -1785,10 +1792,16 @@ function cleanIng(raw){
   const c = String(raw).replace(/^\s*[\d.,\/½¼¾]+\s*(g|kg|ml|l|el|tl|stk|stück|prise|prisen|dose|dosen|pck|packung|becher|bund|zehe|zehen|scheibe|scheiben|tasse|tassen)?\.?\s+/i, '').trim();
   return c || String(raw).trim();
 }
+function ingMatch(pn, n){
+  if (!pn) return false; if (pn === n) return true;
+  const short = (w, text) => text.split(' ').some(x => x === w || ['e', 'n', 'er', 's', 'en'].some(e => x === w + e));
+  if (n.length <= 3 ? short(n, pn) : pn.includes(n)) return true;
+  return pn.length <= 3 ? short(pn, n) : n.includes(pn);
+}
 function ingStatus(raw){
   const n = norm(cleanIng(raw));
   if (!n) return { st: 'fehlt' };
-  const cands = state.pantry.filter(p => { const pn = norm(p.name); return forWhom(p).includes('menschen') && pn && (pn.includes(n) || (pn.length >= 3 && n.includes(pn))); });
+  const cands = state.pantry.filter(p => { const pn = norm(p.name); return forWhom(p).includes('menschen') && ingMatch(pn, n); });
   if (!cands.length) return { st: 'fehlt' };
   const rank = { voll: 0, wenig: 1, leer: 2 };
   cands.sort((a, b) => rank[a.level] - rank[b.level]);
@@ -2230,7 +2243,7 @@ function nextGoals(n = 2){
     .map(a => Object.assign(a, { r: (a.v - a.prev) / (a.next - a.prev), left: a.next - a.v }))
     .sort((a, b) => a.left - b.left || b.r - a.r).slice(0, n);
 }
-function goalsCard(){
+function nextGoalsCard(){
   const g = nextGoals();
   if (!g.length) return null;
   return h('div', { class: 'card' }, cardHead('trophy', 'Fast geschafft', h('button', { class: 'link', onclick: () => { state.essenView = 'statistik'; setTab('essen'); } }, 'Alle', icon('chev-right', 16))),
@@ -2246,7 +2259,8 @@ function weekCard(){
   const t = iso => iso && new Date(iso).getTime() >= since;
   const food = state.orders.filter(o => o.status === 'fertig' && t(o.finished_at));
   const rs = state.ratings.filter(r => food.some(o => o.id === r.order_id && revealed(o)));
-  const tasks = state.tasks.filter(x => t(x.done_at)).length;
+  const from7 = ymd(addDays(today0(), -6));
+  const tasks = state.profiles.reduce((n, p) => n + Object.entries(actDays(p.id, 'task_done')).reduce((a, [d, v]) => a + (d >= from7 ? v : 0), 0), 0);
   const waste = state.plog.filter(l => l.action === 'weggeworfen' && t(l.created_at)).length;
   return h('div', { class: 'card' }, cardHead('calendar', 'Letzte 7 Tage'),
     h('div', { class: 'tiles', style: 'margin:4px 0 0;grid-template-columns:repeat(4,1fr)' },
@@ -2535,6 +2549,13 @@ function petSheet(existing = null){
 // ---------- Haushaltsbuch ----------
 const EUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
 const EXP_CATS = [['Lebensmittel', 'cart'], ['Fixkosten', 'file'], ['Haushalt', 'home'], ['Tiere', 'paw'], ['Wohnen', 'file'], ['Restaurant', 'utensils'], ['Freizeit', 'heart'], ['Sonstiges', 'tag']];
+// „1.234,56", „1.200", „12,50" und „12.50" richtig lesen
+function parseNum(str){
+  let v = String(str == null ? '' : str).replace(/[^\d,.-]/g, '');
+  if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+  return parseFloat(v);
+}
 const expIcon = c => (EXP_CATS.find(x => x[0] === c) || [0, 'tag'])[1];
 function balances(){
   const b = {}; state.profiles.forEach(p => { b[p.id] = 0; });
@@ -2580,7 +2601,7 @@ function viewMoney(){
       h('div', { class: 'emoji', style: 'width:36px;height:36px' }, icon(expIcon(e.category), 18)),
       h('div', { class: 'grow' }, h('div', { class: 'title' }, e.title), h('div', { class: 'meta' }, h('span', {}, dayLabel(String(e.day))), e.paid_by ? who(e.paid_by) : null, e.split === false ? h('span', {}, 'nicht geteilt') : null)),
       h('b', {}, eur(Number(e.amount || 0)))), () => rowMenu('expenses', e, e.title, () => expenseSheet(e))))]
-      : empty('wallet', 'Noch keine Ausgaben', 'Trag mit + ein, was ihr ausgebt. Geteilte Ausgaben werden 50/50 verrechnet.'));
+      : empty('wallet', 'Noch keine Ausgaben', 'Trag mit + ein, was ihr ausgebt. Geteilte Ausgaben werden automatisch verrechnet.'));
 }
 function expenseSheet(existing = null, pre = {}){
   const e = existing || pre;
@@ -2591,12 +2612,12 @@ function expenseSheet(existing = null, pre = {}){
   const day = h('input', { type: 'date', value: e.day || todayStr() });
   const split = h('input', { type: 'checkbox', class: 'switch', checked: e.split !== false ? true : null });
   const save = h('button', { class: 'btn primary block', onclick: async () => {
-    const a = parseFloat(String(amount.value).replace(/[^\d,.-]/g, '').replace(',', '.'));
+    const a = parseNum(amount.value);
     if (!(a > 0)) return amount.focus();
     if (!title.value.trim()) return title.focus();
     const row = { amount: Math.round(a * 100) / 100, title: title.value.trim(), category: cat.get(), paid_by: payer.get(), day: day.value || todayStr(), split: split.checked, kind: 'expense', split_pct: Math.round(shareOf(payer.get()) * 100) };
     save.disabled = true;
-    if (existing && existing.split_pct != null) row.split_pct = existing.split_pct;
+    if (existing && existing.split_pct != null && existing.paid_by === row.paid_by) row.split_pct = existing.split_pct;
     const sendE = r => existing ? sb.from('expenses').update(r).eq('id', existing.id) : sb.from('expenses').insert(r);
     let rs = await sendE(row);
     if (rs.error && /split_pct|column|schema cache|PGRST204/i.test((rs.error.message || '') + (rs.error.code || ''))){ delete row.split_pct; rs = await sendE(row); }
@@ -2611,7 +2632,7 @@ function expenseSheet(existing = null, pre = {}){
       icon(expIcon(x.category), 13), x.title)))) : null;
   const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [recentE, field('Betrag', amount), field('Wofür?', withMic(title)), field('Kategorie', cat),
     field('Wer hat bezahlt?', payer), field('Datum', day),
-    h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch 50/50 teilen'), split)), save, del]);
+    h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch teilen (' + splitCfg().pct + '/' + (100 - splitCfg().pct) + ')'), split)), save, del]);
   if (!existing) setTimeout(() => amount.focus(), 250);
 }
 
@@ -2674,7 +2695,7 @@ function contractSheet(existing = null){
   end.addEventListener('change', upd); end.addEventListener('input', upd); nval.addEventListener('input', upd); upd();
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     if (!name.value.trim()) return name.focus();
-    const cv = parseFloat(String(cost.value).replace(/[^\d,.-]/g, '').replace(',', '.'));
+    const cv = parseNum(cost.value);
     const row = { name: name.value.trim(), provider: provider.value.trim() || null, category: cat.get(), cost: cv > 0 ? Math.round(cv * 100) / 100 : null, cost_interval: ival.get(),
       end_date: end.value || null, notice_value: Number(nval.value) || 0, notice_unit: nunit.get(), renew_months: renew.get(), notes: notes.value.trim() || null,
       auto_expense: auto.checked, paid_by: auto.checked ? cpay.get() : null, split: csplit.checked };
@@ -2878,10 +2899,26 @@ const levelFor = (qty, min, cur) => {
   if (min != null && min !== '' ) return 'voll';
   return cur === 'leer' ? 'voll' : cur;
 };
+// Was sich beim Kauf ändert: „leer" zählt als 0, altes Haltbarkeitsdatum weg
+function boughtChange(p){
+  const empty = p.level === 'leer', have = empty ? 0 : Number(p.qty) || 0, ch = { level: 'voll', updated_at: nowIso() };
+  if (empty){ ch.best_before = null; ch.opened_at = null; }
+  if (p.qty != null){
+    const min = p.min_qty != null ? Number(p.min_qty) : null;
+    if (['g', 'ml', 'kg', 'l'].includes(p.unit)) ch.qty = have > (min || 0) ? have : min ? min + qtyStep(p.unit) : null;
+    else ch.qty = Math.max(have + 1, min != null ? min + 1 : 1);
+  }
+  return ch;
+}
+async function buyItem(p){
+  const ch = boughtChange(p), log = logBought(p);
+  await changeRow('pantry', p, ch, p.name + ' gekauft ✓', async () => unlogBought([await log]));
+}
+async function unlogBought(ids){ ids = ids.filter(Boolean); if (!ids.length) return; await sb.from('pantry_log').delete().in('id', ids); reload('pantry_log'); }
 async function logBought(p){
   const r = { name: p.name, action: 'gekauft', pantry_id: p.id }; const id = uuid(); if (id) r.id = id;
   state.plog.unshift(Object.assign({ created_at: nowIso(), created_by: me() }, r));
-  await insertLog(r);
+  await insertLog(r); return id;
 }
 
 // ---------- Was koche ich heute? ----------
@@ -3064,7 +3101,7 @@ function setupTabSwipe(){
 
 // ---------- Backup wiederherstellen & CSV ----------
 const RESTORE_TABLES = [['menu_items', 'Gerichte'], ['orders', 'Wünsche'], ['ratings', 'Bewertungen'], ['tasks', 'Aufgaben'], ['pantry', 'Vorrat'], ['pantry_log', 'Vorrat-Verlauf'],
-  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['app_settings', 'Einstellungen']];
+  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['activity', 'Eigene Punkte'], ['app_settings', 'Einstellungen']];
 function restoreSheet(){
   const file = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
   const box = h('div', {}, h('p', { class: 'hint' }, 'Wähle eine Backup-Datei (unser-zuhause-backup-….json). Danach siehst du, was drin ist.'),
@@ -3083,9 +3120,9 @@ function restoreSheet(){
     const go = h('button', { class: 'btn primary block', style: 'margin-top:12px', onclick: async () => {
       go.disabled = true; go.textContent = 'Stelle wieder her …'; let n = 0, err = null;
       for (const [k] of avail){ if (!sel.has(k)) continue;
-        const rows = data[k].map(r => { const c = Object.assign({}, r); Object.keys(c).forEach(x => { if (x.startsWith('_')) delete c[x]; }); return c; });
+        const rows = data[k].filter(r => !['ratings', 'activity'].includes(k) || r.user_id === me()).map(r => { const c = Object.assign({}, r); Object.keys(c).forEach(x => { if (x.startsWith('_')) delete c[x]; }); return c; });
         for (let i = 0; i < rows.length; i += 200){
-          const r = await sb.from(k).upsert(rows.slice(i, i + 200), { onConflict: k === 'app_settings' ? 'key' : 'id', ignoreDuplicates: mode === 'missing' });
+          const r = await sb.from(k).upsert(rows.slice(i, i + 200), { onConflict: k === 'app_settings' ? 'key' : k === 'ratings' ? 'order_id,user_id' : 'id', ignoreDuplicates: mode === 'missing' });
           if (r.error){ err = k + ': ' + r.error.message; break; } n += Math.min(200, rows.length - i);
         }
         if (err) break;
@@ -3272,7 +3309,7 @@ function deviceSheet(existing = null){
   const name = h('input', { placeholder: 'z. B. Waschmaschine', value: d.name || '' });
   const brand = h('input', { placeholder: 'Marke / Modell (optional)', value: d.brand || '' });
   const bought = h('input', { type: 'date', value: d.bought_on || '' });
-  const war = chipSelect([{ v: 0, l: 'Keine' }, { v: 12, l: '1 Jahr' }, { v: 24, l: '2 Jahre' }, { v: 36, l: '3 Jahre' }, { v: 60, l: '5 Jahre' }], d.warranty_months != null ? Number(d.warranty_months) : 24, () => upd());
+  const war = chipSelect([{ v: 0, l: 'Keine' }, { v: 12, l: '1 Jahr' }, { v: 24, l: '2 Jahre' }, { v: 36, l: '3 Jahre' }, { v: 60, l: '5 Jahre' }], Number(d.warranty_months) || 0, () => upd());
   const info = h('div', { class: 'meta', style: 'margin-top:6px' });
   const upd = () => { const we = warrantyEnd({ bought_on: bought.value, warranty_months: war.get() }); info.textContent = we ? 'Garantie bis ' + fmtDate(we) + (dayDiff(we) < 0 ? ' (abgelaufen)' : ' (noch ' + dayDiff(we) + ' Tage)') : ''; };
   bought.addEventListener('change', upd); upd();
@@ -3324,22 +3361,25 @@ function goalSheet(existing = null){
   const target = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Zielbetrag in €', value: g.target != null ? String(g.target).replace('.', ',') : '' });
   const due = h('input', { type: 'date', value: g.due_date || '' });
   const deps = (Array.isArray(g.deposits) ? g.deposits : []).slice();
+  const fresh = [];
   const depBox = h('div', {});
   const amt = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Betrag', style: 'width:120px' });
   const drawD = () => depBox.replaceChildren(...deps.slice().reverse().slice(0, 12).map(x => h('div', { class: 'mline' }, avatar(x.uid, 20), h('span', { class: 'grow' }, fmtDate(x.d)), h('b', { style: Number(x.amt) < 0 ? 'color:var(--late)' : '' }, (Number(x.amt) > 0 ? '+' : '') + eur(x.amt)))));
   drawD();
-  const pctOf = list => { const t = parseFloat(String(target.value).replace(',', '.')) || Number(g.target) || 0; return t ? list.reduce((a, x) => a + Number(x.amt), 0) / t * 100 : 0; };
+  const pctOf = list => { const t = parseNum(target.value) || Number(g.target) || 0; return t ? list.reduce((a, x) => a + Number(x.amt), 0) / t * 100 : 0; };
   const addDep = sign => {
-    const v = parseFloat(String(amt.value).replace(/[^\d,.-]/g, '').replace(',', '.')); if (!(v > 0)) return amt.focus();
+    const v = parseNum(amt.value); if (!(v > 0)) return amt.focus();
     const before = pctOf(deps);
-    deps.push({ d: todayStr(), amt: Math.round(sign * v * 100) / 100, uid: me() }); amt.value = ''; drawD();
+    const dep = { d: todayStr(), amt: Math.round(sign * v * 100) / 100, uid: me() }; deps.push(dep); fresh.push(dep); amt.value = ''; drawD();
     const after = pctOf(deps), m = [25, 50, 75, 100].filter(x => before < x && after >= x).pop();
     if (m){ confetti(m === 100 ? 200 : 90); vibe([30, 40, 30]); toast(m === 100 ? '🎉 Sparziel erreicht!' : '🎉 ' + m + ' % geschafft!'); }
   };
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     if (!name.value.trim()) return name.focus();
-    const t = parseFloat(String(target.value).replace(/[^\d,.-]/g, '').replace(',', '.')); if (!(t > 0)) return target.focus();
-    const row = { name: name.value.trim(), emoji: emo, target: Math.round(t * 100) / 100, due_date: due.value || null, deposits: deps };
+    const t = parseNum(target.value); if (!(t > 0)) return target.focus();
+    if (parseNum(amt.value) > 0){ toast('Erst „Einzahlen“ oder „Entnehmen“ antippen'); return; }
+    const cur = existing && state.savings.find(x => x.id === existing.id);
+    const row = { name: name.value.trim(), emoji: emo, target: Math.round(t * 100) / 100, due_date: due.value || null, deposits: cur ? (Array.isArray(cur.deposits) ? cur.deposits : []).concat(fresh) : deps };
     save.disabled = true;
     const r = await (existing ? sb.from('savings').update(row).eq('id', existing.id) : sb.from('savings').insert(row));
     if (r.error && /savings|relation|schema cache|PGRST/i.test((r.error.message || '') + (r.error.code || ''))){ save.disabled = false; dbWarn('Sparziele brauchen das SQL-Update 1.3.'); return; }
@@ -3440,7 +3480,15 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.sca
 // ---------- Changelog ----------
 const CHANGELOG = [
   ['1.4.5', 'Große Fehlersuche', [
-    'Bewertungen laden wieder richtig']],
+    'Sicherheit: Nur noch ihr zwei könnt auf eure Daten zugreifen',
+    'Bewertungen laden wieder richtig',
+    '„Fast geschafft“ mit den nächsten Erfolgen ist zurück auf der Heute-Seite',
+    'Beträge wie 1.234,56 € werden richtig gelesen',
+    'Gekauft: Menge und Haltbarkeit stimmen danach, Rückgängig zählt nicht mehr als Einkauf',
+    'Gelöschte Fixkosten tauchen im selben Monat nicht wieder auf',
+    'Zutaten-Check: „Ei“ passt nicht mehr zu „Reis“',
+    'Backup enthält jetzt auch Punkte und alle Fütterungen',
+    'Wochenrückblick zählt wiederkehrende Aufgaben richtig']],
   ['1.4.4', 'Fehler bei Punkten behoben', [
     'Aufgabe oder Fütterung zurückgenommen? Die Punkte werden jetzt wieder abgezogen',
     'Alte Punkte, Serien und Erfolge gehen nicht mehr verloren, egal wie viel ihr eintragt',
@@ -3856,7 +3904,7 @@ async function unFeed(p, slot, f){
   let back = 0;
   for (const it of feedItems(f)){
     const food = it.amount ? state.pantry.find(x => x.id === it.id) : null;
-    if (food && food.qty != null){ back++; const q = Math.round((Number(food.qty) + Number(it.amount)) * 100) / 100; await sb.from('pantry').update({ qty: q, level: food.level === 'leer' ? 'wenig' : food.level }).eq('id', food.id); }
+    if (food && food.qty != null){ back++; const q = Math.round((Number(food.qty) + Number(it.amount)) * 100) / 100; await sb.from('pantry').update({ qty: q, level: food.min_qty != null ? levelFor(q, food.min_qty, food.level) : q > 2 ? 'voll' : food.level === 'leer' ? 'wenig' : food.level }).eq('id', food.id); }
   }
   reload('feedings', 'pantry');
   toast(p.name + ': ' + SLOT_L[slot] + ' wieder offen' + (back ? ' · Futter zurückgebucht' : ''));
@@ -3956,6 +4004,7 @@ async function ensureFixedCosts(){
       const anchor = parseD(c.end_date || localDay(c.created_at)), ai = anchor.getFullYear() * 12 + anchor.getMonth();
       if (((mi - ai) % n + n) % n !== 0) continue;
       if (state.expenses.some(e => e.contract_id === c.id && e.period === period)) continue;
+      if (cfg('fix_skip', []).includes(c.id + ':' + period)) continue;
       const payer = c.paid_by || me();
       const row = { title: c.name, amount: Number(c.cost), category: 'Fixkosten', paid_by: payer, day: period + '-01', split: c.split !== false, kind: 'expense', contract_id: c.id, period, split_pct: Math.round(shareOf(payer) * 100) };
       const r = await sb.from('expenses').insert(row);
@@ -4058,7 +4107,7 @@ function selectBar(){
   const b = (ic, l, fn, cls) => h('button', { class: 'selact' + (cls ? ' ' + cls : ''), disabled: ids.length ? null : true, onclick: fn }, icon(ic, 18), h('span', {}, l));
   const acts = type === 'pantry' ? [
     b('check', 'Verbraucht', () => batchGone(rows, 'verbraucht')), b('trash', 'Weggew.', () => batchGone(rows, 'weggeworfen')),
-    b('cart', 'Gekauft', () => { rows.forEach(logBought); batchChange('pantry', rows, { level: 'voll', updated_at: nowIso() }, rows.length + ' wieder da ✓'); }),
+    b('cart', 'Gekauft', () => batchBought(rows)),
     b('archive', 'Ort', () => moveSheet(rows)), b('x', 'Löschen', () => batchDelete('pantry', rows), 'danger')]
   : [b('check', 'Erledigt', () => batchDone(rows)),
     b('calendar', 'Morgen', () => batchChange('tasks', rows, { due_date: ymd(addDays(new Date(), 1)) }, rows.length + ' auf morgen verschoben')),
@@ -4068,6 +4117,17 @@ function selectBar(){
       h('b', { class: 'grow' }, ids.length + ' ausgewählt'),
       h('button', { class: 'link', onclick: () => { state.sel.ids = all ? new Set() : new Set(visible.map(x => x.id)); render(); } }, all ? 'Keine' : 'Alle')),
     h('div', { class: 'selacts' }, acts));
+}
+async function batchBought(rows){
+  if (!rows.length) return;
+  state.sel = null; syncTrap(); const prevs = [], ids = [];
+  for (const p of rows){
+    const ch = boughtChange(p), prev = {}; for (const k of Object.keys(ch)) prev[k] = p[k] === undefined ? null : p[k];
+    if (!await run(sb.from('pantry').update(ch).eq('id', p.id))) break;
+    Object.assign(p, ch); prevs.push([p.id, prev]); ids.push(await logBought(p));
+  }
+  render(); reload('pantry', 'pantry_log');
+  if (prevs.length) toast(prevs.length + ' wieder da ✓', async () => { for (const [id, pr] of prevs) await sb.from('pantry').update(pr).eq('id', id); await unlogBought(ids); reload('pantry'); });
 }
 async function batchChange(table, rows, ch, msg){
   if (!rows.length) return;
@@ -4264,7 +4324,7 @@ function recentExpenses(){
 const qtyStep = u => ['g', 'ml'].includes(u) ? 100 : ['kg', 'l'].includes(u) ? 0.5 : 1;
 async function bumpQty(p, dir){
   const st = qtyStep(p.unit);
-  const q = Math.max(0, Math.round(((Number(p.qty) || 0) + dir * st) * 100) / 100);
+  const q = Math.max(0, Math.round(((p.level === 'leer' ? 0 : Number(p.qty) || 0) + dir * st) * 100) / 100);
   const ch = { qty: q, updated_at: nowIso() };
   ch.level = levelFor(q, p.min_qty, p.level);
   vibe(8);
@@ -4516,9 +4576,7 @@ function shopCard(buy){
 }
 function quickBought(p, row){
   row.classList.add('got'); vibe(12);
-  const ch = { level: 'voll', updated_at: nowIso() };
-  if (p.qty != null) ch.qty = Math.max(Number(p.qty) || 0, Number(p.min_qty) || 1);
-  setTimeout(() => { logBought(p); changeRow('pantry', p, ch, p.name + ' gekauft ✓'); }, 320);
+  setTimeout(() => buyItem(p), 320);
 }
 function buyRow(p){
   const row = h('div', { class: 'srow' + (p.level === 'leer' ? ' empty' : '') });
@@ -4532,17 +4590,6 @@ function buyRow(p){
   longPress(row, () => pantryMenu(p));
   return swipeable(row, {
     right: { icon: 'check', label: 'Gekauft', color: 'var(--ok)', fn: () => quickBought(p, row) },
-    left: { icon: 'trash', label: 'Entfernen', color: 'var(--late)', fn: () => deleteRow('pantry', p, p.name + ' entfernt') } });
-}
-function buyRowOld(p){
-  const row = h('div', { class: 'item' }, thumb(p),
-    h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
-      h('div', { class: 'meta' }, h('span', { class: p.level === 'leer' ? 'late' : 'warnc' }, p.level === 'leer' ? 'leer' : 'wird knapp'), p.min_qty != null && p.qty != null ? h('span', {}, '📌 ' + fmtNum(p.qty) + ' / mind. ' + fmtNum(p.min_qty)) : null, p.location ? h('span', {}, icon(locIcon(p.location), 13), p.location) : null)),
-    h('button', { class: 'buy', onclick: () => itemSheet(p, {}, true) }, icon('check', 15), 'Gekauft'));
-  if (selOn('pantry')) return selWrap('pantry', p.id, row);
-  longPress(row, () => pantryMenu(p));
-  return swipeable(row, {
-    right: { icon: 'check', label: 'Gekauft', color: 'var(--ok)', fn: () => { logBought(p); changeRow('pantry', p, { level: 'voll', updated_at: nowIso() }, p.name + ' ist wieder da ✓'); } },
     left: { icon: 'trash', label: 'Entfernen', color: 'var(--late)', fn: () => deleteRow('pantry', p, p.name + ' entfernt') } });
 }
 function pantryRow(p){
@@ -4607,7 +4654,7 @@ async function shareList(items){
 }
 function itemSheet(existing = null, pre = {}, restock = false){
   const p = Object.assign({}, existing || {}, pre);
-  if (restock){ p.level = 'voll'; p.best_before = null; p.opened_at = null; if (!(Number(p.qty) > 0)) p.qty = null; }
+  if (restock){ p.level = 'voll'; p.best_before = null; p.opened_at = null; if (!(Number(p.qty) > 0) || (existing && existing.level === 'leer')) p.qty = null; }
   const name = h('input', { placeholder: 'z. B. Milch', value: p.name || '' });
   const shortBtn = h('button', { type: 'button', class: 'btn sm ghost', style: 'margin-top:6px', onclick: () => {
     const sn = shortName(name.value, p.brand); if (sn && sn !== name.value){ name.value = sn; name.dispatchEvent(new Event('input')); } } }, icon('pencil', 14), 'Namen kürzen');
@@ -4664,7 +4711,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
   const bbChips = h('div', { class: 'chips' },
     h('button', { type: 'button', class: 'chip', onclick: () => cameraSheet('mhd', d => { bb.value = d; upd(); }) }, icon('camera', 15), 'Foto'),
     dq('+3 Tage', bb, () => plusDays(3)), dq('+1 Woche', bb, () => plusDays(7)),
-    dq('+1 Monat', bb, () => { const d = new Date(); d.setMonth(d.getMonth() + 1); return ymd(d); }), dq('Keins', bb, () => ''));
+    dq('+1 Monat', bb, () => { return ymd(addMonths(new Date(), 1)); }), dq('Keins', bb, () => ''));
   const openChips = h('div', { class: 'chips' }, dq('Noch zu', opened, () => ''), dq('Heute geöffnet', opened, todayStr));
   const save = h('button', { class: 'btn primary block', onclick: async () => {
     const n = name.value.trim(); if (!n) return name.focus();
@@ -4885,10 +4932,10 @@ function addRepeat(d, rep){
   else if (rep === 'weekly') n.setDate(n.getDate() + 7);
   else if (rep === 'biweekly') n.setDate(n.getDate() + 14);
   else if (rep === 'every4w') n.setDate(n.getDate() + 28);
-  else if (rep === 'monthly') n.setMonth(n.getMonth() + 1);
-  else if (rep === 'quarterly') n.setMonth(n.getMonth() + 3);
-  else if (rep === 'halfyearly') n.setMonth(n.getMonth() + 6);
-  else if (rep === 'yearly') n.setFullYear(n.getFullYear() + 1);
+  else if (rep === 'monthly') return addMonths(n, 1);
+  else if (rep === 'quarterly') return addMonths(n, 3);
+  else if (rep === 'halfyearly') return addMonths(n, 6);
+  else if (rep === 'yearly') return addMonths(n, 12);
   else n.setDate(n.getDate() + 1);
   return n;
 }
@@ -4963,6 +5010,7 @@ function taskRow(t, plain){
 async function undoRepeatDone(t){
   const ref = taskRef(t, t.done_at), hs = histOf(t);
   const ch = { due_date: localDay(t.done_at) < t.due_date ? localDay(t.done_at) : todayStr(), done_at: null };
+  if (t.remind_time && String(t.remind_time).slice(0, 5) <= new Date().toTimeString().slice(0, 5)) ch.reminded_on = todayStr();
   if (hs.length && new Date(hs[0].at).getTime() === new Date(t.done_at).getTime()) ch.history = hs.slice(1);
   const other = state.profiles.find(p => p.id !== t.assignee);
   if (t.rotate && t.assignee && other) ch.assignee = other.id;
@@ -5071,7 +5119,9 @@ function taskSheet(existing = null, pre = {}){
 async function backup(){
   toast('Erstelle Backup …');
   await loadAll();
-  const data = { app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: state.feedings, expenses: state.expenses, contracts: state.contracts, combos: state.combos,
+  const acts = await allRows(() => sb.from('activity').select('*')), feeds = await allRows(() => sb.from('feedings').select('*'));
+  if (acts.error || feeds.error || state.offline){ toast('Backup braucht eine Internetverbindung – bitte nochmal versuchen'); return; }
+  const data = { activity: acts.data, app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: feeds.data, expenses: state.expenses, contracts: state.contracts, combos: state.combos,
     profiles: state.profiles.map(p => Object.assign({}, p, { avatar: undefined })), menu_items: state.menu, orders: state.orders,
     ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows, devices: state.devices, savings: state.savings };
   const fname = 'unser-zuhause-backup-' + todayStr() + '.json';

@@ -382,7 +382,6 @@ details.help[open] .chev{transform:rotate(90deg)}
 .food.on .fchk{background:var(--accent);border-color:var(--accent)}
 .fstep{display:flex;align-items:center;gap:6px}
 .fstep b{min-width:44px;text-align:center;font-size:13.5px;white-space:nowrap}
-.fedwhat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .amtrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:10px}
 .amtrow b{min-width:34px;text-align:center;font-size:17px}
 .seglite{display:flex;gap:4px}
@@ -445,12 +444,7 @@ main.slide-r{animation:slider .22s ease-out}
 .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#22c55e));border-radius:6px;transition:width .4s}
 .receipt{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:var(--bg);margin-bottom:8px;cursor:zoom-in}
 .petav{background:var(--soft);color:var(--ink);display:inline-grid;place-items:center}
-.feedgrp{padding:6px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .card>.feedgrp:first-of-type{border-top:0;margin-top:0}
-.feedhead{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 4px}
-.feedrow{display:flex;align-items:center;gap:8px;padding:5px 0}
-.feedchip{border:1.5px solid var(--line);border-radius:20px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:5px;background:var(--bg)}
-.feedchip.on{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok);color:var(--ink)}
 .petgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .petcard{background:var(--card);border-radius:var(--r);padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
 .petcard b{font-size:16px;margin-top:4px}
@@ -477,16 +471,14 @@ main.slide-r{animation:slider .22s ease-out}
 :root[data-ui=papier] header h1,:root[data-ui=papier] .hello .big,:root[data-ui=papier] .chead,:root[data-ui=papier] .sheet h2,:root[data-ui=papier] .empty b{font-family:var(--serif)}
 :root[data-ui=papier] header h1{font-weight:700}
 :root[data-ui=papier] .hello .big{font-size:26px;font-style:italic}
-:root[data-ui=papier] .card{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1));background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px)}
+:root[data-ui=papier] .card{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1))}
 :root[data-ui=papier] .item,:root[data-ui=papier] .task,:root[data-ui=papier] .mini,:root[data-ui=papier] .dish,:root[data-ui=papier] .cathead,:root[data-ui=papier] .tile{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1))}
 :root[data-ui=papier] .chead{font-size:17px;color:var(--ink);font-weight:700;border-bottom:2px dashed var(--line);padding-bottom:6px;margin-bottom:8px}
 :root[data-ui=papier] .chead .link{font-family:var(--serif);font-size:14px}
-:root[data-ui=papier] .btn,:root[data-ui=papier] .chip,:root[data-ui=papier] .feedchip,:root[data-ui=papier] .seg,:root[data-ui=papier] .seg button,:root[data-ui=papier] .ibtn,:root[data-ui=papier] input,:root[data-ui=papier] textarea,:root[data-ui=papier] .note,:root[data-ui=papier] .banner{border-radius:calc(7px*var(--rk,1))}
+:root[data-ui=papier] .btn,:root[data-ui=papier] .chip,:root[data-ui=papier] .seg,:root[data-ui=papier] .seg button,:root[data-ui=papier] .ibtn,:root[data-ui=papier] input,:root[data-ui=papier] textarea,:root[data-ui=papier] .note,:root[data-ui=papier] .banner{border-radius:calc(7px*var(--rk,1))}
 :root[data-ui=papier] .btn.ghost{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 70%,transparent)}
 :root[data-ui=papier] .chip{background:transparent;border-style:dashed}
 :root[data-ui=papier] .chip.on,:root[data-ui=papier] .filters .chip.on{border-style:solid;background:var(--accent);color:var(--accent-ink)}
-:root[data-ui=papier] .feedchip{border-style:dashed}
-:root[data-ui=papier] .feedchip.on{border-style:solid;background:color-mix(in srgb,var(--ok) 15%,var(--card));border-color:color-mix(in srgb,var(--ok) 70%,var(--line))}
 :root[data-ui=papier] .streak,:root[data-ui=papier] .note,:root[data-ui=papier] .amtrow,:root[data-ui=papier] .actbtn,:root[data-ui=papier] .food{background:transparent;border:1px dashed var(--line)}
 :root[data-ui=papier] .food.on{background:var(--soft);border-style:solid;border-color:var(--accent)}
 :root[data-ui=papier] .section{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:15px;font-style:italic;color:var(--muted)}
@@ -553,6 +545,48 @@ main.slide-r{animation:slider .22s ease-out}
 .garland .gs{fill:none;stroke:color-mix(in srgb,var(--muted) 45%,var(--bg));stroke-width:1}
 .garland .gm{fill:color-mix(in srgb,var(--accent) 9%,var(--bg));stroke:color-mix(in srgb,var(--accent) 78%,var(--bg));stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
 .garland .gm.b{fill:color-mix(in srgb,var(--muted) 9%,var(--bg));stroke:color-mix(in srgb,var(--muted) 85%,var(--bg))}
+.frow{display:flex;align-items:center;gap:4px}
+.fcol{width:50px;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--muted)}
+.fcol.now{color:var(--accent)}
+.fhead{margin:2px 0 2px}
+.fcount{font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-family:var(--sans,inherit)}
+.fcount.okc{color:var(--ok)}
+.feedgrp{padding:4px 0 8px}
+.feedgrp+.feedgrp{border-top:1px solid var(--line);padding-top:10px}
+.feedgrp:last-child{padding-bottom:0}
+.feedrow{padding:5px 0}
+.fpet{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;color:var(--ink)}
+.fpet .grow{min-width:0}.fpet b{display:block;font-size:15.5px}
+.ffood{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ffood.group{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:5px 0 3px 48px}
+.ffood.group span{overflow:hidden;text-overflow:ellipsis}
+.feedchip{position:relative;width:38px;height:38px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);display:grid;place-items:center;transition:transform .12s}
+.feedchip:active{transform:scale(.9)}
+.feedchip.now{border:2px solid var(--accent);background:var(--soft)}
+.feedchip.on{border:2px solid var(--ok)}
+.feedchip .av{box-shadow:none!important}
+.feedchip i{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
+.fall{margin-top:8px;padding:9px}
+.fdone{display:flex;align-items:center;gap:12px;cursor:pointer}
+.fstack{display:flex}.fstack>*{box-shadow:0 0 0 2px var(--card)}.fstack>*+*{margin-left:-11px}
+.fdone>.ico:last-child{color:var(--muted)}
+.fdet{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.fdet>b{width:72px;flex:none}
+.tlist{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+:root[data-ui=papier] .tlist{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1))}
+.tlist .swipe{margin:0;border-radius:0}
+.tlist .swipe+.swipe{border-top:1px solid var(--line)}
+.tlist .task{margin:0;border:0!important;border-radius:0!important;box-shadow:none;background:var(--card);padding:11px 14px;display:flex;align-items:center;gap:12px}
+.tlist .title{font-size:15.5px;font-weight:600;line-height:1.3}
+.tlist .title .prio{display:inline-block;vertical-align:-1px;margin-right:5px}
+.tlist .title .prio .ico{display:inline-block;vertical-align:-1px}
+.chead+.pline,.chead+.careRow,.chead+.mline{border-top:0}
+.tmeta{font-size:13px;color:var(--muted);line-height:1.35;margin-top:1px}
+.tmeta>span+span::before{content:'·';margin:0 5px;color:var(--muted);font-weight:400}
+.tmeta .late{color:var(--late);font-weight:600}
+.tav{flex:none;display:flex}.tav .av{box-shadow:none!important}.tav.both .av+.av{margin-left:-8px}
+.task.done .tav,.task.donetoday .tav{opacity:.5}
+.tlist.flat{box-shadow:none;border:0!important;border-radius:0!important;margin:0 -2px}
+.tlist.flat .task{padding:10px 2px}
 </style>
 </head>
 <body>
@@ -562,7 +596,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.5.2';
+const APP_VERSION = '1.5.3';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -1675,7 +1709,7 @@ function viewToday(){
         h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, o.dish), h('div', { class: 'meta' }, dayLabel(localDay(o.finished_at || o.created_at)))),
         h('span', { class: 'btn primary sm' }, icon('star', 15), 'Bewerten')))) : null,
     h('div', { class: 'card' }, cardHead('check-circle', 'Heute zu tun', link('Alle', () => setTab('aufgaben'))),
-      tasks.length ? tasks.map(x => taskRow(x, true)) : h('div', { class: 'meta' }, 'Alles erledigt – genießt den Tag! 🎉')),
+      tasks.length ? h('div', { class: 'tlist flat' }, tasks.map(x => taskRow(x, true, 'heute'))) : h('div', { class: 'meta' }, 'Alles erledigt – genießt den Tag! 🎉')),
     soon.length ? h('div', { class: 'card' }, cardHead('clock', 'Bald verbrauchen', link('Vorrat', () => setTab('vorrat'))),
       soon.map(p => h('div', { class: 'pline', onclick: () => itemSheet(p) }, h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, p.name)),
         h('span', { class: 'pill ' + expiryClass(effExpiry(p)) }, expiryLabel(effExpiry(p)))))) : null,
@@ -2504,34 +2538,51 @@ async function feedGroup(ps, slot){
     reload('feedings'); });
   if (todo.some(p => p.kind === 'kaninchen')) rabbitCheck();
 }
-function feedCard(){
+const SLOTS = ['morgens', 'mittags', 'abends'];
+const shortFood = f => feedItems(f).map(it => it.name).join(', ');
+const lastFed = p => SLOTS.slice().reverse().map(sl => fedRow(p, sl)).find(f => f && feedItems(f).length);
+function feedCard(full){
   if (!state.pets.length) return null;
-  const all = state.pets.flatMap(p => (p.feed_times || []).map(s => [p, s]));
-  const done = all.filter(([p, s]) => fedRow(p, s)).length;
-  const cs = curSlot();
-  const groups = ['katze', 'kaninchen'].map(k => [k, state.pets.filter(p => p.kind === k)]).filter(g => g[1].length);
-  return h('div', { class: 'card' }, cardHead('paw', 'Tiere füttern', h('span', { class: 'link', style: 'color:' + (done === all.length ? 'var(--ok)' : 'var(--muted)') }, done === all.length ? 'Alle satt ✓' : done + ' / ' + all.length)),
+  const has = (p, sl) => (p.feed_times || []).includes(sl);
+  const all = state.pets.flatMap(p => (p.feed_times || []).map(sl => [p, sl])); if (!all.length) return null;
+  const done = all.filter(([p, sl]) => fedRow(p, sl)).length, sated = done === all.length, cs = curSlot();
+  // Alles erledigt: Karte klappt zusammen
+  if (sated && !full && !state.feedOpen) return h('div', { class: 'card fdone', onclick: () => { state.feedOpen = true; render(); } },
+    h('div', { class: 'fstack' }, state.pets.map(p => petAvatar(p, 34))),
+    h('div', { class: 'grow' }, h('b', {}, 'Alle satt'), h('div', { class: 'meta', style: 'margin:0' }, 'Heute alles gefüttert')),
+    h('span', { class: 'okc' }, icon('check-circle', 22)), icon('chev-down', 18));
+  const cols = SLOTS.filter(sl => state.pets.some(p => has(p, sl)));
+  const groups = Object.keys(PET_KIND).map(k => [k, state.pets.filter(p => p.kind === k)]).filter(g => g[1].length);
+  const food = p => { const f = lastFed(p); return f ? shortFood(f) : (p.feed_plan || {})[cs] || ''; };
+  return h('div', { class: 'card' }, cardHead('paw', 'Tiere füttern',
+      sated ? (full ? h('span', { class: 'okc fcount' }, 'Alle satt', icon('check', 15)) : h('button', { class: 'link', onclick: () => { state.feedOpen = false; render(); } }, 'Einklappen', icon('chev-up', 15))) : h('span', { class: 'fcount' }, done + ' von ' + all.length)),
+    h('div', { class: 'frow fhead' }, h('span', { class: 'grow' }), cols.map(sl => h('span', { class: 'fcol' + (sl === cs && !sated ? ' now' : '') }, SLOT_L[sl]))),
     groups.map(([k, ps]) => {
-      const open = ps.some(p => (p.feed_times || []).includes(cs) && !fedRow(p, cs));
+      const open = ps.filter(p => has(p, cs) && !fedRow(p, cs)), foods = ps.map(food), same = ps.length > 1 && foods[0] && foods.every(x => x === foods[0]);
       return h('div', { class: 'feedgrp' },
-        h('div', { class: 'feedhead' }, h('span', {}, PET_KIND[k][1] + ' ' + PET_KIND[k][2]),
-          open ? h('button', { class: 'btn sm ghost', onclick: () => feedGroup(ps, cs) }, icon('check', 14), 'Alle ' + SLOT_L[cs].toLowerCase()) : null),
-        ps.map(p => h('div', { class: 'feedrow' }, petAvatar(p, 30), h('span', { class: 'grow', style: 'font-weight:600' }, p.name,
-            (() => { const lf = ['abends', 'mittags', 'morgens'].map(s => fedRow(p, s)).find(f => f && feedItems(f).length);
-              return lf ? h('div', { class: 'meta fedwhat', style: 'margin:0;font-weight:500' }, '🍽️ ' + itemsLabel(feedItems(lf)))
-                : (p.feed_plan || {})[cs] ? h('div', { class: 'meta', style: 'margin:0;font-weight:500' }, p.feed_plan[cs]) : null; })()),
-          ['morgens', 'mittags', 'abends'].filter(s => (p.feed_times || []).includes(s)).map(s => {
-            const f = fedRow(p, s);
-            return h('button', { class: 'feedchip' + (f ? ' on' : ''), onclick: () => toggleFeed(p, s) },
-              f ? avatar(f.user_id, 15) : null, SLOT_L[s]);
-          }))));
+        ps.map((p, i) => h('div', { class: 'frow feedrow' },
+          h('button', { class: 'fpet grow', onclick: () => feedDetail(ps) }, petAvatar(p, 38), h('span', { class: 'grow' }, h('b', {}, p.name), !same && foods[i] ? h('span', { class: 'ffood' }, foods[i]) : null)),
+          cols.map(sl => { if (!has(p, sl)) return h('span', { class: 'fcol' });
+            const f = fedRow(p, sl);
+            return h('span', { class: 'fcol' }, h('button', { class: 'feedchip' + (f ? ' on' : sl === cs ? ' now' : ''), 'data-slot': sl, 'aria-label': p.name + ' ' + SLOT_L[sl] + (f ? ', gefüttert von ' + nameOf(f.user_id) : ', noch offen'), onclick: () => toggleFeed(p, sl) },
+              f ? [avatar(f.user_id, 30), h('i', {}, icon('check', 10))] : null)); }))),
+        same ? h('button', { class: 'ffood group', onclick: () => feedDetail(ps) }, icon('utensils', 13), h('span', {}, foods[0])) : null,
+        open.length > 1 ? h('button', { class: 'btn ghost block fall', onclick: () => feedGroup(ps, cs) }, icon('check', 16), (k === 'katze' ? 'Beide Katzen ' : 'Beide Kaninchen ').replace('Beide', ps.length === 2 ? 'Beide' : 'Alle') + cs + ' füttern') : null);
     }));
+}
+// Was gab es heute genau? (mit Mengen)
+function feedDetail(ps){
+  const rows = ps.map(p => h('div', {}, h('div', { class: 'section' }, petAvatar(p, 22), p.name),
+    SLOTS.filter(sl => (p.feed_times || []).includes(sl)).map(sl => { const f = fedRow(p, sl), its = f ? feedItems(f) : [];
+      return h('div', { class: 'fdet' }, h('b', {}, SLOT_L[sl]), h('div', { class: 'grow' }, !f ? h('span', { class: 'meta', style: 'margin:0' }, (p.feed_plan || {})[sl] ? 'Geplant: ' + p.feed_plan[sl] : 'noch offen')
+        : [its.length ? its.map(it => h('div', {}, itemsLabel([it]))) : h('div', {}, 'ohne Angabe'), h('div', { class: 'meta', style: 'margin:1px 0 0' }, nameOf(f.user_id) + (f.created_at ? ' · ' + new Date(f.created_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : ''))])); })));
+  openSheet('Heute im Napf', rows);
 }
 function viewPets(){
   const careIds = new Set(careTasks().map(t => t.id));
   const petTasks = state.tasks.filter(t => !t.done && !careIds.has(t.id) && ((Array.isArray(t.pet_ids) && t.pet_ids.length) || t.category === 'Tiere'))
     .sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999'));
-  return h('div', {}, feedCard(), state.pets.length ? careCard() : null,
+  return h('div', {}, feedCard(true), state.pets.length ? careCard() : null,
     h('div', { class: 'section' }, icon('paw', 15), 'Eure Tiere'),
     state.pets.length ? h('div', { class: 'petgrid' }, state.pets.map(p => {
       const w = lastWeight(p), age = petAge(p);
@@ -2542,7 +2593,7 @@ function viewPets(){
         weightChart(p.weights, 120, 30, true));
     })) : empty('paw', 'Noch keine Tiere', 'Leg sie mit + an.'),
     h('div', { class: 'section' }, icon('check-circle', 15), 'Tier-Aufgaben', h('button', { class: 'btn', onclick: () => taskSheet(null, { category: 'Tiere' }) }, icon('plus', 15), 'Neu')),
-    petTasks.length ? petTasks.map(t => taskRow(t, true)) : h('p', { class: 'hint' }, 'Z. B. „Katzenklo sauber machen“ (täglich) oder „Stall ausmisten“ (wöchentlich).'));
+    petTasks.length ? h('div', { class: 'tlist' }, petTasks.map(t => taskRow(t, true))) : h('p', { class: 'hint' }, 'Z. B. „Katzenklo sauber machen“ (täglich) oder „Stall ausmisten“ (wöchentlich).'));
 }
 function petSheet(existing = null){
   const p = existing || { kind: 'katze', feed_times: ['morgens', 'mittags', 'abends'] };
@@ -2827,7 +2878,7 @@ function detectPet(name, extra){
 const HELP = [
   ['sun', 'Heute', [
     ['Überblick', 'Die Startseite zeigt alles, was heute wichtig ist: was auf den Tisch kommt, Tiere füttern, offene Wünsche an dich, Antworten auf deine Wünsche, Serien, Kündigungsfristen, fällige Aufgaben, bald Ablaufendes und was nachgekauft werden muss.'],
-    ['Tiere füttern', 'Für jedes Tier gibt es Knöpfe für die eingestellten Zeiten (morgens, mittags, abends). Unter dem Namen steht der Futterplan. Nach dem Antippen fragt die App, was es gab – bei Katzen und Kaninchen. Ihr könnt mehrere Sorten antippen (z. B. Heu + Möhren + Pellets) und mit − / + die Menge einstellen; sie wird vom Vorrat abgezogen. Auf „–“ gestellt wird nichts abgezogen, ohne Auswahl heißt es „Gefüttert, ohne Angabe“. Beim nächsten Mal ist die letzte Auswahl schon vorausgewählt, und unter dem Namen steht, was es zuletzt gab. Der kleine Kreis zeigt, wer gefüttert hat. „Alle morgens/mittags/abends“ füttert alle Katzen bzw. Kaninchen auf einmal. Nochmal tippen = wieder offen, das Futter wird zurückgebucht.'],
+    ['Tiere füttern', 'Pro Tier gibt es einen Kreis für morgens, mittags und abends. Der hervorgehobene Kreis ist gerade dran. Antippen = gefüttert: Danach fragt die App, was es gab, und zieht die Menge vom Vorrat ab (auf „–“ gestellt wird nichts abgezogen, ohne Auswahl heißt es „Gefüttert, ohne Angabe“). Im Kreis siehst du, wer gefüttert hat; nochmal antippen nimmt es zurück. Name antippen zeigt genau, was es heute gab. Sind alle satt, klappt die Karte zusammen.'],
     ['Kaninchen-Check', 'Nach dem ersten Füttern der Kaninchen am Tag fragt die App einmal: „Heu & Gemüse noch genug?“. Bei „Wird knapp“ stellst du direkt ein, was wenig oder leer ist.'],
     ['Serien', 'Zählt, wie viele Tage am Stück ihr euch etwas gewünscht, Aufgaben erledigt oder zusammen gegessen habt. Der Rekord wird gespeichert. Am Abend kann eine Push-Erinnerung kommen, damit die Serie nicht reißt.'],
     ['Kündigungsfristen', 'Läuft bei einem Vertrag in den nächsten 30 Tagen die Kündigungsfrist ab, erscheint er hier.'],
@@ -3895,6 +3946,11 @@ async function saveReceipt(rows, o){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.5.3', 'Füttern & Aufgaben neu gestaltet', [
+    'Tiere füttern: übersichtliche Tabelle mit Kreisen für morgens, mittags und abends – Bild im Kreis = wer gefüttert hat',
+    'Tier antippen zeigt genau, was es heute gab. Sind alle satt, klappt die Karte zusammen',
+    'Aufgaben: ruhige Liste mit einer Zeile Infos statt vieler Symbole, rechts siehst du, wer dran ist',
+    'Karten ohne Linien quer durch den Text']],
   ['1.5.2', 'Deko neu gemacht', [
     'Keine Emoji-Sticker mehr an Knöpfen und Karten: Stattdessen hängt auf der Heute-Seite eine feine Girlande in euren Farben',
     'Läuft automatisch und kennt jetzt über 30 Anlässe, neu z. B. Nikolaus, Muttertag, Martinstag und der Kaninchentag',
@@ -5361,17 +5417,17 @@ function viewTasks(){
   const done = list.filter(t => t.done).sort((a, b) => (b.done_at || '').localeCompare(a.done_at || ''));
   const chip = (v, l, ic) => h('button', { class: 'chip' + (f === v ? ' on' : ''), onclick: () => { state.taskFilter = v; render(); } }, ic ? icon(ic, 15) : null, l);
   return h('div', {},
-    h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: cleaningSheet }, icon('repeat', 17), 'Putzplan')),
-    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), chip('wichtig', 'Wichtig', 'flag'), state.tasks.some(t => t.rotate) ? chip('putzplan', 'Putzplan', 'repeat') : null,
+    h('div', { class: 'filters' }, chip('alle', 'Alle'), chip('meine', 'Meine', 'user'), chip('wichtig', 'Wichtig', 'flag'), chip('putzplan', 'Putzplan', 'repeat'),
       taskCats().map(c => c.name).filter(c => cats.includes(c)).concat(cats.filter(c => !tcat(c))).map(c => chip(c, c, catIcon(c)))),
+    f === 'putzplan' ? h('button', { class: 'btn ghost block', style: 'margin:0 0 4px', onclick: cleaningSheet }, icon(open.length ? 'pencil' : 'plus', 16), open.length ? 'Putzplan ansehen & erweitern' : 'Putzplan aus Vorlagen anlegen') : null,
     open.length ? grouped.map(([k, l, ic, ts]) => [h('div', { class: 'tgroup' + (k === 'over' ? ' over' : '') }, icon(ic, 14), l, h('span', {}, String(ts.length)),
-      ts.length > 1 ? h('button', { class: 'tsort', 'aria-label': 'Anordnen', onclick: () => reorderSheet(l + ' anordnen', ts, t => t.title, arr => saveOrder('tasks', arr)) }, icon('list', 15)) : null), ts.map(t => taskRow(t))]) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
+      ts.length > 1 ? h('button', { class: 'tsort', 'aria-label': 'Anordnen', onclick: () => reorderSheet(l + ' anordnen', ts, t => t.title, arr => saveOrder('tasks', arr)) }, icon('list', 15)) : null), h('div', { class: 'tlist' }, ts.map(t => taskRow(t, false, k)))]) : empty('check-circle', 'Nichts zu tun', 'Mit + legst du eine neue Aufgabe an.'),
     done.length ? [
       h('button', { class: 'section', style: 'width:100%', onclick: () => { state.showDone = !state.showDone; render(); } }, icon(state.showDone ? 'chev-down' : 'chev-right', 15), 'Erledigt (' + done.length + ')'),
-      state.showDone ? done.slice(0, 50).map(t => taskRow(t)) : null] : null,
+      state.showDone ? h('div', { class: 'tlist' }, done.slice(0, 50).map(t => taskRow(t))) : null] : null,
     state.tasks.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:16px' }, 'Tipp: nach rechts wischen = erledigt, nach links = löschen') : null);
 }
-function taskRow(t, plain){
+function taskRow(t, plain, bucket){
   const doneToday = !t.done && t.repeat && t.repeat !== 'none' && t.done_at && localDay(t.done_at) === todayStr() && t.due_date > todayStr();
   const late = !t.done && t.due_date && t.due_date < todayStr();
   const cl = Array.isArray(t.checklist) ? t.checklist : [];
@@ -5383,17 +5439,16 @@ function taskRow(t, plain){
       else toggleTask(t);
     } }, t.done || doneToday ? icon('check', 17) : ''),
     h('div', { class: 'grow', onclick: () => taskSheet(t) },
-      h('div', { class: 'title' }, t.title),
-      h('div', { class: 'meta' },
-        t.priority ? h('span', { class: 'prio' }, icon('flag', 12), 'Wichtig') : null,
-        t.category ? h('span', { class: 'tag', style: catColor(t.category) ? '--tc:' + catColor(t.category) : null }, icon(catIcon(t.category), 12), t.category) : null,
-        t.assignee ? who(t.assignee) : h('span', {}, icon('users', 14), 'Beide'),
-        doneToday ? h('span', { class: 'okc' }, icon('check', 13), 'heute erledigt · nächstes Mal ' + dayLabel(t.due_date)) :
-        t.due_date ? h('span', { class: late ? 'late' : '' }, icon('calendar', 13), dayLabel(t.due_date)) : null,
-        t.remind_time ? h('span', {}, icon('bell', 13), String(t.remind_time).slice(0, 5)) : null,
-        t.repeat && t.repeat !== 'none' ? h('span', {}, icon('repeat', 13), (t.rotate ? '🔄 ' : '') + repeatLabel(t)) : null,
-        cl.length ? h('span', {}, icon('list', 13), cl.filter(c => c.d).length + '/' + cl.length) : null,
-        Array.isArray(t.pet_ids) && t.pet_ids.length ? h('span', {}, t.pet_ids.map(id => state.pets.find(x => x.id === id)).filter(Boolean).map(x => petEmoji(x) + ' ' + x.name).join(', ')) : null)));
+      h('div', { class: 'title' }, t.priority ? h('span', { class: 'prio', title: 'Wichtig' }, icon('flag', 14)) : null, t.title),
+      (() => { // eine ruhige Zeile: Wann · Rhythmus · Extras
+        const pets = Array.isArray(t.pet_ids) ? t.pet_ids.map(id => state.pets.find(x => x.id === id)).filter(Boolean) : [];
+        const rep = t.repeat && t.repeat !== 'none' ? repeatLabel(t) + (t.rotate ? ', im Wechsel' : '') : null;
+        const parts = [doneToday ? h('span', { class: 'okc' }, 'erledigt, wieder ' + dayLabel(t.due_date).replace(/^(Heute|Morgen|Übermorgen|In )/, x => x.toLowerCase()))
+          : t.due_date && (late || !['heute', 'morgen'].includes(bucket)) ? h('span', { class: late ? 'late' : '' }, dayLabel(t.due_date)) : null,
+          t.remind_time && !doneToday ? h('span', {}, String(t.remind_time).slice(0, 5) + ' Uhr') : null, rep && !doneToday ? h('span', {}, rep) : null,
+          cl.length ? h('span', {}, cl.filter(c => c.d).length + ' von ' + cl.length) : null, pets.length ? h('span', {}, pets.map(x => x.name).join(', ')) : null].filter(Boolean);
+        return parts.length ? h('div', { class: 'tmeta' }, parts) : null; })()),
+    t.assignee ? h('span', { class: 'tav', title: nameOf(t.assignee) }, avatar(t.assignee, 28)) : h('span', { class: 'tav both', title: 'Beide' }, state.profiles.slice(0, 2).map(p => avatar(p.id, 22))));
   if (selOn('tasks') && !plain) return selWrap('tasks', t.id, row);
   longPress(row, () => taskMenu(t));
   return swipeable(row, {

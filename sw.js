@@ -1,6 +1,6 @@
 // Unser Zuhause – Service Worker: Push + Offline
-const CACHE = 'wz-v7';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './badge.png',
+const CACHE = 'wz-v8';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-p192.png', './badge.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 
 self.addEventListener('install', e => {

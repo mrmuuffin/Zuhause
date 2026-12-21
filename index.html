@@ -489,70 +489,34 @@ main.slide-r{animation:slider .22s ease-out}
 @keyframes pop{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== 1.4 Kachel-Design ===== */
-:root[data-ui=bento]{--r:calc(22px*var(--rk,1));--glass:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));--edge:rgba(255,255,255,.07);
-  --shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.35);--soft:color-mix(in srgb,var(--accent) 16%,var(--card));--glow:0 0 18px color-mix(in srgb,var(--accent) 38%,transparent)}
-:root[data-ui=bento] body{background-image:radial-gradient(900px 520px at 50% -160px,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%);background-repeat:no-repeat}
-:root[data-ui=bento] header{background:color-mix(in srgb,var(--bg) 72%,transparent)}
-:root[data-ui=bento] header h1{font-weight:800;letter-spacing:-.03em}
-:root[data-ui=bento] .card,:root[data-ui=bento] .item,:root[data-ui=bento] .task,:root[data-ui=bento] .mini,:root[data-ui=bento] .dish,:root[data-ui=bento] .cathead{background:var(--glass),var(--card);border:1px solid var(--edge)}
-:root[data-ui=bento] .card{padding:14px;border-radius:var(--r)}
-:root[data-ui=bento] .chead{text-transform:uppercase;font-size:11.5px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin-bottom:10px}
-:root[data-ui=bento] .chead>.ico:first-child{width:24px;height:24px;padding:5px;border-radius:50%;background:rgba(255,255,255,.06);box-sizing:border-box}
-:root[data-ui=bento] .chead .link{text-transform:none;letter-spacing:0;font-size:13px}
-:root[data-ui=bento] .section{letter-spacing:.13em;font-size:11.5px}
-:root[data-ui=bento] .btn.primary,:root[data-ui=bento] .addrow>button,:root[data-ui=bento] .chip.on,:root[data-ui=bento] .seg button.on{box-shadow:var(--glow)}
-:root[data-ui=bento] .btn.ghost,:root[data-ui=bento] .ibtn,:root[data-ui=bento] .qbtn{background:rgba(255,255,255,.055);border:1px solid var(--edge)}
-:root[data-ui=bento] .btn{border-radius:calc(14px*var(--rk,1))}
-:root[data-ui=bento] .seg{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:99px;padding:4px}
-:root[data-ui=bento] .seg button{border-radius:99px}
-:root[data-ui=bento] .chip{background:rgba(255,255,255,.04);border-color:var(--edge);border-radius:99px}
-:root[data-ui=bento] .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-:root[data-ui=bento] .filters .chip{background:rgba(255,255,255,.04)}
-:root[data-ui=bento] .filters .chip.on{background:var(--accent)}
-:root[data-ui=bento] .toolbar .btn{background:var(--glass),var(--card);border:1px solid var(--edge)}
-:root[data-ui=bento] input,:root[data-ui=bento] textarea,:root[data-ui=bento] select{background:rgba(255,255,255,.04);border-color:var(--edge)}
-:root[data-ui=bento] input:focus,:root[data-ui=bento] textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
-:root[data-ui=bento] .note,:root[data-ui=bento] .streak,:root[data-ui=bento] .feedchip,:root[data-ui=bento] .actbtn,:root[data-ui=bento] .amtrow,:root[data-ui=bento] .food,:root[data-ui=bento] .sgroup{background:rgba(255,255,255,.04)}
-:root[data-ui=bento] .food.on{background:var(--soft)}
-:root[data-ui=bento] .feedchip{border-color:var(--edge);border-radius:99px}
-:root[data-ui=bento] .feedchip.on{box-shadow:0 0 12px color-mix(in srgb,var(--ok) 30%,transparent)}
-:root[data-ui=bento] .sheet{background:var(--glass),var(--card);border:1px solid var(--edge);border-bottom:0}
-:root[data-ui=bento] .overlay{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-:root[data-ui=bento] .check{border-color:color-mix(in srgb,var(--muted) 45%,transparent)}
-:root[data-ui=bento] .check.on{box-shadow:0 0 10px color-mix(in srgb,var(--ok) 45%,transparent)}
-:root[data-ui=bento] .streak .sn{font-size:30px;letter-spacing:-.02em}
-:root[data-ui=bento] .streak.on .sn{color:var(--accent)}
-/* schwebende Leiste unten */
-:root[data-ui=bento] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;padding:7px 4px;border:1px solid var(--edge);
-  background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 12px 34px rgba(0,0,0,.5)}
-:root[data-ui=bento] nav .i{border-radius:99px;padding:5px 18px}
-:root[data-ui=bento] nav button.on .i{background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:var(--glow)}
-:root[data-ui=bento] .fab{bottom:calc(92px + env(safe-area-inset-bottom));border-radius:50%;box-shadow:var(--glow),0 8px 22px rgba(0,0,0,.45)}
-:root[data-ui=bento] main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
-:root[data-ui=bento] .hello .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
-/* Raster */
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.bento>*{grid-column:1/-1;min-width:0}
-.bento>.card,.bento>.section{margin:0}
-.bento>.hello{margin-bottom:2px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{display:block;text-align:left;padding:12px 12px 13px;border-radius:var(--r);background:var(--glass,none),var(--card);border:1px solid var(--edge,var(--line));box-shadow:var(--shadow);color:var(--ink);transition:transform .12s}
-.tile:active{transform:scale(.97)}
-.tlab{display:flex;align-items:center;gap:7px;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin-bottom:8px}
-.tic{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--accent)}
-.trow{display:flex;align-items:center;gap:10px}
-.tbig{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--accent)}
-.tsub{font-size:12px;color:var(--muted);margin-top:3px}
-.ring{position:relative;width:50px;height:50px;flex:none;display:grid;place-items:center}
-.ring svg{position:absolute;inset:0}
-.ring .rbg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
-.ring .rfg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 60%,transparent));transition:stroke-dasharray .5s}
-.ring b{font-size:11.5px;position:relative}
-.tdots{display:grid;grid-template-columns:repeat(5,7px);gap:4px;width:50px;justify-content:center;flex:none}
-.tdots i{width:7px;height:18px;border-radius:4px;background:rgba(255,255,255,.08)}
-.tdots i.on{background:var(--accent);box-shadow:0 0 6px color-mix(in srgb,var(--accent) 50%,transparent)}
-.tdots i.on.warn{background:var(--warn);box-shadow:0 0 6px color-mix(in srgb,var(--warn) 50%,transparent)}
+
+/* ===== Design „Papier & Notizbuch“ ===== */
+:root[data-ui=papier]{--soft:color-mix(in srgb,var(--accent) 14%,var(--card));--shadow:0 1px 0 var(--line),0 2px 6px rgba(60,40,20,.06);--serif:Georgia,'Iowan Old Style','Palatino Linotype',serif}
+:root[data-ui=papier][data-theme=dark],:root[data-ui=papier][data-theme=auto]{}
+:root[data-ui=papier] body:not([class*=bg-]){background-image:radial-gradient(var(--dot) 1px,transparent 1.4px);background-size:18px 18px}
+:root[data-ui=papier] header h1,:root[data-ui=papier] .hello .big,:root[data-ui=papier] .chead,:root[data-ui=papier] .sheet h2,:root[data-ui=papier] .empty b{font-family:var(--serif)}
+:root[data-ui=papier] header h1{font-weight:700}
+:root[data-ui=papier] .hello .big{font-size:26px;font-style:italic}
+:root[data-ui=papier] .card{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1));background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px)}
+:root[data-ui=papier] .item,:root[data-ui=papier] .task,:root[data-ui=papier] .mini,:root[data-ui=papier] .dish,:root[data-ui=papier] .cathead,:root[data-ui=papier] .tile{border:1px solid var(--line);border-radius:calc(8px*var(--rk,1))}
+:root[data-ui=papier] .chead{font-size:17px;color:var(--ink);font-weight:700;border-bottom:2px dashed var(--line);padding-bottom:6px;margin-bottom:8px}
+:root[data-ui=papier] .chead .link{font-family:var(--serif);font-size:14px}
+:root[data-ui=papier] .btn,:root[data-ui=papier] .chip,:root[data-ui=papier] .feedchip,:root[data-ui=papier] .seg,:root[data-ui=papier] .seg button,:root[data-ui=papier] .ibtn,:root[data-ui=papier] input,:root[data-ui=papier] textarea,:root[data-ui=papier] .note,:root[data-ui=papier] .banner{border-radius:calc(7px*var(--rk,1))}
+:root[data-ui=papier] .btn.ghost{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 70%,transparent)}
+:root[data-ui=papier] .chip{background:transparent;border-style:dashed}
+:root[data-ui=papier] .chip.on,:root[data-ui=papier] .filters .chip.on{border-style:solid;background:var(--accent);color:var(--accent-ink)}
+:root[data-ui=papier] .feedchip{border-style:dashed}
+:root[data-ui=papier] .feedchip.on{border-style:solid;background:color-mix(in srgb,var(--ok) 15%,var(--card));border-color:color-mix(in srgb,var(--ok) 70%,var(--line))}
+:root[data-ui=papier] .streak,:root[data-ui=papier] .note,:root[data-ui=papier] .amtrow,:root[data-ui=papier] .actbtn,:root[data-ui=papier] .food{background:transparent;border:1px dashed var(--line)}
+:root[data-ui=papier] .food.on{background:var(--soft);border-style:solid;border-color:var(--accent)}
+:root[data-ui=papier] .section{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:15px;font-style:italic;color:var(--muted)}
+:root[data-ui=papier] .sheet{border-radius:calc(14px*var(--rk,1)) calc(14px*var(--rk,1)) 0 0;border-top:2px dashed var(--line)}
+:root[data-ui=papier] nav{background:var(--card);border-top:2px solid var(--line)}
+:root[data-ui=papier] nav .i{border-radius:7px}
+:root[data-ui=papier] .fab{border-radius:14px;transform:rotate(-4deg)}
+:root[data-ui=papier] .fab:active{transform:rotate(-4deg) scale(.92)}
+:root[data-ui=papier] .check{border-style:solid}
+:root[data-ui=papier] .badge{border-radius:5px}
 </style>
 </head>
 <body>
@@ -948,22 +912,23 @@ function themePalette(t, dark){
     ? { bg: hsl(hu, Math.round(sa * 0.35), 9), card: hsl(hu, Math.round(sa * 0.3), 14), ink: hsl(hu, 20, 94), muted: hsl(hu, 10, 64), line: hsl(hu, Math.round(sa * 0.25), 22) }
     : { bg: hsl(hu, sa, 96), card: hsl(hu, Math.round(sa * 0.6), 99.5), ink: hsl(hu, 22, 15), muted: hsl(hu, 9, 47), line: hsl(hu, Math.round(sa * 0.55), 89) };
 }
-const uiMode = () => { try { return JSON.parse(localStorage.getItem('wz-ui')) || 'bento'; } catch (e) { return 'bento'; } };
-function bentoPalette(t){
-  const [, , hu, sa] = t, s1 = Math.round(Math.min(sa, 55) * 0.5), s2 = Math.round(Math.min(sa, 55) * 0.42);
-  return { bg: hsl(hu, s1, 5), card: hsl(hu, s2, 9.5), ink: hsl(hu, 18, 95), muted: hsl(hu, 10, 63), line: 'hsla(' + hu + ',30%,85%,.09)' };
-}
+const uiMode = () => { try { const v = JSON.parse(localStorage.getItem('wz-ui')); return v === 'klassisch' ? 'klassisch' : 'papier'; } catch (e) { return 'papier'; } };
+// Papier & Notizbuch: warmes Creme bzw. Espresso im Dunkeln
+const paperPalette = dark => dark
+  ? { bg: '#1d1813', card: '#28211a', ink: '#f2e8d8', muted: '#a8977f', line: '#3d3328', rule: '#302820', dot: '#2b241c' }
+  : { bg: '#f8f3e7', card: '#fffdf7', ink: '#3b3127', muted: '#8d7f6c', line: '#e6dcc8', rule: '#f0e7d6', dot: '#e7ddc9' };
 function applyTheme(){
   const p = myProfile();
   const pick = (k, d) => p[k] || themeCache[k] || d;
   const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
   const root = document.documentElement;
-  const bento = uiMode() === 'bento';
-  root.dataset.ui = bento ? 'bento' : 'klassisch';
-  root.dataset.theme = bento ? 'dark' : mode;
-  const dark = bento || mode === 'dark' || (mode === 'auto' && darkMQ.matches);
+  const paper = uiMode() === 'papier';
+  root.dataset.ui = paper ? 'papier' : 'klassisch';
+  root.dataset.theme = mode;
+  const dark = mode === 'dark' || (mode === 'auto' && darkMQ.matches);
   const t = THEMES.find(x => x[0] === theme) || THEMES[0];
-  const pal = bento ? bentoPalette(t) : themePalette(t, dark);
+  const pal = paper ? paperPalette(dark) : themePalette(t, dark);
+  if (!paper) ['--rule', '--dot'].forEach(v => root.style.removeProperty(v));
   for (const [k, v] of Object.entries(pal)) root.style.setProperty('--' + k, v);
   let light, darkC;
   if (safeColor(acc)){ light = acc; darkC = hexMix(acc, '#ffffff', 0.3); }
@@ -2795,9 +2760,8 @@ const HELP = [
     ['Verspielte Texte', 'Die Nachrichten haben wechselnde, lustige Texte – z. B. „Napf-Alarm: Mailo & Judy organisieren gleich einen Hungerstreik 🪧“.']]],
   ['heart', 'Aussehen & Einstellungen', [
     ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
-    ['Heute-Kacheln', 'Oben auf der Heute-Seite zeigen vier Kacheln mit Ring auf einen Blick: offene Aufgaben, wie viele Tiere schon gefüttert sind, was bald abläuft und was nachgekauft werden muss. Antippen springt direkt dorthin.'],
     ['iPhone', 'Die App lässt sich nicht mehr versehentlich reinzoomen oder hin und her schieben – sie fühlt sich an wie eine echte App.'],
-    ['Farben & Design', 'Design: „Kacheln“ (neues dunkles Design mit Glas-Kacheln und schwebender Leiste) oder „Klassisch“ – gilt pro Handy. Dazu Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel (nur im klassischen Design), Schriftgröße, Ecken und Hintergrundmuster.'],
+    ['Farben & Design', 'Design: „Papier“ (Notizbuch-Look, hell und dunkel) oder „Klassisch“ – gilt pro Handy; Farbwelten gibt es nur im klassischen Design. Dazu Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
     ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.'],
     ['Anpassen', 'Kategorien & Lagerorte, Wunsch-Vorlagen, Aufteilung im Haushaltsbuch und ab wann „bald ablaufend“ gilt – gilt für euch beide.'],
     ['Dieses Handy', 'Vibration, Töne beim Abhaken & Feiern und relative Datumsanzeige („in 3 Tagen“) – nur für dieses Handy.']]],
@@ -3418,14 +3382,13 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.sca
 
 // ---------- Changelog ----------
 const CHANGELOG = [
-  ['1.4', 'Neues Kachel-Design', [
-    'Komplett neues dunkles Design: Glas-Kacheln, leuchtende Knöpfe, schwebende Leiste unten – eure Akzentfarbe bleibt',
-    'Heute-Seite als Kachel-Raster mit Fortschrittsringen: Aufgaben, Füttern, bald ablaufend, Einkauf',
+  ['1.4', 'Papier-Design, Futter-Auswahl & iPhone', [
+    'Neues Design „Papier & Notizbuch“: Creme-Papier mit Punkten, linierte Karten, Schreibschrift-Überschriften – auch dunkel (Espresso)',
+    'Zurück zum alten Look: Einstellungen → Aussehen → Design → Klassisch (pro Handy)',
     'Füttern: mehrere Sorten pro Mahlzeit auswählen (z. B. Heu + Möhren + Pellets) – Mengen werden vom Vorrat abgezogen',
     'Gilt für Kaninchen und Katzen; die letzte Auswahl ist beim nächsten Mal schon vorausgewählt',
     'In der Tierkarte steht, was es zuletzt gab',
-    'iPhone: kein versehentliches Reinzoomen oder Verschieben mehr',
-    'Einstellungen → Aussehen → Design: zurück zum klassischen Look möglich (pro Handy)']],
+    'iPhone: kein versehentliches Reinzoomen oder Verschieben mehr']],
   ['1.3', 'Putzplan, Garantien & Sparziele', [
     'Putzplan: Hausarbeiten wechseln nach dem Erledigen automatisch zum anderen – mit Vorlagen (Bad, Staubsaugen, Müll …)',
     'Verlauf bei wiederkehrenden Aufgaben: wer hat es wann gemacht',
@@ -5027,8 +4990,8 @@ function settingsSheet(){
     colorInput(safeColor(p.accent) || '#e85d3f', c => { saveP({ accent: c }); drawAcc(); }),
     ...(safeColor(p.accent) ? [h('span', { class: 'sw on', style: 'background:' + p.accent })] : []));
   drawAcc();
-  const modeWrap = h('div', {});
-  const uiSel = chipSelect([{ v: 'bento', l: [icon('grid', 15), 'Kacheln'] }, { v: 'klassisch', l: [icon('list', 15), 'Klassisch'] }], uiMode(), v => { setLocal('ui', v); applyTheme(); render(); modeWrap.style.display = v === 'bento' ? 'none' : ''; });
+  const themeWrap = h('div', {});
+  const uiSel = chipSelect([{ v: 'papier', l: [icon('book', 15), 'Papier'] }, { v: 'klassisch', l: [icon('list', 15), 'Klassisch'] }], uiMode(), v => { setLocal('ui', v); applyTheme(); render(); themeWrap.style.display = v === 'papier' ? 'none' : ''; });
   const mode = chipSelect([{ v: 'auto', l: [icon('phone', 15), 'Automatisch'] }, { v: 'light', l: [icon('sun', 15), 'Hell'] }, { v: 'dark', l: [icon('moon', 15), 'Dunkel'] }], p.mode || 'auto', v => saveP({ mode: v }));
   const bg = chipSelect(BGS.map(([v, l]) => ({ v, l })), p.bg || 'plain', v => saveP({ bg: v }));
   const font = chipSelect(FONTS.map(([v, l]) => ({ v, l })), p.font || 'normal', v => saveP({ font: v }));
@@ -5108,10 +5071,10 @@ function settingsSheet(){
       field('Dein Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An eurem Geburtstag feiert die App mit 🎂')),
       field('Deine Farbe', colors)),
     group('Aussehen',
-      field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, uiMode() === 'bento' ? 'Färbt im Kachel-Design den dunklen Hintergrund leicht ein.' : 'Jede Farbwelt hat eine helle und eine dunkle Variante.')),
+      field('Design', uiSel, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Papier = Notizbuch-Look, hell und dunkel. Gilt nur für dieses Handy.')),
+      (themeWrap.style.display = uiMode() === 'papier' ? 'none' : '', themeWrap.append(field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Jede Farbwelt hat eine helle und eine dunkle Variante.'))), themeWrap),
       field('Akzentfarbe', accents),
-      field('Design', uiSel, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Kacheln = neues dunkles Design. Gilt nur für dieses Handy.')),
-      (modeWrap.style.display = uiMode() === 'bento' ? 'none' : '', modeWrap.append(field('Hell oder dunkel', mode)), modeWrap),
+      field('Hell oder dunkel', mode),
       field('Schriftgröße', font),
       field('Ecken', shape),
       field('Hintergrund', bg),

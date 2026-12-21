@@ -1,5 +1,5 @@
 // Unser Zuhause – Service Worker: Push + Offline
-const CACHE = 'wz-v5';
+const CACHE = 'wz-v6';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './badge.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 

@@ -26,12 +26,9 @@ html,body{overscroll-behavior:none;overflow-x:clip;max-width:100%;touch-action:p
 html{background-color:var(--bg);background-image:var(--pattern,none);background-size:200px 200px;background-attachment:fixed}
 html,body{margin:0;color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh;background-attachment:fixed;zoom:var(--zoom,1)}
-body.bg-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 24%,transparent) 1.2px,transparent 1.7px);background-size:20px 20px}
 body.bg-grad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,var(--bg)) 0,var(--bg) 460px);background-repeat:no-repeat}
 body.bg-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px);background-size:24px 24px}
-body.bg-diag{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent) 0 10px,transparent 10px 24px)}
 body.bg-blobs{background-image:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--accent) 20%,transparent) 0,transparent 32%),radial-gradient(circle at 88% 42%,color-mix(in srgb,var(--accent) 14%,transparent) 0,transparent 30%),radial-gradient(circle at 30% 85%,color-mix(in srgb,var(--accent) 16%,transparent) 0,transparent 34%)}
-body.bg-waves{background-image:radial-gradient(ellipse 60px 16px at 50% 100%,transparent 70%,color-mix(in srgb,var(--accent) 12%,transparent) 72%,transparent 80%);background-size:60px 22px}
 body.noscroll{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:calc(12px*var(--rk,1));padding:11px 13px;width:100%;outline:none;min-width:0}
@@ -253,11 +250,6 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 main{position:relative;z-index:1}
 .deco span{position:absolute;top:-40px;opacity:.14;filter:grayscale(.4);animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}
-.combos{display:flex;gap:10px;overflow-x:auto;margin:0 -14px 6px;padding:2px 14px 8px;scrollbar-width:none}
-.combo{flex:0 0 132px;background:var(--card);border-radius:var(--r);padding:12px 8px;text-align:center;box-shadow:var(--shadow);position:relative;cursor:pointer}
-.combo .ce{font-size:30px}
-.combo b{display:block;font-size:14.5px;margin:2px 0}
-.combo .edit{position:absolute;top:4px;right:4px;width:28px;height:28px;color:var(--muted);display:grid;place-items:center}
 .sgroup{margin:14px 0 0;padding:12px;background:var(--bg);border-radius:var(--r)}
 .sgroup .field:first-of-type{margin-top:6px}
 .sgt{font-weight:800;font-size:16px}
@@ -294,7 +286,7 @@ main{position:relative;z-index:1}
 nav button.on .i{position:relative}
 nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right:2px;font-size:11px;pointer-events:none}
 .card{position:relative}
-.card::before,.dish::before,.combo::before{content:var(--t-c,none);position:absolute;top:-9px;left:-7px;font-size:17px;transform:rotate(-14deg);pointer-events:none;z-index:1}
+.card::before,.dish::before{content:var(--t-c,none);position:absolute;top:-9px;left:-7px;font-size:17px;transform:rotate(-14deg);pointer-events:none;z-index:1}
 .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tcard{background:var(--card);border-radius:calc(12px*var(--rk,1));padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);box-shadow:0 0 0 1.5px var(--line)}
 .tcard .te{font-size:22px}
@@ -439,10 +431,6 @@ details.help[open] .chev{transform:rotate(90deg)}
 .rrow.drag{z-index:5;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:none}
 .rhandle{touch-action:none;cursor:grab;color:var(--muted);padding:4px;display:grid}
 .tsort{margin-left:6px;color:var(--muted);display:grid;padding:2px}
-.micwrap{display:flex;gap:6px;align-items:flex-start}
-.micwrap>input,.micwrap>textarea{flex:1;min-width:0}
-.micbtn{width:44px;height:44px;flex:none;border-radius:calc(12px*var(--rk,1));background:var(--bg);color:var(--accent);display:grid;place-items:center;border:1.5px solid var(--line)}
-.micbtn.on{background:var(--late);color:#fff;border-color:var(--late);animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 main.slide-l{animation:slidel .22s ease-out}
 main.slide-r{animation:slider .22s ease-out}
@@ -546,6 +534,29 @@ main.slide-r{animation:slider .22s ease-out}
 .bonrow{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
 .bonrow:first-child{border-top:0}.bonrow b{white-space:nowrap}.bonrow .grow{min-width:0;overflow-wrap:anywhere}
 .bonrow.off{opacity:.55}.bonrow.off .grow{text-decoration:line-through}.bonrow .check:disabled{opacity:.25}
+.sgroup{padding:0 12px}
+.sgroup>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer}
+.sgroup>summary::-webkit-details-marker,.more>summary::-webkit-details-marker{display:none}
+.sgroup[open]{padding-bottom:14px}
+.sgt small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);font-family:inherit}
+.sgi{width:36px;height:36px;border-radius:calc(10px*var(--rk,1));background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.sgroup .chev,.more .chev{transition:transform .2s;color:var(--muted)}
+.sgroup[open]>summary .chev,.more[open]>summary .chev{transform:rotate(90deg)}
+.sgroup+.sgroup{margin-top:8px}
+.more{margin-top:14px;border-top:1px dashed var(--line)}
+.more>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px;font-weight:600;font-size:14.5px;cursor:pointer}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stylec{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.stylec.on{color:var(--ink);font-weight:700}
+.stp{width:100%;height:92px;border-radius:12px;padding:12px;box-shadow:0 0 0 1.5px var(--line)}
+.stylec.on .stp,.pap.on i{box-shadow:0 0 0 2.5px var(--accent)}
+.stp>div{height:100%;padding:9px;text-align:left;display:flex;flex-direction:column;gap:7px}
+.stp b{font-size:14px;line-height:1}.stp i{height:4px;width:75%;border-radius:2px;opacity:.5}.stp u{height:14px;width:46px;margin-top:auto}
+.styles+.meta{margin-bottom:12px}
+.papers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.pap i{width:40px;height:40px;border-radius:50%;border:1px solid}
+.pap.on{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -555,7 +566,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.5';
+const APP_VERSION = '1.5.1';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -841,7 +852,7 @@ const ACCENTS = [
   ['petrol', 'Petrol', '#0c8599', '#3bc9db'], ['salbei', 'Salbei', '#2b8a3e', '#69db7c'],
   ['mandarine', 'Mandarine', '#e8590c', '#ffa94d'], ['schiefer', 'Schiefer', '#495057', '#ced4da']
 ];
-const BGS = [['plain', 'Einfarbig'], ['dots', 'Punkte'], ['grad', 'Verlauf'], ['grid', 'Karo'], ['diag', 'Streifen'], ['blobs', 'Farbkleckse'], ['waves', 'Wellen']];
+const BGS = [['plain', 'Schlicht'], ['grid', 'Kariert'], ['grad', 'Verlauf'], ['blobs', 'Farbkleckse']];
 const FONTS = [['small', 'Klein', 0.92], ['normal', 'Normal', 1], ['large', 'Groß', 1.1], ['xl', 'Sehr groß', 1.2]];
 const SHAPES = [['round', 'Rund', 1.45], ['normal', 'Normal', 1], ['square', 'Eckig', 0.3]];
 const PERSON_COLORS = ['#e8590c', '#d6336c', '#ae3ec9', '#7048e8', '#1c7ed6', '#0c8599', '#2b8a3e', '#f59f00'];
@@ -948,13 +959,19 @@ function themePalette(t, dark){
 }
 const uiMode = () => { try { const v = JSON.parse(localStorage.getItem('wz-ui')); return v === 'klassisch' ? 'klassisch' : 'papier'; } catch (e) { return 'papier'; } };
 // Papier & Notizbuch: warmes Creme bzw. Espresso im Dunkeln
-const paperPalette = dark => dark
+const PAPERS = [['creme', 'Creme'], ['rosa', 'Rosé', 345, 45], ['lavendel', 'Lavendel', 262, 38], ['minze', 'Minze', 155, 28], ['himmel', 'Himmel', 208, 40], ['grau', 'Grau', 220, 6]];
+const paperTint = () => { try { return JSON.parse(localStorage.getItem('wz-paper')) || 'creme'; } catch (e) { return 'creme'; } };
+const paperPalette = (dark, id = paperTint()) => { const t = PAPERS.find(x => x[0] === id); if (!t || !t[2]) return creamPalette(dark);
+  const [, , hu, sa] = t, c = (f, l) => hsl(hu, Math.round(sa * f), l);
+  return dark ? { bg: c(.45, 9), card: c(.4, 13.5), ink: hsl(hu, 18, 93), muted: hsl(hu, 10, 62), line: c(.38, 21), rule: c(.38, 16.5), dot: c(.4, 15) }
+    : { bg: c(1, 95), card: c(.9, 99), ink: hsl(hu, 20, 18), muted: hsl(hu, 10, 48), line: c(.8, 87), rule: c(.9, 94), dot: c(.8, 88) }; };
+const creamPalette = dark => dark
   ? { bg: '#1d1813', card: '#28211a', ink: '#f2e8d8', muted: '#a8977f', line: '#3d3328', rule: '#302820', dot: '#2b241c' }
   : { bg: '#f8f3e7', card: '#fffdf7', ink: '#3b3127', muted: '#8d7f6c', line: '#e6dcc8', rule: '#f0e7d6', dot: '#e7ddc9' };
 let _themeSig = '';
 function applyTheme(){
   const p = myProfile();
-  const sig = JSON.stringify([p.mode, p.accent, p.bg, p.font, p.shape, p.theme, p.deco, p.deco_opts, p.birthday, uiMode(), darkMQ.matches, state.ready, todayStr(), state.profiles.map(x => [x.birthday, x.anniversary]), state.pets.map(x => x.birthday)]);
+  const sig = JSON.stringify([p.mode, p.accent, p.bg, p.font, p.shape, p.theme, p.deco, p.deco_opts, p.birthday, uiMode(), paperTint(), darkMQ.matches, state.ready, todayStr(), state.profiles.map(x => [x.birthday, x.anniversary]), state.pets.map(x => x.birthday)]);
   if (sig === _themeSig) return; _themeSig = sig;
   const pick = (k, d) => p[k] || themeCache[k] || d;
   const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
@@ -1195,7 +1212,7 @@ const fmtQty = p => p.qty == null ? '' : String(Number(p.qty)).replace('.', ',')
 // ---------- Zustand ----------
 const state = { user: null, ready: false, tab: HOME, essenView: 'wuensche', taskFilter: 'alle', showDone: false, weekOffset: 0,
   pantryQuery: '', loc: 'alle', pushState: null, bannerHidden: false,
-  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], combos: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], devices: [], savings: [], prices: [], pending: 0, trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
+  profiles: [], menu: [], orders: [], pantry: [], tasks: [], ratings: [], plog: [], act: [], pets: [], feedings: [], expenses: [], contracts: [], devices: [], savings: [], prices: [], pending: 0, trash: [], cfgRows: [], openCats: new Set(), qtyOpen: null, sel: null, lastSync: 0, homeView: 'tiere', forWho: 'alle' };
 const TABS = [
   { k: 'heute',    l: 'Heute',    i: 'sun',          t: 'Heute' },
   { k: 'essen',    l: 'Essen',    i: 'utensils',     t: 'Essen' },
@@ -1244,7 +1261,6 @@ const LOAD = {
   tasks:      () => sb.from('tasks').select('*').order('created_at'),
   ratings:    () => allRows(() => sb.from('ratings').select('*'), ['order_id', 'user_id']),
   pantry_log: () => allRows(() => sb.from('pantry_log').select('*').order('created_at', { ascending: false })),
-  combos:     () => sb.from('combos').select('*').order('created_at'),
   activity:   () => sb.from('activity_stats').select('*'),
   pets:       () => sb.from('pets').select('*').order('created_at'),
   feedings:   () => sb.from('feedings').select('*').gte('day', ymd(addDays(new Date(), -40))),
@@ -1256,7 +1272,7 @@ const LOAD = {
   savings:    () => sb.from('savings').select('*').order('created_at'),
   prices:     () => allRows(() => sb.from('prices').select('*').order('day', { ascending: false }))
 };
-const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', combos: 'combos', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows', devices: 'devices', savings: 'savings', prices: 'prices' };
+const KEY = { profiles: 'profiles', menu_items: 'menu', orders: 'orders', pantry: 'pantry', tasks: 'tasks', ratings: 'ratings', pantry_log: 'plog', activity: 'act', pets: 'pets', feedings: 'feedings', expenses: 'expenses', contracts: 'contracts', trash: 'trash', app_settings: 'cfgRows', devices: 'devices', savings: 'savings', prices: 'prices' };
 const isNetErr = e => !navigator.onLine || /fetch|network|load failed|timeout/i.test((e && e.message) || String(e));
 const cacheKey = () => 'wz-data-' + me();
 let saveTimer;
@@ -1625,12 +1641,10 @@ function viewToday(){
   const buyN = state.pantry.filter(p => p.level === 'leer').length;
   const toRate = state.orders.filter(o => o.status === 'fertig' && !myRating(o) && dayDiff(localDay(o.finished_at || o.created_at)) >= -7).slice(0, 4);
   const link = (txt, fn) => h('button', { class: 'link', onclick: fn }, txt, icon('chev-right', 16));
-  const bento = uiMode() === 'bento';
-  return h('div', { class: bento ? 'bento' : '' }, pushBanner(),
+  return h('div', {}, pushBanner(),
     h('div', { class: 'hello' }, h('div', { class: 'big' }, greet + ', ' + nameOf(mine) + '!'),
       h('div', { class: 'meta' }, new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })),
       (() => { const d = activeDeco(); return d && d.greet ? h('div', { class: 'season' }, d.greet) : null; })()),
-    bento ? kpiTiles(tasks, soon, buyN) : null,
     h('div', { class: 'card' }, cardHead('utensils', 'Heute auf dem Tisch', link('Woche', () => { state.essenView = 'woche'; setTab('essen'); })),
       todays.length ? todays.map(planLine) : [h('div', { class: 'meta', style: 'margin:2px 0 8px' }, 'Noch nichts geplant.'),
         h('div', { class: 'btnrow' }, h('button', { class: 'btn ghost', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad'),
@@ -1650,30 +1664,9 @@ function viewToday(){
     soon.length ? h('div', { class: 'card' }, cardHead('clock', 'Bald verbrauchen', link('Vorrat', () => setTab('vorrat'))),
       soon.map(p => h('div', { class: 'pline', onclick: () => itemSheet(p) }, h('span', { class: 'grow' }, h('div', { style: 'font-weight:600' }, p.name)),
         h('span', { class: 'pill ' + expiryClass(effExpiry(p)) }, expiryLabel(effExpiry(p)))))) : null,
-    buyN && !bento ? h('div', { class: 'card', style: 'cursor:pointer', onclick: () => setTab('vorrat') },
+    buyN ? h('div', { class: 'card', style: 'cursor:pointer', onclick: () => setTab('vorrat') },
       h('div', { class: 'row' }, h('div', { class: 'emoji' }, icon('cart', 20)), h('div', { class: 'grow' }, h('b', {}, buyN + (buyN === 1 ? ' Sache' : ' Sachen') + ' zum Nachkaufen'),
         h('div', { class: 'meta' }, state.pantry.filter(p => p.level === 'leer').slice(0, 4).map(p => p.name).join(', '))), icon('chev-right', 18))) : null);
-}
-
-function ring(pct, label){
-  const C = 2 * Math.PI * 21, v = Math.max(0, Math.min(1, pct || 0));
-  return h('span', { class: 'ring' }, s('svg', { viewBox: '0 0 50 50', width: 50, height: 50 },
-    s('circle', { cx: 25, cy: 25, r: 21, class: 'rbg' }),
-    s('circle', { cx: 25, cy: 25, r: 21, class: 'rfg', 'stroke-dasharray': (C * v).toFixed(1) + ' ' + C.toFixed(1), transform: 'rotate(-90 25 25)' })),
-    h('b', {}, label));
-}
-function kpiTiles(openTasks, soon, buyN){
-  const td = todayStr();
-  const doneT = state.tasks.filter(x => x.done_at && localDay(x.done_at) === td && (x.assignee === me() || !x.assignee)).length;
-  const allF = state.pets.flatMap(p => (p.feed_times || []).map(sl => [p, sl])), fedN = allF.filter(([p, sl]) => fedRow(p, sl)).length;
-  const tile = (ic, title, big, sub, vis, fn) => h('button', { class: 'tile', onclick: fn },
-    h('div', { class: 'tlab' }, h('span', { class: 'tic' }, icon(ic, 13)), title), h('div', { class: 'trow' }, vis, h('div', {}, h('div', { class: 'tbig' }, big), h('div', { class: 'tsub' }, sub))));
-  const tt = doneT + openTasks.length;
-  return h('div', { class: 'tiles' },
-    tile('check-circle', 'Aufgaben', String(openTasks.length), openTasks.length === 1 ? 'offen heute' : 'offen heute', ring(tt ? doneT / tt : 1, tt ? Math.round(doneT / tt * 100) + '%' : '✓'), () => setTab('aufgaben')),
-    state.pets.length ? tile('paw', 'Füttern', fedN + '/' + allF.length, fedN === allF.length ? 'alle satt' : 'gefüttert', ring(allF.length ? fedN / allF.length : 1, petEmoji(state.pets[0])), () => { state.homeView = 'tiere'; setTab('zuhause'); }) : null,
-    tile('clock', 'Bald weg', String(soon.length), soon.length === 1 ? 'läuft bald ab' : 'laufen bald ab', h('span', { class: 'tdots' }, [0, 1, 2, 3, 4].map(i => h('i', { class: i < soon.length ? 'on warn' : '' }))), () => setTab('vorrat')),
-    tile('cart', 'Einkauf', String(buyN), 'nachkaufen', h('span', { class: 'tdots' }, [0, 1, 2, 3, 4].map(i => h('i', { class: i < buyN ? 'on' : '' }))), () => { state.forWho = 'alle'; setTab('vorrat'); }));
 }
 
 // ---------- Essen ----------
@@ -1821,7 +1814,7 @@ function orderSheet(pre = {}, existing = null){
   const del = existing ? h('button', { class: 'btn danger block', onclick: async () => { close(); deleteRow('orders', existing, 'Wunsch gelöscht'); } }, icon('trash', 18), 'Wunsch löschen') : null;
   const title = existing ? 'Wunsch bearbeiten' : pre.wish_date && pre.wish_date !== todayStr() ? 'Für ' + dayLabel(pre.wish_date) + ' planen' : 'Worauf hast du Lust?';
   const close = openSheet(title, [
-    field('Gericht', withMic(dish), quick),
+    field('Gericht', dish, quick),
     field('Wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('Egal', () => ''))),
     field('Notiz', note, tpl), save, del]);
 }
@@ -2025,7 +2018,7 @@ function weekShoppingSheet(off){
 const TOUR = [
   { sel: null, t: 'Willkommen bei „Unser Zuhause“! 🏡', d: 'Eure gemeinsame App für Essen, Vorrat, Aufgaben, eure Tiere und Finanzen. In 30 Sekunden zeige ich dir das Wichtigste.' },
   { sel: 'nav button:nth-child(1)', t: 'Heute', d: 'Alles auf einen Blick: was heute auf den Tisch kommt, Tiere füttern, Wünsche an dich, Serien und Aufgaben.' },
-  { sel: 'nav button:nth-child(2)', t: 'Essen', d: 'Wünsche abgeben, die Woche planen, eure Speisekarte mit Rezepten und Kombis, Statistik und Erfolge.' },
+  { sel: 'nav button:nth-child(2)', t: 'Essen', d: 'Wünsche abgeben, die Woche planen, eure Speisekarte mit Rezepten, Statistik und Erfolge.' },
   { sel: '.fab', t: 'Der +-Knopf', d: 'Damit legst du überall etwas Neues an: Wunsch, Gericht, Vorrat, Aufgabe, Ausgabe oder Vertrag.' },
   { sel: 'nav button:nth-child(3)', t: 'Vorrat', d: 'Barcode scannen, Ablaufdaten im Blick, aufgeteilt nach euch, Kaninchen und Katzen. Leeres landet unter „Nachkaufen“.' },
   { sel: 'nav button:nth-child(4)', t: 'Aufgaben', d: 'Gemeinsame To-dos. Tipp: nach rechts wischen = erledigt, nach links = löschen.' },
@@ -2174,77 +2167,100 @@ function fedDays(){
   state.feedings.forEach(f => { live[f.day] = (live[f.day] || 0) + 1; });
   return Object.values(Object.assign(c, live)).filter(n => n >= need).length;
 }
+const TIER_SECRET = ['Geheim', '#6741d9'];
 function achievements(){
-  const mine = me();
-  const act = k => actCount(mine, k);
+  const mine = me(), other = (state.profiles.find(p => p.id !== mine) || {}).id;
+  const act = k => actCount(mine, k), uniq = l => new Set(l).size;
   const myOrders = state.orders.filter(o => o.created_by === mine);
-  const done = state.orders.filter(o => o.status === 'fertig');
+  const done = state.orders.filter(o => o.status === 'fertig'), cooked = done.filter(o => o.cooked_by === mine);
   const myR = state.ratings.filter(r => r.user_id === mine);
-  const quick = myOrders.filter(o => o.wish_date && dayDiff(o.wish_date) - dayDiff(localDay(o.created_at)) <= 1).length;
-  const prompt = myR.filter(r => { const o = orderById(r.order_id); return o && o.finished_at && r.created_at && localDay(r.created_at) === localDay(o.finished_at); }).length;
-  const match = state.orders.filter(o => { const rs = ratingsOf(o); return revealed(o) && rs.length > 1 && rs.every(r => r.stars === 5); }).length;
+  const dkey = o => norm(o.dish);
+  const match = done.filter(o => { const rs = ratingsOf(o); return revealed(o) && rs.length > 1 && rs.every(r => r.stars === 5); }).length;
   const days = [...new Set(state.orders.filter(o => o.wish_date && o.status !== 'abgelehnt').map(o => o.wish_date))].sort();
   let streak = 0, cur = 0, prev = null;
   for (const d of days){ cur = prev && dayDiff(d) - dayDiff(prev) === 1 ? cur + 1 : 1; streak = Math.max(streak, cur); prev = d; }
-  const firstUse = [...state.pantry.map(p => p.created_at), ...state.plog.map(l => l.created_at)].filter(Boolean).sort()[0];
+  const firstUse = [...state.pantry.map(p => p.created_at), ...state.plog.map(l => l.created_at), ...state.orders.map(o => o.created_at)].filter(Boolean).sort()[0];
   let zero = 0;
   if (firstUse){
+    const wasted = new Set(state.plog.filter(l => l.action === 'weggeworfen').map(l => localDay(l.created_at).slice(0, 7)));
     const d = new Date(firstUse); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setHours(0, 0, 0, 0);
     const thisMonth = todayStr().slice(0, 7);
-    while (ymd(d).slice(0, 7) < thisMonth){
-      const m = ymd(d).slice(0, 7);
-      if (!state.plog.some(l => l.action === 'weggeworfen' && localDay(l.created_at).slice(0, 7) === m)) zero++;
-      d.setMonth(d.getMonth() + 1);
-    }
+    while (ymd(d).slice(0, 7) < thisMonth){ if (!wasted.has(ymd(d).slice(0, 7))) zero++; d.setMonth(d.getMonth() + 1); }
   }
-  const sk = streaks(mine);
-  const go = { wish: () => orderSheet(), wheel: wheelSheet, rate: () => setTab('heute'), tasks: () => setTab('aufgaben'), scan: startScan, menu: () => goMenu(), plan: () => { state.essenView = 'woche'; setTab('essen'); } };
+  const sk = streaks(mine), myDays = actDays(mine, 'task_done'), otDays = other ? actDays(other, 'task_done') : {};
+  const power = Math.max(0, ...Object.values(myDays)), both = Object.keys(myDays).filter(d => otDays[d]).length;
+  const myUsed = state.plog.filter(l => l.action === 'verbraucht' && l.created_by === mine);
+  const saved = myUsed.filter(l => { const e = l.prev && l.prev.best_before; if (!e) return false; const n = Math.round((parseD(e) - parseD(localDay(l.created_at))) / 864e5); return n >= 0 && n <= 2; }).length;
+  const bons = uniq(state.prices.filter(x => x.expense_id && x.created_by === mine).map(x => x.expense_id));
+  // Schnäppchen: mindestens so günstig wie jeder frühere Preis desselben Produkts
+  const low = {}; let deals = 0;
+  state.prices.slice().sort((a, b) => String(a.day).localeCompare(String(b.day))).forEach(x => { const k = (x.pantry_id || norm(x.name)) + x.unit, v = Number(x.price); if (low[k] != null && v < low[k]) deals++; low[k] = low[k] == null ? v : Math.min(low[k], v); });
+  const goalSum = state.savings.reduce((a, g) => a + Math.max(0, savedOf(g)), 0);
+  const home = v => () => { state.homeView = v; setTab('zuhause'); };
+  const go = { wish: () => orderSheet(), wheel: wheelSheet, rate: () => setTab('heute'), tasks: () => setTab('aufgaben'), scan: startScan, menu: () => goMenu(), plan: () => { state.essenView = 'woche'; setTab('essen'); }, pantry: () => setTab('vorrat') };
   const list = [
-    ['du', 'utensils', 'Wunschkonzert', 'Wünsche abgegeben', myOrders.length, ladder(3, 1000), go.wish],
-    ['du', 'sparkles', 'Schnell entschieden', 'Wünsche für heute oder morgen', quick, ladder(3, 500), go.wish],
-    ['du', 'search', 'Entdecker:in', 'verschiedene Gerichte gewünscht', new Set(myOrders.map(o => o.dish.toLowerCase())).size, ladder(5, 200), go.wish],
-    ['du', 'wheel', 'Glücksrad-Fan', 'mal am Glücksrad gedreht', act('spin'), ladder(3, 500), go.wheel],
-    ['du', 'thumbs-up', 'Schicksal angenommen', 'Glücksrad-Ergebnisse bestellt', act('spin_order'), ladder(2, 250), go.wheel],
-    ['du', 'tag', 'Kombi-Liebhaber:in', 'Kombis bestellt', act('combo'), ladder(2, 250), go.menu],
-    ['du', 'users', 'Diplomat:in', 'Gegenvorschläge gemacht oder angenommen', act('counter') + act('accept_counter'), ladder(2, 150), null],
-    ['du', 'flame', 'Chefkoch', 'mal gekocht', done.filter(o => o.cooked_by === mine).length, ladder(3, 1000), null],
-    ['du', 'book', 'Nach Rezept', 'Kochanleitungen bis zum Ende', act('cook_done'), ladder(2, 250), go.menu],
-    ['du', 'star', 'Kritiker:in', 'Bewertungen abgegeben', myR.length, ladder(3, 1000), go.rate],
-    ['du', 'message', 'Wortgewandt', 'Bewertungen mit Kommentar', myR.filter(r => r.comment).length, ladder(2, 300), go.rate],
-    ['du', 'clock', 'Pünktlich bewertet', 'am selben Tag bewertet', prompt, ladder(3, 500), go.rate],
-    ['du', 'check-circle', 'Fleißbienchen', 'Aufgaben erledigt', act('task_done'), ladder(10, 3000), go.tasks],
-    ['du', 'sun', 'Frühaufsteher:in', 'Aufgaben vor 9 Uhr erledigt', act('task_early'), ladder(3, 500), go.tasks],
-    ['du', 'scan', 'Scanner-Profi', 'Barcodes gescannt', act('scan'), ladder(5, 1000), go.scan],
-    ['du', 'sparkles', 'Resteretter:in', 'mal etwas aufgebraucht', state.plog.filter(l => l.action === 'verbraucht' && l.created_by === mine).length, ladder(10, 1500), null],
-    ['du', 'download', 'Rezeptsammler:in', 'Gerichte angelegt oder importiert', act('dish') + act('import'), ladder(3, 200), go.menu],
-    ['wir', 'trophy', 'Feinschmecker-Paar', 'Gerichte gegessen', done.length, ladder(10, 2000), null],
-    ['wir', 'users', 'Gutes Team', 'mal für den anderen gekocht', done.filter(o => o.cooked_by && o.cooked_by !== o.created_by).length, ladder(3, 1000), null],
-    ['wir', 'heart', 'Einig wie nie', 'Gerichte, die beide mit 5 Sternen bewertet haben', match, ladder(2, 150), go.rate],
-    ['wir', 'calendar', 'Wochenplaner', 'Tage am Stück ein Gericht geplant', streak, ladder(7, 365), go.plan],
-    ['wir', 'book', 'Speisekarte', 'Gerichte auf der Karte', state.menu.length, ladder(10, 200), go.menu],
-    ['wir', 'list', 'Rezeptbuch', 'Gerichte mit Kochanleitung', state.menu.filter(m => Array.isArray(m.steps) && m.steps.length).length, ladder(3, 100), go.menu],
-    ['wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, ladder(1, 36), null],
-    ['du', 'flame', 'Serien-Star', 'Tage Wunsch-Serie (Rekord)', sk.wish.best, ladder(7, 365), go.wish],
-    ['du', 'flame', 'Dranbleiber:in', 'Tage Aufgaben-Serie (Rekord)', sk.tasks.best, ladder(7, 365), go.tasks],
-    ['wir', 'heart', 'Stammgäste', 'Tage am Stück zusammen gegessen', sk.eat.best, ladder(7, 365), null],
-    ['du', 'paw', 'Tierlieb', 'mal Tiere gefüttert', act('feed'), ladder(30, 10000), () => setTab('heute')],
-    ['du', 'wallet', 'Buchhalter:in', 'Ausgaben eingetragen', state.expenses.filter(e => e.kind !== 'settle' && e.created_by === mine).length, ladder(5, 2000), () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
-    ['wir', 'users', 'Quitt!', 'mal ausgeglichen', state.expenses.filter(e => e.kind === 'settle').length, ladder(2, 100), () => { state.homeView = 'finanzen'; setTab('zuhause'); }],
-    ['wir', 'file', 'Vertragsprofis', 'Verträge im Blick', state.contracts.length, ladder(2, 25), () => { state.homeView = 'vertraege'; setTab('zuhause'); }],
-    ['du', 'package', 'Vorratsmeister:in', 'Sachen in den Vorrat gelegt', act('pantry_add') + act('scan'), ladder(10, 1500), () => setTab('vorrat')],
-    ['wir', 'cart', 'Gut versorgt', 'mal nachgekauft', state.plog.filter(l => l.action === 'gekauft').length, ladder(10, 2000), () => setTab('vorrat')],
-    ['wir', 'paw', 'Rundum versorgt', 'Tage alle Tiere komplett gefüttert', fedDays(), ladder(7, 1000), () => setTab('heute')],
-    ['wir', 'chart', 'Gewichtswächter', 'Gewichte eingetragen', state.pets.reduce((a, pt) => a + (Array.isArray(pt.weights) ? pt.weights.length : 0), 0), ladder(2, 200), () => { state.homeView = 'tiere'; setTab('zuhause'); }],
-    ['du', 'gift', 'Verwöhnt', 'Belohnungen eingelöst', cfg('redemptions', []).filter(r => r.uid === mine).length, ladder(1, 100), rewardsSheet]
+    // Essen
+    ['wunsch', 'du', 'utensils', 'Wunschkonzert', 'Wünsche abgegeben', myOrders.length, ladder(3, 1000), go.wish],
+    ['entdecker', 'du', 'search', 'Entdecker:in', 'verschiedene Gerichte gewünscht', uniq(myOrders.map(dkey)), ladder(5, 200), go.wish],
+    ['rad', 'du', 'wheel', 'Glücksritter:in', 'Glücksrad-Ergebnisse bestellt', act('spin_order'), ladder(2, 250), go.wheel],
+    ['diplomat', 'du', 'users', 'Diplomat:in', 'Gegenvorschläge gemacht oder angenommen', act('counter') + act('accept_counter'), ladder(2, 150), null],
+    ['koch', 'du', 'flame', 'Chefkoch', 'mal gekocht', cooked.length, ladder(3, 1000), null],
+    ['vielseitig', 'du', 'book', 'Vielseitige Küche', 'verschiedene Gerichte gekocht', uniq(cooked.map(dkey)), ladder(3, 100), go.menu],
+    ['sterne', 'du', 'star', 'Sterneküche', 'gekochte Gerichte mit mindestens Ø 4,5', cooked.filter(o => revealed(o) && avgOf(ratingsOf(o)) >= 4.5).length, ladder(2, 300), null],
+    ['kritik', 'du', 'message', 'Feinschmecker:in', 'Bewertungen mit Kommentar', myR.filter(r => r.comment).length, ladder(2, 300), go.rate],
+    ['rezepte', 'du', 'download', 'Rezeptsammler:in', 'Gerichte angelegt oder importiert', act('dish') + act('import'), ladder(3, 200), go.menu],
+    // Aufgaben
+    ['fleiss', 'du', 'check-circle', 'Fleißbienchen', 'Aufgaben erledigt', act('task_done'), ladder(10, 3000), go.tasks],
+    ['frueh', 'du', 'sun', 'Frühaufsteher:in', 'Aufgaben vor 9 Uhr erledigt', act('task_early'), ladder(3, 500), go.tasks],
+    ['nacht', 'du', 'moon', 'Nachteule', 'Aufgaben nach 21 Uhr erledigt', act('task_night'), ladder(3, 500), go.tasks],
+    ['punkt', 'du', 'clock', 'Punktlandung', 'Aufgaben genau am richtigen Tag erledigt', act('task_ontime'), ladder(5, 1000), go.tasks],
+    ['power', 'du', 'trophy', 'Power-Tag', 'Aufgaben an einem einzigen Tag (Rekord)', power, ladder(3, 25), go.tasks],
+    ['putz', 'du', 'home', 'Putzteufel', 'Putzplan-Aufgaben erledigt', act('task_clean'), ladder(5, 1000), go.tasks],
+    ['serie', 'du', 'flame', 'Dranbleiber:in', 'Tage Aufgaben-Serie (Rekord)', sk.tasks.best, ladder(7, 365), go.tasks],
+    // Vorrat & Geld
+    ['scan', 'du', 'scan', 'Scanner-Profi', 'Barcodes gescannt', act('scan'), ladder(5, 1500), go.scan],
+    ['retter', 'du', 'heart', 'Lebensretter:in', 'Sachen in den letzten 2 Tagen vor Ablauf aufgebraucht', saved, ladder(2, 300), go.pantry],
+    ['reste', 'du', 'package', 'Reste-Held:in', 'Reste aufgegessen', myUsed.filter(l => /^Reste:/i.test(l.name)).length, ladder(2, 200), go.pantry],
+    ['bon', 'du', 'file', 'Bon-Jäger:in', 'Kassenbons gescannt', bons, ladder(2, 500), home('finanzen')],
+    // Tiere
+    ['tier', 'du', 'paw', 'Tierlieb', 'mal Tiere gefüttert', act('feed'), ladder(30, 10000), () => setTab('heute')],
+    ['pflege', 'du', 'shield', 'Pflegeprofi', 'Pflege-Routinen erledigt', act('task_care'), ladder(3, 500), home('tiere')],
+    ['verwoehnt', 'du', 'gift', 'Verwöhnt', 'Belohnungen eingelöst', cfg('redemptions', []).filter(r => r.uid === mine).length, ladder(1, 100), rewardsSheet],
+    // Gemeinsam
+    ['gegessen', 'wir', 'utensils', 'Genießer-Paar', 'Gerichte gegessen', done.length, ladder(10, 2000), null],
+    ['team', 'wir', 'users', 'Gutes Team', 'mal für den anderen gekocht', done.filter(o => o.cooked_by && o.cooked_by !== o.created_by).length, ladder(3, 1000), null],
+    ['einig', 'wir', 'heart', 'Einig wie nie', 'Gerichte, die beide mit 5 Sternen bewertet haben', match, ladder(2, 150), go.rate],
+    ['handinhand', 'wir', 'thumbs-up', 'Hand in Hand', 'Tage, an denen beide etwas erledigt haben', both, ladder(3, 500), go.tasks],
+    ['planer', 'wir', 'calendar', 'Wochenplaner', 'Tage am Stück ein Gericht geplant', streak, ladder(7, 365), go.plan],
+    ['kochbuch', 'wir', 'list', 'Kochbuch', 'Gerichte mit Zutaten oder Anleitung', state.menu.filter(m => (Array.isArray(m.steps) && m.steps.length) || (Array.isArray(m.ingredients) && m.ingredients.length)).length, ladder(3, 100), go.menu],
+    ['zero', 'wir', 'package', 'Null Verschwendung', 'Monate ohne Weggeworfenes', zero, ladder(1, 36), null],
+    ['satt', 'wir', 'paw', 'Rundum versorgt', 'Tage alle Tiere komplett gefüttert', fedDays(), ladder(7, 1000), () => setTab('heute')],
+    ['waage', 'wir', 'chart', 'Gewichtswächter', 'Gewichte eingetragen', state.pets.reduce((a, pt) => a + (Array.isArray(pt.weights) ? pt.weights.length : 0), 0), ladder(2, 200), home('tiere')],
+    ['fuchs', 'wir', 'tag', 'Sparfüchse', 'mal günstiger eingekauft als je zuvor', deals, ladder(3, 500), home('finanzen')],
+    ['laeden', 'wir', 'cart', 'Ladenbummel', 'verschiedene Läden besucht', uniq(state.prices.map(x => x.store).filter(Boolean)), ladder(2, 20), home('finanzen')],
+    ['spar', 'wir', 'wallet', 'Sparschwein', '€ für Ziele zurückgelegt', Math.floor(goalSum), ladder(50, 10000), home('finanzen')],
+    ['papierkram', 'wir', 'shield', 'Alles im Griff', 'Verträge und Garantien erfasst', state.contracts.length + state.devices.length, ladder(2, 40), home('vertraege')],
+    ['jubilaeum', 'wir', 'home', 'Unser Zuhause', 'Tage mit der App', firstUse ? Math.max(0, -dayDiff(localDay(firstUse))) : 0, ladder(7, 2000), null]
   ];
-  return list.map(([sec, i, t, unit, v, steps, fn], k) => {
+  const hourOf = iso => new Date(iso).getHours(), md = d => String(d || '').slice(5, 10);
+  const secret = [
+    ['s-mitternacht', 'moon', 'Mitternachtssnack', 'Wunsch zwischen 0 und 4 Uhr abgegeben', 'Hunger kennt keine Uhrzeit', myOrders.some(o => hourOf(o.created_at) < 4)],
+    ['s-gedanke', 'sparkles', 'Zwei Doofe, ein Gedanke', 'Am selben Tag dasselbe Gericht gewünscht', 'Manchmal wollt ihr genau dasselbe', (() => { const seen = {}; return state.orders.some(o => { const k = localDay(o.created_at) + dkey(o); if (seen[k] && seen[k] !== o.created_by) return true; seen[k] = o.created_by; return false; }); })()],
+    ['s-streit', 'star', 'Geschmackssache', 'Beim selben Gericht mindestens 3 Sterne auseinander', 'Einer liebt es, einer nicht', done.some(o => { const r = ratingsOf(o); return revealed(o) && r.length > 1 && Math.max(...r.map(x => x.stars)) - Math.min(...r.map(x => x.stars)) >= 3; })],
+    ['s-schnaps', 'wallet', 'Schnapszahl', 'Ausgabe mit lauter gleichen Ziffern, z. B. 22,22 €', 'Ein ganz besonderer Betrag', state.expenses.some(e => { const c = String(Math.round(Number(e.amount) * 100)); return c.length >= 3 && /^(\d)\1+$/.test(c); })],
+    ['s-dauer', 'utensils', 'Lieblingsschleife', 'Dasselbe Gericht dreimal in 14 Tagen gegessen', 'Wenn etwas richtig schmeckt', (() => { const m = {}; done.forEach(o => (m[dkey(o)] = m[dkey(o)] || []).push(dayDiff(localDay(o.finished_at || o.created_at)))); return Object.values(m).some(a => { a.sort((x, y) => x - y); return a.some((x, i) => a[i + 2] != null && a[i + 2] - x <= 14); }); })()],
+    ['s-weihnacht', 'gift', 'Weihnachtsschmaus', 'An Weihnachten zusammen gegessen', 'Einmal im Jahr, mit Baum', done.some(o => ['12-24', '12-25', '12-26'].includes(md(localDay(o.finished_at || o.created_at))))],
+    ['s-neujahr', 'check-circle', 'Guter Vorsatz', 'Am 1. Januar eine Aufgabe erledigt', 'Der frühe Vogel des Jahres', Object.keys(myDays).some(d => md(d) === '01-01')],
+    ['s-pizza', 'flame', 'Mamma mia', '10-mal Pizza gegessen', 'Rund, heiß und italienisch', done.filter(o => /pizza/i.test(o.dish)).length >= 10]
+  ];
+  return list.map(([id, sec, i, t, unit, v, steps, fn]) => {
     const lv = steps.filter(x => v >= x).length;
-    return { id: 'b' + k, sec, i, t, unit, v, steps, lv, max: lv >= steps.length, next: steps[lv], prev: steps[lv - 1] || 0, go: fn };
-  });
+    return { id, sec, i, t, unit, v, steps, lv, max: lv >= steps.length, next: steps[lv], prev: steps[lv - 1] || 0, go: fn };
+  }).concat(secret.map(([id, i, t, unit, hint, ok]) => ({ id, sec: 'geheim', i, t, unit, hint, v: ok ? 1 : 0, steps: [1], lv: ok ? 1 : 0, max: ok, next: 1, prev: 0, go: null })));
 }
 function checkBadges(){
   if (!state.ready || state.offline) return;
-  const key = 'wz-lv-' + me();
+  const key = 'wz-lv2-' + me();
   const list = achievements(), now = {};
   list.forEach(a => { now[a.id] = a.lv; });
   let seen = null;
@@ -2254,9 +2270,12 @@ function checkBadges(){
   try { localStorage.setItem(key, JSON.stringify(now)); } catch (e) {}
   if (!seen) return;
   const up = list.filter(a => a.lv > (seen[a.id] || 0));
-  if (up.length) setTimeout(() => { confetti(120); vibe([30, 40, 30]); toast('🏆 ' + up.map(a => a.t + ': ' + tierOf(a.lv)[0]).join(', ') + '!'); }, 400);
+  if (up.length) setTimeout(() => { confetti(120); vibe([30, 40, 30]); toast('🏆 ' + up.map(a => a.sec === 'geheim' ? 'Geheimer Erfolg „' + a.t + '“' : a.t + ': ' + tierOf(a.lv)[0]).join(', ') + '!'); }, 400);
 }
 function badgeEl(a){
+  if (a.sec === 'geheim') return h('div', { class: 'bdg' + (a.lv ? ' on' : '') },
+    h('div', { class: 'bi', style: a.lv ? 'background:' + TIER_SECRET[1] + ';color:#fff;box-shadow:0 3px 10px ' + TIER_SECRET[1] + '66' : '' }, a.lv ? icon(a.i, 22) : h('span', { style: 'font-size:20px;font-weight:800' }, '?')),
+    h('b', {}, a.lv ? a.t : '???'), h('div', { class: 'tier' }, a.lv ? 'Entdeckt!' : 'Geheim'), h('div', {}, a.lv ? a.unit : a.hint));
   const t = a.lv ? tierOf(a.lv) : null;
   const pct = a.max ? 100 : Math.round(Math.min(1, (a.v - a.prev) / (a.next - a.prev)) * 100);
   return h('div', { class: 'bdg' + (a.lv ? ' on' : '') },
@@ -2275,7 +2294,9 @@ function badgesCard(){
     h('div', { class: 'section' }, icon('user', 15), 'Deine Erfolge'),
     h('div', { class: 'badges' }, list.filter(a => a.sec === 'du').map(badgeEl)),
     h('div', { class: 'section' }, icon('users', 15), 'Gemeinsam'),
-    h('div', { class: 'badges' }, list.filter(a => a.sec === 'wir').map(badgeEl)));
+    h('div', { class: 'badges' }, list.filter(a => a.sec === 'wir').map(badgeEl)),
+    h('div', { class: 'section' }, icon('eye-off', 15), 'Geheim (' + list.filter(a => a.sec === 'geheim' && a.lv).length + '/' + list.filter(a => a.sec === 'geheim').length + ')'),
+    h('div', { class: 'badges' }, list.filter(a => a.sec === 'geheim').map(badgeEl)));
 }
 function nextGoals(n = 2){
   return achievements().filter(a => !a.max && a.sec === 'du' && a.go)
@@ -2673,7 +2694,7 @@ function expenseSheet(existing = null, pre = {}){
   const bonBox = bon.length ? h('details', { class: 'help', style: 'margin:12px 0' }, h('summary', {}, icon('list', 17), h('span', { class: 'grow' }, bon.length + ' Artikel vom Bon'), icon('chev-right', 16, 'chev')),
     h('div', { style: 'padding:0 14px 10px' }, bon.map(x => h('div', { class: 'mline' }, h('span', { class: 'grow' }, x.name), h('span', { class: 'meta', style: 'margin:0' }, x.unit === 'kg' ? fmtNum(x.qty) + ' kg' : Number(x.qty) > 1 ? fmtNum(x.qty) + ' ×' : ''), h('b', {}, priceTxt(x)))))) : null;
   const scanE = !existing && !e.title ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); setTimeout(receiptStart, 200); } }, '🧾 Kassenbon scannen statt eintippen') : null;
-  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [scanE, bonBox, recentE, field('Betrag', amount), field('Wofür?', withMic(title)), field('Kategorie', cat),
+  const close = openSheet(existing ? 'Ausgabe bearbeiten' : 'Neue Ausgabe', [scanE, bonBox, recentE, field('Betrag', amount), field('Wofür?', title), field('Kategorie', cat),
     field('Wer hat bezahlt?', payer), field('Datum', day),
     h('div', { class: 'swlist' }, h('label', { class: 'swrow' }, h('span', { class: 'grow' }, 'Zwischen euch teilen (' + splitCfg().pct + '/' + (100 - splitCfg().pct) + ')'), split)), save, del]);
   if (!existing) setTimeout(() => amount.focus(), 250);
@@ -2798,7 +2819,7 @@ const HELP = [
     ['Reste', 'Ist ein Gericht fertig, fragt die App „Reste übrig?“. Eingetragene Reste (🍱) erscheinen unter „Bald verbrauchen“, bis sie gegessen sind.'],
     ['Bewerten', 'Gerichte der letzten 7 Tage, die du noch nicht bewertet hast, tauchen auf der Startseite auf.']]],
   ['utensils', 'Essen → Wünsche', [
-    ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst (oder sprichst 🎤) frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
+    ['Wunsch abgeben', 'Mit + wählst du ein Gericht von der Karte oder schreibst frei, was du möchtest – optional mit Tag und Notiz. Der andere bekommt eine Push-Nachricht.'],
     ['Wunsch-Vorlagen', 'Unter der Notiz Extrawünsche wie „ohne Zwiebeln“ oder „extra scharf“ mit einem Tipp einfügen. Mit dem Stift (oder Einstellungen → Wunsch-Vorlagen) bearbeitest du die Liste.'],
     ['Status', 'Ein Wunsch läuft durch: bestellt → angenommen → kocht → fertig. Bei „fertig“ gibt es Konfetti. Jeder Statuswechsel lässt sich mit „Rückgängig“ zurücknehmen.'],
     ['Ablehnen & Gegenvorschlag', 'Wer kocht, kann einen Wunsch ablehnen, mit kurzer Begründung und einem Gegenvorschlag. Der andere kann den Vorschlag mit einem Tipp annehmen.'],
@@ -2814,15 +2835,14 @@ const HELP = [
     ['Tags & Filter', 'Im Gericht Tags wie „Schnell“, „Vegetarisch“ oder eigene vergeben. Oben in der Karte nach Tags filtern.'],
     ['Rezept-Import', 'Beim Anlegen einen Rezept-Link (z. B. Chefkoch) einfügen – Name, Zutaten, Schritte und Personenzahl werden übernommen. Auch über „Teilen“ → Unser Zuhause aus dem Browser.'],
     ['Zutaten-Check', 'Unter jedem Gericht steht „Alles da“ oder wie viele Zutaten fehlen. Antippen zeigt die Liste und setzt Fehlendes auf die Einkaufsliste.'],
-    ['Kochanleitung & Portionen', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen (Bildschirm bleibt an). Bei den Zutaten mit − / + auf andere Personenzahl umrechnen – im Gericht stellst du ein, für wie viele das Rezept ist.'],
-    ['Lieblings-Kombis', 'Mehrere Gerichte als Paket speichern (z. B. „Filmabend“) und mit einem Tipp zusammen wünschen.']]],
+    ['Kochanleitung & Portionen', 'Das Buch-Symbol öffnet die Schritte groß zum Mitkochen (Bildschirm bleibt an). Bei den Zutaten mit − / + auf andere Personenzahl umrechnen – im Gericht stellst du ein, für wie viele das Rezept ist.']]],
   ['chart', 'Essen → Statistik', [
     ['Monats-Rückblick', 'Gerichte, neu Probiertes, Durchschnittssterne, Lieblingsgericht und was jeder gemacht hat. Mit den Pfeilen blättern, „Als Bild teilen“ verschickt ein hübsches Bild.'],
     ['Weggeworfen / aufgebraucht', 'Antippen öffnet die Liste mit Grund, Person und Datum. Jeder Eintrag lässt sich rückgängig machen – das Produkt kommt mit altem Füllstand zurück in den Vorrat.'],
     ['Eure Top 10', 'Rangliste eurer Gerichte aus Sternen und Häufigkeit, mit 🥇🥈🥉.'],
     ['Vorrat-Verbrauch', 'Was am meisten aufgebraucht, nachgekauft und an die Katzen verfüttert wurde.'],
     ['Belohnungen', 'Für Aufgaben (3), Gericht kochen (2), Gericht anlegen oder Rezept importieren (2), Kochanleitung fertig, Tier füttern, scannen und bewerten (je 1) gibt es Punkte. Nimmst du eine Aufgabe oder Fütterung zurück, werden die Punkte wieder abgezogen. Eigene Belohnungen mit Punktepreis anlegen und einlösen (zweimal tippen). Der andere hakt sie als „erledigt“ ab, wenn sie erfüllt sind.'],
-    ['Erfolge & Ränge', '36 Erfolge mit je 10 Rängen: Holz, Stein, Bronze, Silber, Gold, Platin, Smaragd, Rubin, Diamant, Legende. Am Anfang geht es schnell, danach wird es richtig schwer. Bei jedem Aufstieg gibt es Konfetti. Antippen führt zur passenden Stelle in der App.']]],
+    ['Erfolge & Ränge', '37 Erfolge mit je 10 Rängen rund um Essen, Aufgaben, Vorrat, Geld und Tiere, dazu 8 geheime, die man nur über einen Hinweis findet. Ränge: Holz, Stein, Bronze, Silber, Gold, Platin, Smaragd, Rubin, Diamant, Legende. Am Anfang geht es schnell, danach wird es richtig schwer. Bei jedem Aufstieg gibt es Konfetti. Antippen führt zur passenden Stelle in der App.']]],
   ['package', 'Vorrat', [
     ['Hinzufügen & scannen', 'Mit + oder „Barcode scannen“. Name, Marke, Menge, Bild und Kategorie kommen aus Open Food Facts; lange Händlertexte werden gekürzt (oder „Namen kürzen“ tippen). Oft Gebrauchtes erscheint als Vorschlag – 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.'],
     ['Menge − / +', 'Bei Sachen mit Menge stehen rechts − und +. Gramm/Milliliter ändern sich in 100er-, kg/Liter in 0,5er-Schritten, sonst um 1. Bei 0 landet es unter „Nachkaufen“.'],
@@ -2837,7 +2857,7 @@ const HELP = [
     ['Wischen', 'Nach rechts = aufgebraucht, nach links = weggeworfen (mit kurzer Frage nach dem Grund). Beides lässt sich rückgängig machen.'],
     ['Eigene Kategorien & Orte', 'Einstellungen → Kategorien & Lagerorte: eigene Kategorien und Orte anlegen, umbenennen, Emoji/Symbol wählen, Reihenfolge ändern, ausblenden und eigene Stichwörter festlegen, damit Produkte automatisch richtig landen.']]],
   ['check-circle', 'Aufgaben', [
-    ['Aufgabe anlegen', 'Mit + : Titel (auch per 🎤), „Wichtig“, Kategorie, wer (du, der andere oder beide), Tiere, Datum und optional Uhrzeit für eine Push-Erinnerung.'],
+    ['Aufgabe anlegen', 'Mit + : Titel, „Wichtig“, Kategorie, wer (du, der andere oder beide), Tiere, Datum und optional Uhrzeit für eine Push-Erinnerung.'],
     ['Nach Tagen sortiert', 'Offene Aufgaben stehen in Abschnitten: Überfällig, Heute, Morgen, Diese Woche, Später, Ohne Datum. Wichtige (🚩) stehen oben. Mit dem Listen-Symbol am Abschnitt per Ziehen umsortieren.'],
     ['Abhaken & wiederholen', 'Kreis antippen = erledigt. Wiederkehrende Aufgaben (täglich, alle 2 Tage, wöchentlich, monatlich, bestimmte Wochentage) zeigen danach „✓ heute erledigt · nächstes Mal …“ – nochmal tippen macht sie wieder offen.'],
     ['Putzplan 🔄', 'Knopf „Putzplan“: Hausarbeiten aus Vorlagen wählen (Bad, Staubsaugen, Müll, Wäsche …) und festlegen, wer anfängt. Nach dem Erledigen ist automatisch der andere dran. Bei jeder wiederkehrenden Aufgabe kannst du „Putzplan: danach abwechselnd“ einschalten.'],
@@ -2858,7 +2878,7 @@ const HELP = [
   ['wallet', 'Zuhause → Finanzen', [
     ['Kassenbon scannen 🧾', 'Oben in Finanzen oder im Vorrat auf „Bon“ tippen und den Kassenbon fotografieren (lange Bons in mehreren Bildern, von oben nach unten). Die App liest Laden, Datum, Summe und Artikel. Du prüfst die Liste, dann wird die Ausgabe eingetragen, der Vorrat aufgefüllt und jeder Preis gemerkt. Haken = kommt in den Vorrat, Antippen = Name, Preis oder Zuordnung ändern. Zuordnungen merkt sich die App. Das Foto bleibt auf dem Handy.'],
     ['Preise', 'Zeigt zu jedem Produkt den letzten Preis, den günstigsten Laden und ob es teurer geworden ist. Preise kommen vom Kassenbon oder du trägst sie im Vorrats-Eintrag ein. Der Einkaufszettel schätzt damit, was der Einkauf ungefähr kostet.'],
-    ['Haushaltsbuch', 'Ausgaben mit Betrag, Titel (auch per 🎤), Kategorie, wer bezahlt hat und Datum. Pro Monat Summe und Aufteilung nach Kategorien. Häufige Ausgaben erscheinen als Vorschlag.'],
+    ['Haushaltsbuch', 'Ausgaben mit Betrag, Titel, Kategorie, wer bezahlt hat und Datum. Pro Monat Summe und Aufteilung nach Kategorien. Häufige Ausgaben erscheinen als Vorschlag.'],
     ['Wer schuldet wem', 'Geteilte Ausgaben werden nach eurer Aufteilung verrechnet. Oben steht, wer wem wie viel schuldet; „Als ausgeglichen markieren“ setzt es auf null.'],
     ['Aufteilung', 'Neben „Kontostand“ auf 50/50 tippen, um z. B. 60/40 einzustellen. Gilt für neue Ausgaben.'],
     ['Nicht geteilt', 'Schalter aus = zählt nur in der Statistik, nicht in der Abrechnung.'],
@@ -2875,7 +2895,6 @@ const HELP = [
     ['Mehrfachauswahl', 'Im Lang-drücken-Menü „Mehrere auswählen“: Einträge antippen und gemeinsam erledigen, verschieben, als gekauft markieren oder löschen. X oder Zurück beendet die Auswahl.'],
     ['Suche', 'Die Lupe oben durchsucht Gerichte, Vorrat, Aufgaben, Wünsche, Ausgaben, Verträge und Tiere.'],
     ['Wischen zwischen Bereichen', 'Auf freier Fläche nach links oder rechts wischen wechselt zum nächsten Bereich.'],
-    ['Sprechen statt tippen', 'Das 🎤 neben Eingabefeldern startet die Spracheingabe (beim ersten Mal das Mikrofon erlauben).'],
     ['Rückgängig', 'Nach fast jeder Aktion erscheint für ein paar Sekunden „Rückgängig“.'],
     ['Papierkorb', 'Gelöschtes bleibt 7 Tage im Papierkorb (Einstellungen → Daten & App) und kann wiederhergestellt werden.'],
     ['Aktualisieren', 'Ganz oben nach unten ziehen lädt alles neu. Änderungen des anderen kommen aber auch so live an.'],
@@ -2891,7 +2910,7 @@ const HELP = [
   ['heart', 'Aussehen & Einstellungen', [
     ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
     ['iPhone', 'Die App lässt sich nicht mehr versehentlich reinzoomen oder hin und her schieben – sie fühlt sich an wie eine echte App.'],
-    ['Farben & Design', 'Design: „Papier“ (Notizbuch-Look, hell und dunkel) oder „Klassisch“ – gilt pro Handy; Farbwelten gibt es nur im klassischen Design. Dazu Akzentfarbe aus der Liste oder frei wählen, Farbwelten, Hell/Dunkel/Automatisch, Schriftgröße, Ecken und Hintergrundmuster.'],
+    ['Farben & Design', 'Einstellungen → Aussehen: Stil „Papier“ oder „Klassisch“, sechs Papierfarben, Akzentfarbe aus der Liste oder frei wählen, Hell/Dunkel/Automatisch und Schriftgröße. Unter „Feinheiten“ gibt es Ecken, Hintergrund und Deko. Stil und Papierfarbe gelten pro Handy, der Rest für dein Profil.'],
     ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.'],
     ['Anpassen', 'Kategorien & Lagerorte, Wunsch-Vorlagen, Aufteilung im Haushaltsbuch und ab wann „bald ablaufend“ gilt – gilt für euch beide.'],
     ['Dieses Handy', 'Vibration, Töne beim Abhaken & Feiern und relative Datumsanzeige („in 3 Tagen“) – nur für dieses Handy.']]],
@@ -3117,24 +3136,6 @@ async function saveOrder(table, arr){
 }
 const bySort = (a, b) => (a.sort_order == null ? 1e9 : a.sort_order) - (b.sort_order == null ? 1e9 : b.sort_order);
 
-// ---------- Sprach-Eingabe ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-function withMic(input){
-  if (!SR) return input;
-  const btn = h('button', { type: 'button', class: 'micbtn', 'aria-label': 'Sprechen', onclick: () => {
-    if (btn._rec){ btn._rec.stop(); return; }
-    const rec = new SR(); rec.lang = 'de-DE'; rec.interimResults = false; rec.maxAlternatives = 1;
-    btn._rec = rec; btn.classList.add('on'); vibe(15);
-    rec.onresult = e => { const t = Array.from(e.results).map(r => r[0].transcript).join(' ').trim(); if (!t) return;
-      const v = input.value.trim(); input.value = input.tagName === 'TEXTAREA' && v ? v + ' ' + t : (input.tagName === 'TEXTAREA' ? t : t.charAt(0).toUpperCase() + t.slice(1));
-      input.dispatchEvent(new Event('input')); };
-    rec.onerror = e => { if (e.error === 'not-allowed') toast('Mikrofon nicht erlaubt – in den Chrome-Einstellungen freigeben'); };
-    rec.onend = () => { btn._rec = null; btn.classList.remove('on'); };
-    try { rec.start(); } catch (e) { btn._rec = null; btn.classList.remove('on'); }
-  } }, icon('mic', 18));
-  return h('div', { class: 'micwrap' }, input, btn);
-}
-
 // ---------- Wischen zwischen Bereichen ----------
 function setupTabSwipe(){
   let x0 = null, y0 = 0, t0 = 0, ok = false;
@@ -3153,7 +3154,7 @@ function setupTabSwipe(){
 
 // ---------- Backup wiederherstellen & CSV ----------
 const RESTORE_TABLES = [['menu_items', 'Gerichte'], ['orders', 'Wünsche'], ['ratings', 'Bewertungen'], ['tasks', 'Aufgaben'], ['pantry', 'Vorrat'], ['pantry_log', 'Vorrat-Verlauf'],
-  ['combos', 'Kombis'], ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['prices', 'Preise'], ['activity', 'Eigene Punkte'], ['app_settings', 'Einstellungen']];
+  ['pets', 'Tiere'], ['feedings', 'Fütterungen'], ['expenses', 'Ausgaben'], ['contracts', 'Verträge'], ['devices', 'Geräte'], ['savings', 'Sparziele'], ['prices', 'Preise'], ['activity', 'Eigene Punkte'], ['app_settings', 'Einstellungen']];
 function restoreSheet(){
   const file = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
   const box = h('div', {}, h('p', { class: 'hint' }, 'Wähle eine Backup-Datei (unser-zuhause-backup-….json). Danach siehst du, was drin ist.'),
@@ -3383,7 +3384,7 @@ function deviceSheet(existing = null){
     if (await run(Promise.resolve(r), 'Gespeichert')){ close(); reload('devices'); } else save.disabled = false;
   } }, existing ? 'Speichern' : 'Gerät anlegen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('devices', existing, existing.name + ' gelöscht'); } }, icon('trash', 18), 'Löschen') : null;
-  const close = openSheet(existing ? existing.name : 'Neues Gerät', [field('Was?', withMic(name), brand), field('Gekauft am', bought), field('Garantie', war, info), field('Kassenbon', pic, file), field('Notizen', notes), save, del]);
+  const close = openSheet(existing ? existing.name : 'Neues Gerät', [field('Was?', name, brand), field('Gekauft am', bought), field('Garantie', war, info), field('Kassenbon', pic, file), field('Notizen', notes), save, del]);
 }
 
 // ---------- Sparziele ----------
@@ -3466,7 +3467,7 @@ function leftoverSheet(dish = ''){
     if (r.error && /category|column|schema cache|PGRST204/i.test((r.error.message || '') + (r.error.code || ''))){ delete row.category; r = await sb.from('pantry').insert(row); }
     if (await run(Promise.resolve(r), '🍱 Reste eingetragen – die App erinnert dich')){ goBack(); reload('pantry'); }
   } }, icon('plus', 18), 'In den ' + 'Vorrat');
-  openSheet('Reste eintragen 🍱', [field('Was ist übrig?', withMic(name)), field('Wie viel?', portions), field('Haltbar', keep,
+  openSheet('Reste eintragen 🍱', [field('Was ist übrig?', name), field('Wie viel?', portions), field('Haltbar', keep,
     h('div', { class: 'meta', style: 'margin-top:4px' }, 'Gekochtes hält im Kühlschrank meist 2–3 Tage. Erscheint unter „Bald verbrauchen“ und in der Morgen-Push.')), save]);
 }
 
@@ -3835,7 +3836,7 @@ function bonItemSheet(x, taken, after){
   const draw = () => { const t = norm(q.value); const c = state.pantry.filter(p => p === match || (!taken.has(p.id) && (t ? norm(p.name).includes(t) : false))).slice(0, 12);
     list.replaceChildren(h('button', { type: 'button', class: 'chip' + (!match ? ' on' : ''), onclick: () => { match = null; draw(); } }, '＋ Neu anlegen'), ...c.map(p => h('button', { type: 'button', class: 'chip' + (p === match ? ' on' : ''), onclick: () => { match = p; draw(); } }, p.name))); };
   q.addEventListener('input', draw); draw();
-  const close = openSheet(x.raw ? 'Artikel ändern' : 'Artikel ergänzen', [x.raw ? h('p', { class: 'hint' }, 'Auf dem Bon: ' + x.raw) : null, field('Name', withMic(name)), h('div', { class: 'row', style: 'gap:10px' }, h('div', { class: 'grow' }, field('Preis gesamt', price)), x.kg || x.deposit ? null : h('div', { class: 'grow' }, field('Anzahl', qty))),
+  const close = openSheet(x.raw ? 'Artikel ändern' : 'Artikel ergänzen', [x.raw ? h('p', { class: 'hint' }, 'Auf dem Bon: ' + x.raw) : null, field('Name', name), h('div', { class: 'row', style: 'gap:10px' }, h('div', { class: 'grow' }, field('Preis gesamt', price)), x.kg || x.deposit ? null : h('div', { class: 'grow' }, field('Anzahl', qty))),
     x.deposit ? null : field('Gehört zu', q, list, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Die App merkt sich das für den nächsten Bon.')),
     h('button', { class: 'btn primary block', onclick: () => { const v = parseNum(price.value); if (!name.value.trim()) return name.focus(); if (isNaN(v)) return price.focus();
       if (x.match) taken.delete(x.match.id); if (match) taken.add(match.id);
@@ -3879,6 +3880,12 @@ async function saveReceipt(rows, o){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.5.1', 'Aufgeräumt & neue Erfolge', [
+    'Erfolge neu gemischt: doppelte sind raus, dafür gibt es z. B. Nachteule, Putzteufel, Power-Tag, Bon-Jäger:in, Sparfüchse und Hand in Hand',
+    '8 geheime Erfolge zum Entdecken – ihr seht nur einen kleinen Hinweis',
+    'Einstellungen sind jetzt aufklappbar statt einer endlos langen Seite',
+    'Aussehen überarbeitet: Stil mit Vorschau und sechs Papierfarben',
+    'Entfernt: Kombis, Mikrofon-Knöpfe und drei Hintergründe']],
   ['1.5', 'Kassenbon & Preise', [
     'Kassenbon scannen: Foto machen, kurz prüfen – Ausgabe, Vorrat und Preise werden auf einmal eingetragen',
     'Erkennt Aldi, Lidl, Rewe, Edeka, Kaufland, dm und viele mehr, mit Rabatten, Pfand, Mengen und Gewicht',
@@ -4586,7 +4593,7 @@ function moveSheet(rows){
 
 // ---------- Papierkorb ----------
 const cleanRow = row => { const c = {}; for (const [k, v] of Object.entries(row)) if (!k.startsWith('_')) c[k] = v; return c; };
-const TRASH_NAMES = { tasks: 'Aufgabe', pantry: 'Vorrat', menu_items: 'Gericht', orders: 'Wunsch', expenses: 'Ausgabe', contracts: 'Vertrag', pets: 'Tier', devices: 'Gerät', savings: 'Sparziel', combos: 'Kombi' };
+const TRASH_NAMES = { tasks: 'Aufgabe', pantry: 'Vorrat', menu_items: 'Gericht', orders: 'Wunsch', expenses: 'Ausgabe', contracts: 'Vertrag', pets: 'Tier', devices: 'Gerät', savings: 'Sparziel' };
 const rowLabel = r => r.name || r.title || r.dish || 'Eintrag';
 async function toTrash(table, rows){
   if (!TRASH_NAMES[table]) return [];
@@ -4719,7 +4726,7 @@ function searchSheet(){
       : [empty('search', 'Nichts gefunden', 'Versuch ein anderes Wort.')]));
   };
   q.addEventListener('input', draw); draw();
-  close = openSheet('Suchen', [h('div', { class: 'addrow' }, withMic(q)), res], null, { full: true });
+  close = openSheet('Suchen', [h('div', { class: 'addrow' }, q), res], null, { full: true });
   setTimeout(() => q.focus(), 250);
 }
 
@@ -4781,61 +4788,6 @@ function syncLabel(){
   return 'Synchronisiert ' + (m < 1 ? 'gerade eben' : m < 60 ? 'vor ' + m + ' Min.' : 'um ' + new Date(state.lastSync).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }));
 }
 
-// ---------- Lieblings-Kombis ----------
-const COMBO_EMOJIS = ['⭐', '🎬', '🍿', '🎉', '❤️', '🌙', '☀️', '🍷', '🎮', '🏠', '🛋️', '🥳'];
-const comboDishes = c => (Array.isArray(c.items) ? c.items : []).map(id => state.menu.find(m => m.id === id)).filter(Boolean);
-function combosRow(){
-  return h('div', {},
-    h('div', { class: 'section' }, icon('heart', 15), 'Lieblings-Kombis', h('button', { class: 'btn', onclick: () => comboSheet() }, icon('plus', 15), 'Neu')),
-    state.combos.length
-      ? h('div', { class: 'combos' }, state.combos.map(c => h('div', { class: 'combo', onclick: () => comboOrderSheet(c) },
-          h('button', { class: 'edit', 'aria-label': 'Bearbeiten', onclick: e => { e.stopPropagation(); comboSheet(c); } }, icon('pencil', 14)),
-          h('div', { class: 'ce' }, c.emoji || '⭐'), h('b', {}, c.name),
-          h('div', { class: 'meta', style: 'justify-content:center' }, comboDishes(c).map(m => m.emoji || '🍽️').join(' ') || 'leer'))))
-      : h('p', { class: 'hint' }, 'Z. B. „Filmabend: Pizza + Eis“ – dann reicht ein Tipp, um alles zusammen zu bestellen.'));
-}
-function comboSheet(existing = null){
-  const c = existing || {};
-  let emo = c.emoji || '⭐';
-  const name = h('input', { placeholder: 'z. B. Filmabend', value: c.name || '' });
-  const emos = h('div', { class: 'emojis' });
-  const drawE = () => emos.replaceChildren(...COMBO_EMOJIS.map(e => h('button', { type: 'button', class: e === emo ? 'on' : '', onclick: () => { emo = e; drawE(); } }, e)));
-  drawE();
-  const items = new Set(Array.isArray(c.items) ? c.items : []);
-  const dishes = h('div', { class: 'chips' });
-  const drawD = () => dishes.replaceChildren(...state.menu.map(m => h('button', { type: 'button', class: 'chip' + (items.has(m.id) ? ' on' : ''), onclick: () => { items.has(m.id) ? items.delete(m.id) : items.add(m.id); drawD(); } }, (m.emoji || '') + ' ' + m.name)));
-  drawD();
-  const save = h('button', { class: 'btn primary block', onclick: async () => {
-    if (!name.value.trim()) return name.focus();
-    if (!items.size){ toast('Wähl mindestens ein Gericht'); return; }
-    const row = { name: name.value.trim(), emoji: emo, items: [...items] };
-    save.disabled = true;
-    if (await run(existing ? sb.from('combos').update(row).eq('id', existing.id) : sb.from('combos').insert(row), 'Kombi gespeichert')){ close(); reload('combos'); }
-    else save.disabled = false;
-  } }, existing ? 'Speichern' : 'Kombi anlegen');
-  const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('combos', existing, 'Kombi gelöscht'); } }, icon('trash', 18), 'Kombi löschen') : null;
-  const close = openSheet(existing ? 'Kombi bearbeiten' : 'Neue Kombi', [field('Name', name), field('Emoji', emos),
-    field('Gerichte', state.menu.length ? dishes : h('p', { class: 'hint' }, 'Leg zuerst Gerichte in der Speisekarte an.')), save, del]);
-}
-function comboOrderSheet(c){
-  const ds = comboDishes(c);
-  if (!ds.length){ comboSheet(c); return; }
-  const date = h('input', { type: 'date', value: todayStr() });
-  const dq = (l, fn) => h('button', { type: 'button', class: 'chip', onclick: () => { date.value = fn(); } }, l);
-  const note = h('textarea', { rows: 2, placeholder: 'Extrawünsche?' });
-  const save = h('button', { class: 'btn primary block', onclick: async () => {
-    save.disabled = true;
-    const n = 'Kombi „' + c.name + '“' + (note.value.trim() ? ' – ' + note.value.trim() : '');
-    const rows = ds.map(m => ({ dish: m.name, menu_item_id: m.id, wish_date: date.value || null, note: n }));
-    if (await run(sb.from('orders').insert(rows), c.emoji + ' ' + c.name + ' ist bestellt!')){ logAct('combo'); close(); reload('orders'); }
-    else save.disabled = false;
-  } }, icon('bell', 18), 'Alles bestellen');
-  const close = openSheet((c.emoji || '⭐') + ' ' + c.name, [
-    h('div', {}, ds.map(m => h('div', { class: 'ing' }, h('span', { style: 'font-size:22px' }, m.emoji || '🍽️'), h('span', { class: 'grow' }, m.name)))),
-    field('Wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('Egal', () => ''))),
-    field('Notiz', note), save]);
-}
-
 // ---------- Speisekarte ----------
 function viewMenu(){
   if (!state.menu.length) return empty('book', 'Eure Speisekarte ist noch leer', 'Leg mit + eure Lieblingsgerichte an. Danach reicht ein Tipp zum Bestellen.');
@@ -4844,7 +4796,6 @@ function viewMenu(){
   return h('div', {},
     h('div', { class: 'toolbar' }, h('button', { class: 'btn', onclick: cookIdeasSheet }, icon('sparkles', 18), 'Was koche ich?'), h('button', { class: 'btn', onclick: wheelSheet }, icon('wheel', 18), 'Glücksrad'),
       state.menu.length > 1 ? h('button', { class: 'btn', onclick: () => reorderSheet('Gerichte anordnen', state.menu.slice().sort(bySort), m => (m.emoji || '🍽️') + ' ' + m.name, arr => saveOrder('menu_items', arr)) }, icon('list', 18), 'Anordnen') : null),
-    combosRow(),
     h('div', { class: 'section' }, icon('book', 15), 'Alle Gerichte'),
     usedTags.length ? h('div', { class: 'filters' }, h('button', { class: 'chip' + (!state.tagFilter ? ' on' : ''), onclick: () => { state.tagFilter = null; render(); } }, 'Alle'),
       usedTags.map(t => h('button', { class: 'chip' + (state.tagFilter === t ? ' on' : ''), onclick: () => { state.tagFilter = state.tagFilter === t ? null : t; render(); } }, t))) : null,
@@ -4934,7 +4885,7 @@ function menuSheet(existing = null, importUrl = null){
   if (importUrl) setTimeout(() => imp.click(), 300);
   const close = openSheet(existing ? 'Gericht bearbeiten' : 'Neues Gericht', [
     field('Rezept per Link importieren', h('div', { class: 'addrow', style: 'margin:0' }, link, imp), linkInfo),
-    field('Name', withMic(name)), field('Emoji', emos, custom), field('Tags', tags),
+    field('Name', name), field('Emoji', emos, custom), field('Tags', tags),
     field('Zutaten (für den Vorrat-Check)', ings), field('Rezept ist für', serv), field('Kochanleitung', steps), field('Notiz', note), save, del]);
 }
 
@@ -5167,7 +5118,7 @@ function itemSheet(existing = null, pre = {}, restock = false){
       name.value = r.name; name.dispatchEvent(new Event('input')); recentBox.remove(); } }, r.p && r.p.level === 'leer' ? '🛒 ' + r.name : r.name)))) : null;
   const scanBtn = !existing && !p.barcode ? h('button', { class: 'btn ghost block', style: 'margin-top:0', onclick: () => { close(); startScan(); } }, icon('scan', 18), 'Barcode scannen statt eintippen') : null;
   const close = openSheet(restock ? 'Gekauft: ' + p.name : existing ? 'Vorrat bearbeiten' : 'Neu im Vorrat', [
-    scanBtn, recentBox, head, field('Was?', withMic(name), shortBtn, catLine, catPick),
+    scanBtn, recentBox, head, field('Was?', name, shortBtn, catLine, catPick),
     field('Menge', qty, unit),
     restock ? null : field('Mindestmenge (Stammprodukt)', h('div', { class: 'row' }, minq, h('span', { class: 'meta', style: 'margin:0' }, '📌 darunter kommt es automatisch auf die Einkaufsliste'))),
     restock ? null : field('Füllstand', level),
@@ -5449,7 +5400,13 @@ function doneChange(t, now){
   if (t.rotate && t.assignee && other) ch.assignee = other.id;
   return ch;
 }
-function logTask(ref){ logAct('task_done', ref); if (new Date().getHours() < 9) logAct('task_early', ref); }
+function logTask(ref, was = {}){
+  const hr = new Date().getHours(); logAct('task_done', ref);
+  if (hr >= 4 && hr < 9) logAct('task_early', ref); if (hr >= 21 || hr < 4) logAct('task_night', ref);
+  if (was.due === todayStr()) logAct('task_ontime', ref);
+  if (was.rotate) logAct('task_clean', ref); if (was.care) logAct('task_care', ref);
+}
+const taskWas = t => ({ due: t.due_date, rotate: !!t.rotate, care: Array.isArray(t.pet_ids) && t.pet_ids.length > 0 });
 async function toggleTask(t){
   const now = nowIso();
   if (t.done){
@@ -5457,20 +5414,20 @@ async function toggleTask(t){
     if (await changeRow('tasks', t, { done: false, done_at: null }, 'Wieder offen', () => relogAct(ref))) await unlogAct(ref);
     return;
   }
-  const ch = doneChange(t, now), ref = taskRef(t, now);
+  const ch = doneChange(t, now), ref = taskRef(t, now), was = taskWas(t);
   vibe(20); sound('done');
   if (ch.done){ const openMine = state.tasks.filter(x => !x.done && x.id !== t.id && x.due_date && x.due_date <= todayStr() && (x.assignee === me() || !x.assignee)); if (!openMine.length && t.due_date && t.due_date <= todayStr()) confetti(80); }
   const msg = ch.done ? 'Erledigt ✓' : 'Erledigt ✓ ' + (ch.assignee ? 'Als Nächstes ist ' + nameOf(ch.assignee) + ' dran (' + dayLabel(ch.due_date) + ')' : 'Nächstes Mal: ' + dayLabel(ch.due_date));
-  if (await changeRow('tasks', t, ch, msg, () => unlogAct(ref))) logTask(ref);
+  if (await changeRow('tasks', t, ch, msg, () => unlogAct(ref))) logTask(ref, was);
 }
 async function batchDone(rows){
   const open = rows.filter(t => !t.done); state.sel = null; syncTrap();
   const now = nowIso(), did = [];
   for (const t of open){
-    const ch = doneChange(t, now), prev = {}; for (const k of Object.keys(ch)) prev[k] = t[k] === undefined ? null : t[k];
+    const was = taskWas(t), ch = doneChange(t, now), prev = {}; for (const k of Object.keys(ch)) prev[k] = t[k] === undefined ? null : t[k];
     Object.assign(t, ch);
     if (!await run(sb.from('tasks').update(ch).eq('id', t.id))) break;
-    did.push([t.id, prev, taskRef(t, now)]); logTask(taskRef(t, now));
+    did.push([t.id, prev, taskRef(t, now)]); logTask(taskRef(t, now), was);
   }
   render(); reload('tasks');
   if (did.length){ vibe(20); sound('done'); toast(did.length + ' erledigt ✓', async () => {
@@ -5527,7 +5484,7 @@ function taskSheet(existing = null, pre = {}){
   } }, existing ? 'Speichern' : 'Aufgabe anlegen');
   const del = existing ? h('button', { class: 'btn danger block', onclick: () => { close(); deleteRow('tasks', existing, 'Aufgabe gelöscht'); } }, icon('trash', 18), 'Aufgabe löschen') : null;
   const close = openSheet(existing ? 'Aufgabe bearbeiten' : 'Neue Aufgabe', [
-    field('Was?', withMic(title), h('label', { class: 'swrow', style: 'padding:10px 2px 0' }, h('span', { class: 'grow' }, icon('flag', 15), ' Wichtig (oben anzeigen)'), prio)),
+    field('Was?', title, h('label', { class: 'swrow', style: 'padding:10px 2px 0' }, h('span', { class: 'grow' }, icon('flag', 15), ' Wichtig (oben anzeigen)'), prio)),
     field('Kategorie', catChips, cat), field('Wer?', whoSel),
     state.pets.length ? field('Für welche Tiere?', petSel) : null,
     field('Bis wann?', date, h('div', { class: 'chips' }, dq('Heute', todayStr), dq('Morgen', () => plusDays(1)), dq('In 1 Woche', () => plusDays(7)), dq('Kein Datum', () => ''))),
@@ -5544,7 +5501,7 @@ async function backup(){
   await loadAll();
   const acts = await allRows(() => sb.from('activity').select('*')), feeds = await allRows(() => sb.from('feedings').select('*'));
   if (acts.error || feeds.error || state.offline){ toast('Backup braucht eine Internetverbindung – bitte nochmal versuchen'); return; }
-  const data = { activity: acts.data, app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: feeds.data, expenses: state.expenses, contracts: state.contracts, combos: state.combos,
+  const data = { activity: acts.data, app: 'Unser Zuhause', version: APP_VERSION, exported_at: nowIso(), pets: state.pets, feedings: feeds.data, expenses: state.expenses, contracts: state.contracts,
     profiles: state.profiles.map(p => Object.assign({}, p, { avatar: undefined })), menu_items: state.menu, orders: state.orders,
     ratings: state.ratings, tasks: state.tasks, pantry: state.pantry, pantry_log: state.plog, app_settings: state.cfgRows, devices: state.devices, savings: state.savings, prices: state.prices };
   const fname = 'unser-zuhause-backup-' + todayStr() + '.json';
@@ -5601,8 +5558,19 @@ function settingsSheet(){
     ...(safeColor(p.accent) ? [h('span', { class: 'sw on', style: 'background:' + p.accent })] : []));
   drawAcc();
   const themeWrap = h('div', {});
-  const uiSel = chipSelect([{ v: 'papier', l: [icon('book', 15), 'Papier'] }, { v: 'klassisch', l: [icon('list', 15), 'Klassisch'] }], uiMode(), v => { setLocal('ui', v); applyTheme(); render(); themeWrap.style.display = v === 'papier' ? 'none' : ''; });
-  const mode = chipSelect([{ v: 'auto', l: [icon('phone', 15), 'Automatisch'] }, { v: 'light', l: [icon('sun', 15), 'Hell'] }, { v: 'dark', l: [icon('moon', 15), 'Dunkel'] }], p.mode || 'auto', v => saveP({ mode: v }));
+  const paperWrap = h('div', {});
+  const uiSel = h('div', { class: 'styles' }), papers = h('div', { class: 'papers' });
+  const isDark = () => (p.mode || 'auto') === 'dark' || ((p.mode || 'auto') === 'auto' && darkMQ.matches);
+  const drawStyle = () => {
+    const pap = uiMode() === 'papier', d = isDark(), th = THEMES.find(x => x[0] === (p.theme || 'klassik')) || THEMES[0];
+    uiSel.replaceChildren(...[['papier', 'Papier', paperPalette(d), 6], ['klassisch', 'Klassisch', themePalette(th, d), 16]].map(([v, l, c, r]) =>
+      h('button', { type: 'button', class: 'stylec' + ((v === 'papier') === pap ? ' on' : ''), onclick: () => { setLocal('ui', v); applyTheme(); render(); drawStyle(); } },
+        h('div', { class: 'stp', style: 'background:' + c.bg }, h('div', { style: 'background:' + c.card + ';border-radius:' + r + 'px;border:1px solid ' + c.line + ';color:' + c.ink },
+          h('b', { style: v === 'papier' ? 'font-family:Georgia,serif' : '' }, 'Heute'), h('i', { style: 'background:' + c.muted }), h('u', { style: 'background:var(--accent);border-radius:' + (v === 'papier' ? 3 : 9) + 'px' }))), h('span', {}, l))));
+    papers.replaceChildren(...PAPERS.map(([id, l]) => { const c = paperPalette(d, id); return h('button', { type: 'button', class: 'pap' + (paperTint() === id ? ' on' : ''), onclick: () => { setLocal('paper', id); applyTheme(); render(); drawStyle(); } }, h('i', { style: 'background:linear-gradient(135deg,' + c.bg + ' 50%,' + c.card + ' 50%);border-color:' + c.line }), l); }));
+    themeWrap.style.display = pap ? 'none' : ''; paperWrap.style.display = pap ? '' : 'none';
+  };
+  const mode = chipSelect([{ v: 'auto', l: [icon('phone', 15), 'Automatisch'] }, { v: 'light', l: [icon('sun', 15), 'Hell'] }, { v: 'dark', l: [icon('moon', 15), 'Dunkel'] }], p.mode || 'auto', v => { saveP({ mode: v }); drawStyle(); });
   const bg = chipSelect(BGS.map(([v, l]) => ({ v, l })), p.bg || 'plain', v => saveP({ bg: v }));
   const font = chipSelect(FONTS.map(([v, l]) => ({ v, l })), p.font || 'normal', v => saveP({ font: v }));
   const shape = chipSelect(SHAPES.map(([v, l]) => ({ v, l })), p.shape || 'normal', v => saveP({ shape: v }));
@@ -5627,13 +5595,13 @@ function settingsSheet(){
   const themes = h('div', { class: 'themes' });
   const drawThemes = () => themes.replaceChildren(...THEMES.map(t => {
     const pl = themePalette(t, false), pd = themePalette(t, true), on = (p.theme || 'klassik') === t[0];
-    return h('button', { type: 'button', class: 'th' + (on ? ' on' : ''), onclick: () => { saveP({ theme: t[0], accent: t[4] }); drawThemes(); drawAcc(); } },
+    return h('button', { type: 'button', class: 'th' + (on ? ' on' : ''), onclick: () => { saveP({ theme: t[0], accent: t[4] }); drawThemes(); drawAcc(); drawStyle(); } },
       h('div', { class: 'thp', style: 'background:linear-gradient(135deg,' + pl.bg + ' 50%,' + pd.bg + ' 50%)' },
         h('i', { style: 'background:' + pl.card }), h('i', { style: 'background:' + pd.card + ';left:auto;right:8px;top:auto;bottom:8px' }),
         h('b', { style: 'background:' + t[4] })),
       h('span', {}, t[1]));
   }));
-  drawThemes();
+  drawThemes(); drawStyle();
   const bday = h('input', { type: 'date', value: p.birthday || '', onchange: e => saveP({ birthday: e.target.value || null }, 'Geburtstag gespeichert') });
   // Benachrichtigungen
   const n = Object.assign({}, p.notify || {});
@@ -5649,7 +5617,11 @@ function settingsSheet(){
   const pushBox = h('div', { class: 'note', style: 'margin:0' }, 'Prüfe …');
   const drawPush = async () => { const st = await pushStatus(); state.pushState = st; pushBox.replaceChildren(...pushInfo(st, drawPush)); };
   drawPush();
-  const group = (title, ...kids) => h('div', { class: 'sgroup' }, h('div', { class: 'sgt' }, title), kids);
+  const GI = { 'Push-Nachrichten': ['bell', 'Was wann gemeldet wird, Ruhezeit'], Profil: ['user', 'Foto, Name, Geburtstag, deine Farbe'], Aussehen: ['sparkles', 'Stil, Farben, Schrift und Deko'], Datenbank: ['alert', 'Update nötig'],
+    Anpassen: ['tag', 'Kategorien, Vorlagen, Aufteilung'], 'Dieses Handy': ['phone', 'Vibration, Töne, Datum'], 'Daten & App': ['download', 'Papierkorb, Backup, Tabelle, Updates'] };
+  const group = (title, ...kids) => { const [gi, sub] = GI[title];
+    return h('details', { class: 'sgroup', open: title === 'Datenbank' ? true : null, ontoggle: e => { if (e.target.open && e.target === e.currentTarget) e.target.parentElement.querySelectorAll('details.sgroup[open]').forEach(d => { if (d !== e.target) d.open = false; }); } },
+      h('summary', { class: 'sgt' }, h('span', { class: 'sgi' }, icon(gi, 19)), h('span', { class: 'grow' }, title, h('small', {}, sub)), icon('chev-right', 18, 'chev')), kids); };
   const close = openSheet('Einstellungen', [
     h('button', { class: 'helpbtn', onclick: () => { close(); setTimeout(helpSheet, 200); } }, icon('book', 22),
       h('span', { class: 'grow' }, h('b', {}, 'Hilfe & alle Funktionen'), h('span', {}, 'Was kann die App? Alles einfach erklärt')), icon('chev-right', 18)),
@@ -5681,14 +5653,15 @@ function settingsSheet(){
       field('Dein Geburtstag', bday, h('div', { class: 'meta', style: 'margin-top:4px' }, 'An eurem Geburtstag feiert die App mit 🎂')),
       field('Deine Farbe', colors)),
     group('Aussehen',
-      field('Design', uiSel, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Papier = Notizbuch-Look, hell und dunkel. Gilt nur für dieses Handy.')),
-      (themeWrap.style.display = uiMode() === 'papier' ? 'none' : '', themeWrap.append(field('Farbwelt', themes, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Jede Farbwelt hat eine helle und eine dunkle Variante.'))), themeWrap),
+      field('Stil', uiSel, h('div', { class: 'meta', style: 'margin-top:4px' }, 'Stil und Papierfarbe gelten nur für dieses Handy.')),
+      (paperWrap.append(field('Papierfarbe', papers)), paperWrap),
+      (themeWrap.append(field('Farbwelt', themes)), themeWrap),
       field('Akzentfarbe', accents),
       field('Hell oder dunkel', mode),
       field('Schriftgröße', font),
-      field('Ecken', shape),
-      field('Hintergrund', bg),
-      field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker an Knöpfen und Karten und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra)),
+      h('details', { class: 'more' }, h('summary', {}, 'Feinheiten: Ecken, Hintergrund, Deko', icon('chev-right', 16, 'chev')),
+        field('Ecken', shape), field('Hintergrund', bg),
+        field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra))),
     dbMissing().length ? group('Datenbank', dbNote()) : null,
     group('Anpassen',
       h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => catsManager(), 200); } }, icon('tag', 18), 'Kategorien & Lagerorte'),

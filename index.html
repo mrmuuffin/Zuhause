@@ -517,6 +517,30 @@ main.slide-r{animation:slider .22s ease-out}
 :root[data-ui=papier] .fab:active{transform:rotate(-4deg) scale(.92)}
 :root[data-ui=papier] .check{border-style:solid}
 :root[data-ui=papier] .badge{border-radius:5px}
+
+.shop{padding:6px 14px 8px}
+.shophead{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;color:var(--ink)}
+.shophead b{font-size:16px;margin-right:8px}
+.shopn{font-size:13px;color:var(--muted)}
+.shopcat{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 2px;letter-spacing:.02em}
+.srow{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);background:var(--card);transition:opacity .3s}
+.swipe>.srow{position:relative;z-index:1;touch-action:pan-y}
+.shop .swipe{margin:0;border-radius:0}
+.shopcat+.swipe>.srow,.shopcat+.srow{border-top:0}
+.scheck{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 55%,transparent);display:grid;place-items:center;flex:none;color:transparent;transition:all .2s}
+.scheck:active{transform:scale(.88)}
+.srow.got .scheck{background:var(--ok);border-color:var(--ok);color:#fff}
+.srow.got .sname>span:first-child{text-decoration:line-through;opacity:.5}
+.sname{display:flex;align-items:baseline;gap:8px;min-width:0;cursor:pointer}
+.sname>span:first-child{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.smeta{font-size:12px;color:var(--warn);display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+.srow.empty .smeta{color:var(--late)}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.sloc{color:var(--muted);display:inline-flex;margin-left:4px}
+.shopmore{width:100%;margin-top:4px;padding:9px;border-top:1px dashed var(--line);color:var(--accent);font-weight:600;font-size:14px;display:flex;justify-content:center;align-items:center;gap:4px}
+:root[data-ui=papier] .shopcat{font-family:var(--serif);font-style:italic;font-size:13.5px;font-weight:600}
+:root[data-ui=papier] .shophead b{font-family:var(--serif);font-size:18px}
+:root[data-ui=papier] .scheck{border-style:dashed}
 </style>
 </head>
 <body>
@@ -526,7 +550,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.4.1';
+const APP_VERSION = '1.4.2';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -2700,6 +2724,7 @@ const HELP = [
     ['Hinzufügen & scannen', 'Mit + oder „Barcode scannen“. Name, Marke, Menge, Bild und Kategorie kommen aus Open Food Facts; lange Händlertexte werden gekürzt (oder „Namen kürzen“ tippen). Oft Gebrauchtes erscheint als Vorschlag – 🛒 heißt: ist leer, Antippen trägt es als gekauft ein.'],
     ['Menge − / +', 'Bei Sachen mit Menge stehen rechts − und +. Gramm/Milliliter ändern sich in 100er-, kg/Liter in 0,5er-Schritten, sonst um 1. Bei 0 landet es unter „Nachkaufen“.'],
     ['Füllstand', 'Der farbige Knopf rechts wechselt zwischen voll, wenig und leer.'],
+    ['Einkaufszettel 🛒', 'Alles was leer oder knapp ist, steht oben im Vorrat als kompakter Einkaufszettel. Kreis antippen (oder nach rechts wischen) = gekauft, mit Rückgängig. Name antippen = Menge und Haltbarkeit beim Einkauf eintragen. Erst die 6 wichtigsten, „weitere zeigen“ klappt alles nach Kategorien auf. Titel antippen klappt den Zettel ein, ⤴ teilt ihn.'],
     ['Stammprodukte 📌', 'Im Eintrag eine Mindestmenge festlegen. Fällt die Menge darauf oder darunter, steht es automatisch unter „Nachkaufen“ – mit Anzeige „2 / mind. 4“.'],
     ['Kategorien', '14 Kategorien inkl. 🍱 Reste: Tiefkühl, Milch/Käse/Eier, Fleisch/Wurst/Fisch, Obst & Gemüse, Brot & Frühstück, Nudeln/Reis/Backen, Konserven & Saucen, Gewürze & Öle, Süßes & Snacks, Getränke, Katzen, Kaninchen, Reste sowie Haushalt & Drogerie. Die App erkennt sie automatisch (auch „Vollmilch“ bei Schokolade als Sorte); unter dem Namen auf „ändern“ tippen, um selbst zu wählen. Eigene Kategorien kannst du jederzeit dazunehmen.'],
     ['Auf- & zuklappen', 'Unter „Im Haus“ sind die Kategorien zugeklappt. Antippen öffnet sie. Die Zahl zeigt die Anzahl, ein oranger Punkt „wird knapp“, ein roter mit Uhr „läuft bald ab“. Daneben: „Alle auf/zu“ und Sortierung (Name, Ablaufdatum, Füllstand, zuletzt geändert).'],
@@ -3382,6 +3407,10 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.sca
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.4.2', 'Aufgeräumter Einkaufszettel', [
+    'Nachkaufen ist jetzt ein kompakter Einkaufszettel: eine Zeile pro Produkt, Kreis zum Abhaken',
+    'Zeigt erst die 6 wichtigsten (leere zuerst), „weitere zeigen“ klappt alles nach Kategorien sortiert auf',
+    'Ganzen Zettel per Antippen auf den Titel ein- und ausklappen']],
   ['1.4.1', 'Papier-Design', [
     'Neues Design „Papier & Notizbuch“ ersetzt das Kachel-Design']],
   ['1.4', 'Papier-Design, Futter-Auswahl & iPhone', [
@@ -4415,7 +4444,7 @@ function viewPantry(){
     state.plog.length ? h('div', { class: 'meta', style: 'margin:0 2px 6px' }, h('span', {}, icon('trash', 14), 'Diesen Monat weggeworfen: ', h('b', {}, String(wThis))),
       h('button', { style: 'color:var(--accent);font-weight:600', onclick: () => plogSheet(month) }, 'Ansehen & rückgängig')) : null,
     !state.pantry.length ? empty('package', 'Noch nichts im Vorrat', 'Scann einen Barcode oder trag mit + etwas ein. Was leer ist, landet automatisch unter „Nachkaufen“.') : null,
-    buy.length ? [h('div', { class: 'section' }, icon('cart', 15), 'Nachkaufen (' + buy.length + ')', h('button', { class: 'btn', onclick: () => shareList(buy) }, icon('share', 15), 'Teilen')), buy.map(buyRow)] : null,
+    buy.length ? shopCard(buy) : null,
     soon.length ? [h('div', { class: 'section' }, icon('clock', 15), 'Bald verbrauchen'), soon.map(pantryRow)] : null,
     rest.length ? [h('div', { class: 'section' }, icon('home', 15), 'Im Haus (' + rest.length + ')',
         h('button', { class: 'btn', onclick: sortSheet }, icon('list', 15), sortL),
@@ -4424,7 +4453,43 @@ function viewPantry(){
     state.pantry.length ? h('p', { class: 'hint', style: 'text-align:center;margin-top:16px' }, 'Tipp: nach rechts wischen = aufgebraucht, nach links = weggeworfen') : null,
     (q || state.loc !== 'alle') && !list.length ? empty('search', 'Nichts gefunden', '') : null);
 }
+// Einkaufszettel: kompakt, nach Kategorie, eingeklappt
+function shopCard(buy){
+  const open = local('shopOpen', true), all = !!state.shopAll, LIMIT = 6;
+  const leer = buy.filter(p => p.level === 'leer').length;
+  const head = h('div', { class: 'shophead', onclick: () => { setLocal('shopOpen', !open); render(); } },
+    icon('cart', 17), h('span', { class: 'grow' }, h('b', {}, 'Einkaufszettel'), h('span', { class: 'shopn' }, buy.length + (leer ? ' · ' + leer + ' leer' : ''))),
+    h('button', { class: 'ibtn', title: 'Teilen', onclick: e => { e.stopPropagation(); shareList(buy); } }, icon('share', 17)),
+    icon(open ? 'chev-up' : 'chev-down', 18));
+  if (!open) return h('div', { class: 'card shop' }, head);
+  const shown = all ? buy : buy.slice(0, LIMIT);
+  const groups = {}; shown.forEach(p => { const c = categoryFor(p); (groups[c] = groups[c] || []).push(p); });
+  const order = pantryCats().map(c => c.id).concat(Object.keys(groups).filter(k => !pcat(k))).filter(c => groups[c]);
+  return h('div', { class: 'card shop' }, head,
+    all || buy.length <= LIMIT ? order.map(c => [h('div', { class: 'shopcat' }, catLabel(c)), groups[c].map(buyRow)]) : shown.map(buyRow),
+    buy.length > LIMIT ? h('button', { class: 'shopmore', onclick: () => { state.shopAll = !all; render(); } }, all ? 'Weniger zeigen' : '+ ' + (buy.length - LIMIT) + ' weitere zeigen', icon(all ? 'chev-up' : 'chev-down', 15)) : null);
+}
+function quickBought(p, row){
+  row.classList.add('got'); vibe(12);
+  const ch = { level: 'voll', updated_at: nowIso() };
+  if (p.qty != null) ch.qty = Math.max(Number(p.qty) || 0, Number(p.min_qty) || 1);
+  setTimeout(() => { logBought(p); changeRow('pantry', p, ch, p.name + ' gekauft ✓'); }, 320);
+}
 function buyRow(p){
+  const row = h('div', { class: 'srow' + (p.level === 'leer' ? ' empty' : '') });
+  row.append(h('button', { class: 'scheck', title: 'Gekauft', onclick: () => quickBought(p, row) }, icon('check', 14)),
+    h('div', { class: 'grow sname', onclick: () => itemSheet(p, {}, true) },
+      h('span', {}, p.name),
+      h('span', { class: 'smeta' }, h('i', { class: 'sdot' }), p.level === 'leer' ? 'leer' : 'knapp',
+        p.min_qty != null && p.qty != null ? ' · ' + fmtNum(p.qty) + '/' + fmtNum(p.min_qty) : '',
+        p.location ? h('span', { class: 'sloc' }, icon(locIcon(p.location), 12)) : null)));
+  if (selOn('pantry')) return selWrap('pantry', p.id, row);
+  longPress(row, () => pantryMenu(p));
+  return swipeable(row, {
+    right: { icon: 'check', label: 'Gekauft', color: 'var(--ok)', fn: () => quickBought(p, row) },
+    left: { icon: 'trash', label: 'Entfernen', color: 'var(--late)', fn: () => deleteRow('pantry', p, p.name + ' entfernt') } });
+}
+function buyRowOld(p){
   const row = h('div', { class: 'item' }, thumb(p),
     h('div', { class: 'grow', onclick: () => itemSheet(p) }, h('div', { class: 'title' }, p.name),
       h('div', { class: 'meta' }, h('span', { class: p.level === 'leer' ? 'late' : 'warnc' }, p.level === 'leer' ? 'leer' : 'wird knapp'), p.min_qty != null && p.qty != null ? h('span', {}, '📌 ' + fmtNum(p.qty) + ' / mind. ' + fmtNum(p.min_qty)) : null, p.location ? h('span', {}, icon(locIcon(p.location), 13), p.location) : null)),

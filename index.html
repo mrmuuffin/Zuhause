@@ -23,7 +23,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none;overflow-x:clip;max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
-html{background-color:var(--bg);background-image:var(--pattern,none);background-size:200px 200px;background-attachment:fixed}
+html{background-color:var(--bg)}
 html,body{margin:0;color:var(--ink);font:15.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh;background-attachment:fixed;zoom:var(--zoom,1)}
 body.bg-grad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,var(--bg)) 0,var(--bg) 460px);background-repeat:no-repeat}
@@ -246,10 +246,7 @@ nav button.on .i{background:var(--soft);color:var(--accent)}
 .bdg{background:var(--card)!important;box-shadow:var(--shadow)}
 .bdg:not(.on) .tier{color:var(--muted)}
 .season{margin-top:4px;font-size:13px;color:var(--muted)}
-.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 main{position:relative;z-index:1}
-.deco span{position:absolute;top:-40px;opacity:.14;filter:grayscale(.4);animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}
 .sgroup{margin:14px 0 0;padding:12px;background:var(--bg);border-radius:var(--r)}
 .sgroup .field:first-of-type{margin-top:6px}
 .sgt{font-weight:800;font-size:16px}
@@ -278,15 +275,10 @@ main{position:relative;z-index:1}
 .th .thp b{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:50%}
 .th.on{color:var(--ink);font-weight:700}
 .th.on .thp{box-shadow:0 0 0 3px var(--ink)}
-.fab::after{content:var(--t-e,none);position:absolute;top:-9px;right:-7px;font-size:19px;transform:rotate(14deg);pointer-events:none}
 .btn.primary{position:relative}
-.btn.primary::after{content:var(--t-e,none);position:absolute;top:-8px;right:-5px;font-size:13px;transform:rotate(16deg);pointer-events:none}
 .meBtn{position:relative}
-.meBtn::after{content:var(--t-e,none);position:absolute;bottom:-4px;right:-6px;font-size:14px;pointer-events:none}
 nav button.on .i{position:relative}
-nav button.on .i::after{content:var(--t-e,none);position:absolute;top:-7px;right:2px;font-size:11px;pointer-events:none}
 .card{position:relative}
-.card::before,.dish::before{content:var(--t-c,none);position:absolute;top:-9px;left:-7px;font-size:17px;transform:rotate(-14deg);pointer-events:none;z-index:1}
 .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tcard{background:var(--card);border-radius:calc(12px*var(--rk,1));padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);box-shadow:0 0 0 1.5px var(--line)}
 .tcard .te{font-size:22px}
@@ -461,7 +453,6 @@ main.slide-r{animation:slider .22s ease-out}
 .feedchip.on{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok);color:var(--ink)}
 .petgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .petcard{background:var(--card);border-radius:var(--r);padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
-.petcard::before{content:var(--t-c,none);position:absolute;top:-9px;left:-7px;font-size:17px;transform:rotate(-14deg)}
 .petcard b{font-size:16px;margin-top:4px}
 .sex{color:var(--muted);font-weight:500}
 .balance{text-align:center}
@@ -530,7 +521,7 @@ main.slide-r{animation:slider .22s ease-out}
 :root[data-ui=papier] .shopcat{font-family:var(--serif);font-style:italic;font-size:13.5px;font-weight:600}
 :root[data-ui=papier] .shophead b{font-family:var(--serif);font-size:18px}
 :root[data-ui=papier] .scheck{border-style:dashed}
-.sheet .note{display:flex;gap:8px;align-items:flex-start}
+.note.bonsum{display:flex;gap:8px;align-items:flex-start}
 .bonrow{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
 .bonrow:first-child{border-top:0}.bonrow b{white-space:nowrap}.bonrow .grow{min-width:0;overflow-wrap:anywhere}
 .bonrow.off{opacity:.55}.bonrow.off .grow{text-decoration:line-through}.bonrow .check:disabled{opacity:.25}
@@ -557,6 +548,11 @@ main.slide-r{animation:slider .22s ease-out}
 .pap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
 .pap i{width:40px;height:40px;border-radius:50%;border:1px solid}
 .pap.on{color:var(--ink);font-weight:700}
+.sheet{overflow-x:hidden}
+.garland{display:block;width:100%;height:auto;margin:-4px 0 6px;overflow:visible}
+.garland .gs{fill:none;stroke:color-mix(in srgb,var(--muted) 45%,var(--bg));stroke-width:1}
+.garland .gm{fill:color-mix(in srgb,var(--accent) 9%,var(--bg));stroke:color-mix(in srgb,var(--accent) 78%,var(--bg));stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
+.garland .gm.b{fill:color-mix(in srgb,var(--muted) 9%,var(--bg));stroke:color-mix(in srgb,var(--muted) 85%,var(--bg))}
 </style>
 </head>
 <body>
@@ -566,7 +562,7 @@ main.slide-r{animation:slider .22s ease-out}
 const SUPABASE_URL = 'https://hidesgmyqjgroqzxlmti.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_zmN2wo12P6tzttyedazndg_17QGIlX7';
 const VAPID_PUBLIC = 'BGyT3EtCSR0zUGvgi48tM6CW-6gwjVn2s6WsAUhftW5vgGPQzbI3gWqQ7LclLAJQaFb_Vau_7krgW1luFBTqJ4g';
-const APP_VERSION = '1.5.1';
+const APP_VERSION = '1.5.2';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjM4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyNmI0ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjQxMiIgcng9IjIxMCIgcnk9IjM0IiBmaWxsPSIjZTI1NjNjIiBvcGFjaXR5PSIuNTUiLz4KPCEtLSBIYXVzIC0tPgo8cGF0aCBkPSJNMTA2IDIzOCBMMjU2IDExOCBMNDA2IDIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmVlIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzNiAyMzAgVjM5OCBIMzc2IFYyMzAgTDI1NiAxMzggWiIgZmlsbD0iI2ZmZjZlZSIvPgo8cmVjdCB4PSIzMzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU2IiByeD0iNCIgZmlsbD0iI2ZmZjZlZSIvPgo8cGF0aCBkPSJNMjU2IDE3NiBjLTgtMTAtMjQtNi0yNCA2IGMwIDEyIDI0IDIyIDI0IDIyIHMyNC0xMCAyNC0yMiBjMC0xMi0xNi0xNi0yNC02eiIgZmlsbD0iI2YyNmI0ZiIvPgo8IS0tIEZyYXUgLS0+CjxnPgo8cGF0aCBkPSJNMTk2IDI3NCBjLTI0IDAtMzAgMjItMzAgNDQgdjE4IGg2MCB2LTE4IGMwLTIyLTYtNDQtMzAtNDR6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjI2OCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTE3NCAyNjYgYzAtMjAgMTItMzAgMjItMzAgczI0IDggMjQgMjggYy04LTEwLTI2LTE0LTQ2IDJ6IiBmaWxsPSIjN2E0YTJlIi8+CjxjaXJjbGUgY3g9IjE4OSIgY3k9IjI3MiIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+PGNpcmNsZSBjeD0iMjAzIiBjeT0iMjcyIiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48cGF0aCBkPSJNMTkwIDI4MCBxNiA1IDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NTg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjI3OSIgcj0iMy41IiBmaWxsPSIjZjRhMDhmIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNMTY2IDM1MiBjMC0yNiAxMi00MCAzMC00MCBzMzAgMTQgMzAgNDAgeiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjwhLS0gTWFubiAtLT4KPGc+CjxjaXJjbGUgY3g9IjI2OCIgY3k9IjI2NCIgcj0iMjIiIGZpbGw9IiNmNmM5YTYiLz4KPHBhdGggZD0iTTI0NiAyNjAgYzAtMTggMTAtMjYgMjItMjYgczIyIDggMjIgMjQgYy0xMC02LTMwLTgtNDQgMnoiIGZpbGw9IiMzYjJhMjAiLz4KPGNpcmNsZSBjeD0iMjYxIiBjeT0iMjY4IiByPSIyLjYiIGZpbGw9IiMzYTJhMWYiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxwYXRoIGQ9Ik0yNjIgMjc2IHE2IDUgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzk1ODRhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMzYgMzUyIGMwLTI4IDE0LTQ0IDMyLTQ0IHMzMiAxNiAzMiA0NCB6IiBmaWxsPSIjM2Q3YmQ5Ii8+CjwvZz4KPCEtLSBPcmFuZ2UgS2F0emUgKGxpbmtzKSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDM1MikiPgo8cGF0aCBkPSJNLTQgNDggYy02LTI0IDQtNDAgMjItNDAgczI4IDE2IDIyIDQwIHoiIGZpbGw9IiNmMDkwMmYiLz4KPHBhdGggZD0iTTM4IDQwIGMxOCAyIDIyLTEyIDE2LTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDkwMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0wIDYgbDItMjAgMTIgMTIgeiBNMzYgNiBsLTItMjAgLTEyIDEyIHoiIGZpbGw9IiNmMDkwMmYiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSI4IiByPSIxNyIgZmlsbD0iI2YwOTAyZiIvPgo8cGF0aCBkPSJNOCAwIGg2IE0yMiAwIGg2IE0xOCAtOCB2NiIgc3Ryb2tlPSIjYzk2YjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjIuNiIgZmlsbD0iIzNhMmExZiIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iOCIgcj0iMi42IiBmaWxsPSIjM2EyYTFmIi8+CjxwYXRoIGQ9Ik0xNiAxNSBsMiAyIDItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyYTFmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8IS0tIEdyYXUtd2Vpw59lIEthdHplIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDYgMzU2KSI+CjxwYXRoIGQ9Ik0tNCA0NCBjLTYtMjIgNC0zNiAyMi0zNiBzMjggMTQgMjIgMzYgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8cGF0aCBkPSJNOCA0NCBjMC0xNiA0LTIyIDEwLTIyIHMxMCA2IDEwIDIyIHoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTAgNiBsMi0yMCAxMiAxMiB6IE0zNiA2IGwtMi0yMCAtMTIgMTIgeiIgZmlsbD0iIzhmOTQ5YyIvPgo8Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjE3IiBmaWxsPSIjOGY5NDljIi8+CjxwYXRoIGQ9Ik0xOCA0IGMtOCAwLTEyIDgtMTAgMTYgaDIwIGMyLTgtMi0xNi0xMC0xNnoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2IiByPSIyLjYiIGZpbGw9IiMyYTJhMmEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjYiIHI9IjIuNiIgZmlsbD0iIzJhMmEyYSIvPgo8cGF0aCBkPSJNMTYgMTMgbDIgMiAyLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4NTc3YSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPC9nPgo8IS0tIEdyYXVlcyBLYW5pbmNoZW4gLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4NCAzNjYpIj4KPGVsbGlwc2UgY3g9IjE4IiBjeT0iMjYiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4Ii8+CjxlbGxpcHNlIGN4PSIxMCIgY3k9Ii0xNCIgcng9IjUuNSIgcnk9IjE2IiBmaWxsPSIjOWVhM2E4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTAgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMjQiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iIzllYTNhOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjQgLTE0KSIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSIyLjUiIHJ5PSIxMSIgZmlsbD0iI2U5YjdiZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI0IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNlOWI3YmQiIHRyYW5zZm9ybT0icm90YXRlKDEwIDI0IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iIzllYTNhOCIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjYiIHI9IjIuNCIgZmlsbD0iIzJhMmEyYSIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlODU3N2EiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjwhLS0gT3JhbmdlLXdlacOfIGdlZmxlY2t0ZXMgS2FuaW5jaGVuIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgMzYyKSI+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4IiByeD0iMjQiIHJ5PSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgo8ZWxsaXBzZSBjeD0iOCIgY3k9IjI2IiByeD0iOSIgcnk9IjciIGZpbGw9IiNmMDkwMmYiLz4KPGVsbGlwc2UgY3g9IjI4IiBjeT0iMzQiIHJ4PSI3IiByeT0iNSIgZmlsbD0iI2YwOTAyZiIvPgo8ZWxsaXBzZSBjeD0iMTAiIGN5PSItMTQiIHJ4PSI1LjUiIHJ5PSIxNiIgZmlsbD0iI2YwOTAyZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEwIC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iNS41IiByeT0iMTYiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGVsbGlwc2UgY3g9IjI1IiBjeT0iLTE0IiByeD0iMi41IiByeT0iMTEiIGZpbGw9IiNmM2M0YzkiIHRyYW5zZm9ybT0icm90YXRlKDEyIDI1IC0xNCkiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSI4IiByPSIxNCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCBkPSJNNCA2IGMyLTEwIDEwLTEyIDE0LTEwIGMtNCA0LTQgMTAtMiAxNCBjLTYgMC0xMC0yLTEyLTR6IiBmaWxsPSIjZjA5MDJmIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMi40IiBmaWxsPSIjMmEyYTJhIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2IiByPSIyLjQiIGZpbGw9IiMyYTJhMmEiLz4KPGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U4NTc3YSIvPgo8L2c+CjxyZWN0IHg9IjEzNiIgeT0iMzk2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiNmMmUyZDMiLz4KPC9zdmc+Cg==';
 // =============================
 
@@ -868,79 +864,109 @@ function easter(y){
   return new Date(y, Math.floor((hh + l - 7 * m + 114) / 31) - 1, ((hh + l - 7 * m + 114) % 31) + 1);
 }
 // ---------- Deko-Themes (dezent, ohne Bewegung) ----------
-const DECO_STYLES = [
-  ['gemuetlich', 'Gemütlich', '🕯️', '🧸', ['🕯️', '🧦', '☕'], '#b0602a'], ['pastell', 'Pastell', '🌸', '🎀', ['🌸', '☁️', '🎀'], '#f783ac'],
-  ['retro', 'Retro-Diner', '🍔', '⭐', ['🍔', '🥤', '🍟', '⭐'], '#e03131'], ['italia', 'Bella Italia', '🍕', '🍋', ['🍕', '🍋', '🍝', '🫒'], '#2b8a3e'],
-  ['natur', 'Natur', '🌿', '🍃', ['🌿', '🍃', '🌱'], '#2f9e44'], ['garten', 'Garten', '🌻', '🐝', ['🌻', '🐝', '🌼'], '#f08c00'],
-  ['meer', 'Meer', '🐚', '🌊', ['🌊', '🐚', '⚓'], '#1971c2'], ['nacht', 'Sternennacht', '🌙', '⭐', ['⭐', '🌙', '✨'], '#5f3dc4'],
-  ['weltall', 'Weltall', '🚀', '🪐', ['🪐', '🚀', '⭐'], '#3b5bdb'], ['kaffee', 'Kaffeehaus', '☕', '🥐', ['☕', '🥐', '🍰'], '#8d5524'],
-  ['verliebt', 'Verliebt', '💕', '💗', ['💕', '💌', '🌹'], '#e64980'], ['tiere', 'Kuschelig', '🐾', '🐱', ['🐾', '🐱', '🐶'], '#c2255c'],
-  ['party', 'Party', '🎉', '🎈', ['🎉', '🎈', '✨'], '#ae3ec9'], ['sport', 'Sportlich', '⚡', '💪', ['⚡', '🏃', '💪'], '#1098ad']
-].map(([k, n, e, c, pat, col]) => ({ k, n, e, c, pat, col }));
-const OCC_CATS = [['ours', 'Eure Tage (Geburtstage & Jahrestag)'], ['holiday', 'Feiertage'], ['fun', 'Lustige Tage'], ['season', 'Jahreszeiten']];
+// Linien-Motive im Stil der App-Symbole
+const MOTIFS = {
+  schnee: 'M12 3v18M4.2 7.500l15.600 9M19.800 7.500l-15.600 9M12 6.500l-2-2M12 6.500l2-2M12 17.500l-2 2M12 17.500l2 2',
+  kerze: 'M9 11h6v10H9zM12 11V8.500M12 8.500c-1.600-1-1.800-2.600 0-5 1.800 2.400 1.600 4 0 5z',
+  stern: 'M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500l-5.400 3 1.200-6L3.300 9.300l6.100-.7z',
+  tanne: 'M12 3l4 5.500h-2l3.500 4.500h-2.200L19 18H5l3.700-5H6.500L10 8.500H8zM12 18v3',
+  geschenk: 'M4 9h16v4H4zM5.500 13v8h13v-8M12 9v12M12 9c-2-4-6-4-5.500-1.500C6.700 9 9 9 12 9zM12 9c2-4 6-4 5.500-1.500C17.300 9 15 9 12 9z',
+  kugel: 'M12 8a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM10.500 8V5.500h3V8M6 13c4 2 8-2 12 0',
+  sekt: 'M9 3h6l-.6 7a2.400 2.400 0 0 1-4.800 0zM12 12.500V20M9 20.500h6',
+  feuerwerk: 'M12 9V4M14.100 9.900l3.600-3.600M15 12h5M14.100 14.100l3.600 3.600M12 15v5M9.900 14.100l-3.600 3.600M9 12H4M9.900 9.900L6.300 6.300',
+  klee: 'M12 12c-2-5-7-4-7-1.500S9 13 12 12zM12 12c2-5 7-4 7-1.500S15 13 12 12zM12 12c-4 .5-5.500 4-3.500 5.200S12 15 12 12zM12 12c4 .5 5.500 4 3.500 5.200S12 15 12 12zM12 13l1.500 8',
+  herz: 'M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.200 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z',
+  tulpe: 'M12 13c-3.500 0-5-2.500-4.500-8L10 7.500 12 4l2 3.500L16.500 5c.5 5.500-1 8-4.500 8zM12 13v8M12 19c-1-2.500-3-3-4.500-2.500.5 2 2 3 4.500 2.500z',
+  ei: 'M12 3c3.600 0 6.500 5.500 6.500 10.500a6.500 6.500 0 0 1-13 0C5.500 8.500 8.400 3 12 3zM5.700 12l2.100 1.800L9.900 12l2.100 1.800 2.100-1.800 2.100 1.800 2.100-1.800',
+  hase: 'M9.500 11C7 8 7 3 8.800 3S11 7 11 10.200M14.500 11C17 8 17 3 15.200 3S13 7 13 10.200M12 10.100c-3.300 0-5.700 2.300-5.700 5.400S8.700 21 12 21s5.700-2.400 5.700-5.500-2.400-5.400-5.700-5.400zM10 15h.01M14 15h.01M12 17.500v.6',
+  maske: 'M3 8c3 1.500 6-1 9 0 3-1 6 1.500 9 0 0 5-2 9-5 9-2 0-2.500-2-4-2s-2 2-4 2c-3 0-5-4-5-9zM7 11.500h2M15 11.500h2',
+  kuerbis: 'M12 8c-5-2.500-9 .5-9 5.500S7 21.500 12 20c5 1.500 9-1.500 9-6.500S17 5.500 12 8zM12 8c0-2 .5-3.500 2-4.500M12 8c-2.500 3-2.500 9 0 12M12 8c2.500 3 2.500 9 0 12',
+  fledermaus: 'M12 9l-1.500-2-.5 2.500C7 6 4 6 2 8c2 .5 2.500 2 2.500 4 2-1 3.500 0 4 2 1.500-1 2.500 0 3.500 2 1-2 2-3 3.500-2 .5-2 2-3 4-2 0-2 .5-3.500 2.500-4-2-2-5-2-8 1.500L13.500 7z',
+  bluete: 'M12 7.500a4.500 4.500 0 1 1 4.500 4.500M12 7.500A4.500 4.500 0 1 0 7.500 12M7.500 12a4.500 4.500 0 1 0 4.500 4.500M16.500 12a4.500 4.500 0 1 1-4.500 4.500M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
+  falter: 'M12 8v10M12 10C10 5 4 4 4 8s4 5 8 4M12 10c2-5 8-6 8-2s-4 5-8 4M12 13c-4-.5-6 2-5 4s4 1 5-2M12 13c4-.5 6 2 5 4s-4 1-5-2M12 8l-2-3M12 8l2-3',
+  sonne: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400',
+  melone: 'M3 9a9 9 0 0 0 18 0zM6.500 9a5.500 5.500 0 0 0 11 0M10 11.500h.01M14 11.500h.01',
+  eis: 'M7 10a5 5 0 1 1 10 0zM7.500 10L12 21l4.500-11',
+  blatt: 'M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l9-9',
+  eichel: 'M5 10c0-3 3-5 7-5s7 2 7 5zM6.500 10c0 5 2.500 9 5.500 11 3-2 5.500-6 5.500-11M12 5V3',
+  pilz: 'M3 12c0-5 4-8 9-8s9 3 9 8zM9 12v6a3 3 0 0 0 6 0v-6M8 8.500h.01M13 7.500h.01M16.500 9.500h.01',
+  tasse: 'M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8.500 5c0-1 1-1 1-2M12.500 5c0-1 1-1 1-2',
+  torte: 'M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c2 1.500 3.500 1.500 5.300 0 1.800 1.500 3.500 1.500 5.300 0 1.800 1.500 3.400 1.500 5.400 0M12 12V8M12 5.500V5',
+  ballon: 'M12 3c3 0 5.300 2.700 5.300 6.200S15 16 12 16s-5.300-3.300-5.300-6.800S9 3 12 3zM12 16l-1.200 1.800h2.400zM12 17.800c0 1.500-1 1.500-1 3.400',
+  moehre: 'M14 10L4 20c5-1 11-3 12-8zM14 10c-1-3 0-5 1-6M14 10c3 1 5 0 6-1M14 10l5-5',
+  fisch: 'M3 12c3-5 9-6 13-2l4-3v10l-4-3c-4 4-10 3-13-2zM7 11.500h.01',
+  katze: 'M5 10V4l4 3a9 9 0 0 1 6 0l4-3v6c1 6-2.500 10-7 10S4 16 5 10zM9 12.500h.01M15 12.500h.01M12 15v.6M10.500 17.200c.8.500 2.200.500 3 0',
+  pizza: 'M4 6c5-2.500 11-2.500 16 0l-8 15zM5.500 9c4-1.800 9-1.800 13 0M10 12h.01M13.500 12.500h.01M12 16h.01',
+  bier: 'M6 9h10v11H6zM16 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M6 9a2.500 2.500 0 0 1 .5-5 5 5 0 0 1 9 0A2.500 2.500 0 0 1 16 9M9.500 12.500v4M12.500 12.500v4',
+  burger: 'M4 10c0-4 4-6 8-6s8 2 8 6zM4 13.500c2 1.500 3 0 4 0s2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 0M5 17.500h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z',
+  sushi: 'M4 8.500C4 6.500 7.600 5 12 5s8 1.500 8 3.500S16.400 12 12 12 4 10.500 4 8.500zM4 8.500V16c0 2 3.600 3.500 8 3.500s8-1.500 8-3.500V8.500M9.500 8.500h5',
+  schoko: 'M6 3h12v18H6zM12 3v18M6 9h12M6 15h12',
+  nudeln: 'M3 11h18a9 9 0 0 1-18 0zM7 11c0-4 3-4 3-7M11 11c0-4 3-4 3-7M15 11c0-4 3-4 3-7',
+  laterne: 'M8 7h8l1 12H7zM9 7c0-2 1-3 3-3s3 1 3 3M12 10.500c-1.700 1.700-1.700 4 0 4.500 1.700-.5 1.700-2.800 0-4.500z',
+  stiefel: 'M8 3h7v10l4 2.500c1.500 1 1.500 4.500 0 5.500H8zM8 7h7',
+  wimpel: 'M5 4h14l-7 15zM8 10.500h8'
+};
+for (const k in MOTIFS) ICONS['m-' + k] = '<path d="' + MOTIFS[k] + '"/>';
 const FUN_DAYS = {
-  '01-17': ['🍕', 'Heute ist Welttag der Pizza 🍕'], '01-21': ['🤗', 'Heute ist Weltknuddeltag – Zeit für eine Umarmung 🤗'],
-  '04-23': ['🍺', 'Heute ist Tag des Deutschen Bieres 🍺'], '05-28': ['🍔', 'Heute ist Internationaler Burger-Tag 🍔'],
-  '06-18': ['🍣', 'Heute ist Internationaler Sushi-Tag 🍣'], '07-07': ['🍫', 'Heute ist Welttag der Schokolade 🍫'],
-  '08-08': ['🐱', 'Heute ist Weltkatzentag 🐱'], '10-01': ['☕', 'Heute ist Tag des Kaffees ☕'], '10-25': ['🍝', 'Heute ist Weltnudeltag 🍝']
+  '01-17': [['pizza'], 'Heute ist Welttag der Pizza'], '01-21': [['herz'], 'Heute ist Weltknuddeltag – Zeit für eine Umarmung'],
+  '04-01': [['maske', 'stern'], 'Vorsicht, heute ist der 1. April!'], '04-23': [['bier'], 'Heute ist Tag des Deutschen Bieres'],
+  '05-01': [['tulpe', 'wimpel'], 'Schönen Maifeiertag!'], '05-28': [['burger'], 'Heute ist Internationaler Burger-Tag'],
+  '06-18': [['sushi'], 'Heute ist Internationaler Sushi-Tag'], '07-06': [['herz', 'stern'], 'Heute ist Internationaler Tag des Kusses'], '07-07': [['schoko'], 'Heute ist Welttag der Schokolade'],
+  '08-08': [['katze', 'fisch'], 'Heute ist Weltkatzentag – Extra-Leckerli für die Katzen'], '10-01': [['tasse'], 'Heute ist Tag des Kaffees'], '10-03': [['wimpel', 'stern'], 'Schönen Feiertag!'],
+  '10-25': [['nudeln'], 'Heute ist Weltnudeltag'], '11-11': [['laterne', 'stern'], 'Schönen Martinstag!']
 };
 const anniversaryDate = () => myProfile().anniversary || (state.profiles.find(p => p.anniversary) || {}).anniversary || null;
-function occasion(opts){
-  const on = k => !opts || opts[k] !== false;
-  const now = today0(), md = ymd(now).slice(5), y = now.getFullYear();
-  const O = (k, cat, e, c, pat, greet) => ({ k, cat, e, c, pat, greet });
-  if (on('ours')){
-    const bdays = state.profiles.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
-    if (bdays.length) return O('bday', 'ours', '🎂', '🎈', ['🎂', '🎈', '🎉'],
-      bdays.some(p => p.id === me()) ? 'Alles Gute zum Geburtstag, ' + nameOf(me()) + '! 🎂' : 'Heute hat ' + bdays.map(p => p.name).join(' & ') + ' Geburtstag! 🎂');
-    const pb = state.pets.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
-    if (pb.length) return O('petbday', 'ours', '🐾', pb[0].kind === 'kaninchen' ? '🥕' : '🐟', ['🐾', pb[0].kind === 'kaninchen' ? '🥕' : '🐟', '🎉'], 'Heute hat ' + pb.map(p => p.name).join(' & ') + ' Geburtstag! 🐾');
-    const an = anniversaryDate();
-    if (an && an.slice(5, 10) === md){
-      const yrs = y - Number(an.slice(0, 4));
-      return O('anniv', 'ours', '💕', '💞', ['💕', '💞', '🥂'], yrs > 0 ? 'Happy Jahrestag! Heute seid ihr ' + yrs + (yrs === 1 ? ' Jahr' : ' Jahre') + ' zusammen 💕' : 'Happy Jahrestag! 💕');
-    }
-  }
-  if (on('holiday')){
-    const e = easter(y);
-    if (md >= '12-24' && md <= '12-26') return O('xmas', 'holiday', '🎄', '⭐', ['🎄', '⭐', '🎁'], 'Frohe Weihnachten! 🎄');
-    if (md >= '12-01' && md <= '12-23') return O('advent', 'holiday', '❄️', '🎄', ['❄️', '🕯️', '⭐'], 'Schöne Adventszeit 🕯️');
-    if (md === '12-31') return O('nye', 'holiday', '🥂', '✨', ['🥂', '✨', '🎆'], 'Guten Rutsch! 🥂');
-    if (md === '01-01') return O('ny', 'holiday', '🎆', '🍀', ['🎆', '🍀', '✨'], 'Frohes neues Jahr! 🎆');
-    if (md === '02-14') return O('valentin', 'holiday', '💘', '🌹', ['💘', '🌹', '💌'], 'Schönen Valentinstag! 💕');
-    if (now >= addDays(e, -2) && now <= addDays(e, 1)) return O('easter', 'holiday', '🐣', '🌷', ['🐣', '🌷', '🥚'], 'Frohe Ostern! 🐣');
-    if (now >= addDays(e, -52) && now <= addDays(e, -47)) return O('karneval', 'holiday', '🎭', '🎊', ['🎭', '🎊', '🎉'], 'Helau & Alaaf! 🎭');
-    if (md === '10-31') return O('halloween', 'holiday', '🎃', '🦇', ['🎃', '🦇', '👻'], 'Happy Halloween! 🎃');
-  }
-  if (on('fun') && FUN_DAYS[md]){ const [fe, fg] = FUN_DAYS[md]; return O('fun' + md, 'fun', fe, fe, [fe], fg); }
-  if (on('season')){
-    if (md >= '03-20' && md <= '06-20') return O('fruehling', 'season', '🌸', '🌷', ['🌸', '🌷', '🦋'], null);
-    if (md >= '06-21' && md <= '09-22') return O('sommer', 'season', '☀️', '🍉', ['☀️', '🍉', '🌴'], null);
-    if (md >= '09-23' && md <= '12-20') return O('herbst', 'season', '🍂', '🍁', ['🍂', '🍁', '🌰'], null);
-    return O('winter', 'season', '❄️', '⛄', ['❄️', '⛄', '🧣'], null);
-  }
-  return null;
+// Anlass des Tages: läuft ganz automatisch · m = Motive für die Girlande
+const nthDay = (y, mo, wd, n) => { const d = new Date(y, mo, 1); return new Date(y, mo, 1 + (wd - d.getDay() + 7) % 7 + (n - 1) * 7); };
+function occasion(){
+  const now = today0(), md = ymd(now).slice(5), y = now.getFullYear(), same = d => ymd(d) === ymd(now);
+  const O = (k, m, greet) => ({ k, m, greet });
+  const bdays = state.profiles.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
+  if (bdays.length) return O('bday', ['torte', 'ballon', 'stern'], bdays.some(p => p.id === me()) ? 'Alles Gute zum Geburtstag!' : 'Heute hat ' + bdays.map(p => p.name).join(' & ') + ' Geburtstag!');
+  const pb = state.pets.filter(p => p.birthday && p.birthday.slice(5, 10) === md);
+  if (pb.length) return O('petbday', pb[0].kind === 'kaninchen' ? ['moehre', 'hase', 'ballon'] : ['fisch', 'katze', 'ballon'], 'Heute hat ' + pb.map(p => p.name).join(' & ') + ' Geburtstag!');
+  const an = anniversaryDate();
+  if (an && an.slice(5, 10) === md){ const yrs = y - Number(an.slice(0, 4)); return O('anniv', ['herz', 'sekt', 'stern'], yrs > 0 ? 'Happy Jahrestag! Heute seid ihr ' + yrs + (yrs === 1 ? ' Jahr' : ' Jahre') + ' zusammen' : 'Happy Jahrestag!'); }
+  const e = easter(y);
+  if (md === '12-06') return O('nikolaus', ['stiefel', 'stern', 'geschenk'], 'Schönen Nikolaustag!');
+  if (md >= '12-24' && md <= '12-26') return O('xmas', ['tanne', 'kugel', 'geschenk'], 'Frohe Weihnachten!');
+  if (md >= '12-01' && md <= '12-23') return O('advent', ['kerze', 'stern', 'tanne'], 'Schöne Adventszeit');
+  if (md === '12-31') return O('nye', ['sekt', 'feuerwerk', 'stern'], 'Guten Rutsch!');
+  if (md === '01-01') return O('ny', ['feuerwerk', 'klee', 'sekt'], 'Frohes neues Jahr!');
+  if (md === '02-14') return O('valentin', ['herz', 'tulpe'], 'Schönen Valentinstag!');
+  if (now >= addDays(e, -2) && now <= addDays(e, 1)) return O('easter', ['ei', 'hase', 'tulpe'], 'Frohe Ostern!');
+  if (now >= addDays(e, -52) && now <= addDays(e, -47)) return O('karneval', ['maske', 'ballon', 'stern'], 'Helau & Alaaf!');
+  if (now >= addDays(e, 49) && now <= addDays(e, 50)) return O('pfingsten', ['bluete', 'falter'], 'Schöne Pfingsten!');
+  if (same(nthDay(y, 4, 0, 2))) return O('muttertag', ['bluete', 'herz'], 'Heute ist Muttertag – schon angerufen?');
+  if (same(addDays(e, 39))) return O('vatertag', ['wimpel', 'bier'], 'Schönen Vatertag!');
+  if (same(nthDay(y, 8, 6, 4))) return O('hasentag', ['hase', 'moehre'], 'Heute ist Internationaler Kaninchentag');
+  if (md === '10-31') return O('halloween', ['kuerbis', 'fledermaus'], 'Happy Halloween!');
+  if (FUN_DAYS[md]) return O('fun' + md, FUN_DAYS[md][0], FUN_DAYS[md][1]);
+  if (md >= '03-20' && md <= '04-30') return O('fruehling', ['tulpe', 'falter', 'bluete'], null);
+  if (md >= '05-01' && md <= '06-20') return O('fruehling2', ['bluete', 'blatt', 'falter'], null);
+  if (md >= '06-21' && md <= '07-31') return O('sommer', ['sonne', 'eis', 'melone'], null);
+  if (md >= '08-01' && md <= '09-22') return O('sommer2', ['sonne', 'melone', 'falter'], null);
+  if (md >= '09-23' && md <= '10-30') return O('herbst', ['blatt', 'eichel', 'pilz'], null);
+  if (md >= '11-01' && md <= '11-30') return O('herbst2', ['blatt', 'tasse', 'kerze'], null);
+  return O('winter', ['schnee', 'tasse', 'stern'], null);
 }
-function activeDeco(){
-  if (!state.ready) return null;
-  const p = myProfile(), mode = p.deco || 'auto', opts = p.deco_opts || {};
-  if (mode === 'none') return null;
-  if (mode === 'auto') return occasion(opts);
-  const ours = occasion({ ours: opts.ours, holiday: false, fun: false, season: false });
-  if (ours) return ours;
-  const st = DECO_STYLES.find(x => x.k === mode);
-  return st ? { k: st.k, e: st.e, c: st.c, pat: st.pat, greet: null } : occasion(opts);
-}
-function patternUrl(emojis, dark){
-  const pos = [[28, 40], [118, 26], [76, 104], [164, 118], [22, 166], [122, 178]];
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g opacity="' + (dark ? 0.065 : 0.075) + '" font-size="21" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">' +
-    pos.map(([x, yy], i) => '<text x="' + x + '" y="' + yy + '" transform="rotate(' + ((i * 37) % 40 - 20) + ' ' + x + ' ' + yy + ')">' + emojis[i % emojis.length] + '</text>').join('') + '</g></svg>';
-  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+const activeDeco = () => state.ready ? occasion() : null;
+// Girlande über der Begrüßung: eine Schnur, daran die Motive des Tages
+function garland(d){
+  const W = 360, N = 5, order = [0, 1, 2, 1, 0].map(i => d.m[i % d.m.length]);
+  const y = x => 3 + 15 * Math.sin(Math.PI * x / W);
+  const g = s('svg', { viewBox: '0 0 ' + W + ' 54', class: 'garland', 'aria-hidden': 'true' }, s('path', { d: 'M0 3Q' + W / 2 + ' 33 ' + W + ' 3', class: 'gs' }));
+  for (let i = 0; i < N; i++){
+    const x = W * (i + 0.5) / N, y0 = y(x), len = i % 2 ? 9 : 4;
+    g.append(s('path', { d: 'M' + x + ' ' + y0.toFixed(1) + 'v' + len, class: 'gs' }),
+      s('g', { transform: 'translate(' + (x - 11) + ' ' + (y0 + len).toFixed(1) + ') scale(.92)' }, s('path', { d: MOTIFS[order[i]], class: 'gm' + (i % 2 ? ' b' : '') })));
+  }
+  return g;
 }
 let themeCache = {};
 try { themeCache = JSON.parse(localStorage.getItem('wz-theme')) || {}; } catch (e) {}
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
-let decoKey = '';
+let _partied = false;
 // Farbwelten: Farbton, Sättigung, passende Akzentfarbe
 const THEMES = [
   ['klassik', 'Klassik', 35, 55, '#e85d3f'], ['papier', 'Papier', 220, 6, '#495057'], ['rosa', 'Pastell-Rosa', 340, 60, '#e64980'],
@@ -971,7 +997,7 @@ const creamPalette = dark => dark
 let _themeSig = '';
 function applyTheme(){
   const p = myProfile();
-  const sig = JSON.stringify([p.mode, p.accent, p.bg, p.font, p.shape, p.theme, p.deco, p.deco_opts, p.birthday, uiMode(), paperTint(), darkMQ.matches, state.ready, todayStr(), state.profiles.map(x => [x.birthday, x.anniversary]), state.pets.map(x => x.birthday)]);
+  const sig = JSON.stringify([p.mode, p.accent, p.bg, p.font, p.shape, p.theme, uiMode(), paperTint(), darkMQ.matches, state.ready]);
   if (sig === _themeSig) return; _themeSig = sig;
   const pick = (k, d) => p[k] || themeCache[k] || d;
   const mode = pick('mode', 'auto'), acc = pick('accent', 'tomate'), bg = pick('bg', 'plain'), font = pick('font', 'normal'), shape = pick('shape', 'normal'), theme = pick('theme', 'klassik');
@@ -994,20 +1020,9 @@ function applyTheme(){
   root.style.setProperty('--rk', (SHAPES.find(f => f[0] === shape) || SHAPES[1])[2]);
   document.body.className = document.body.className.replace(/\bbg-\w+/g, '').trim() + (bg !== 'plain' ? ' bg-' + bg : '');
   document.querySelector('meta[name=theme-color]').content = pal.bg || (dark ? '#1c1917' : '#fbf6ef');
-  const dd = activeDeco();
-  const dk = dd ? dd.k + (dark ? 'd' : 'l') : '';
-  if (dk !== decoKey){
-    decoKey = dk;
-    document.querySelectorAll('.deco').forEach(d => d.remove());
-    if (dd){
-      root.style.setProperty('--t-e', JSON.stringify(dd.e));
-      root.style.setProperty('--t-c', JSON.stringify(dd.c));
-      root.style.setProperty('--pattern', patternUrl(dd.pat, dark));
-    } else ['--t-e', '--t-c', '--pattern'].forEach(v => root.style.removeProperty(v));
-    if (dd && dd.k === 'bday'){
-      const key = 'wz-bday-' + todayStr();
-      try { if (!localStorage.getItem(key)){ localStorage.setItem(key, '1'); setTimeout(() => confetti(140), 600); } } catch (e) {}
-    }
+  if (state.ready && !_partied){
+    const dd = activeDeco(); _partied = true;
+    if (dd && dd.k === 'bday'){ const key = 'wz-bday-' + todayStr(); try { if (!localStorage.getItem(key)){ localStorage.setItem(key, '1'); setTimeout(() => confetti(140), 600); } } catch (e) {} }
   }
   const nc = { mode, accent: acc, bg, font, shape, theme };
   if (JSON.stringify(nc) !== JSON.stringify(themeCache)){
@@ -1607,7 +1622,7 @@ function render(){
   };
   const vk = state.tab + '/' + state.essenView + '/' + state.homeView;
   const anim = vk !== lastVK; lastVK = vk;
-  const showBack = state.tab !== HOME;
+  const showBack = state.tab !== HOME, dm = (activeDeco() || { m: [] }).m[0];
   app.replaceChildren(
     h('header', {},
       showBack ? h('button', { class: 'hback', 'aria-label': 'Zurück', onclick: goBack }, icon('arrow-left', 22)) : null,
@@ -1617,7 +1632,7 @@ function render(){
     h('main', { class: anim ? 'anim' : '' }, topBanners(), views[state.tab]()),
     state.sel ? selectBar() : fab ? h('button', { class: 'fab', onclick: fab, 'aria-label': 'Neu' }, icon('plus', 26)) : null,
     h('nav', {}, TABS.map(x => h('button', { class: x.k === state.tab ? 'on' : '', onclick: () => setTab(x.k) },
-      h('span', { class: 'i' }, icon(x.i, 21)), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
+      h('span', { class: 'i' }, icon(x.k === 'heute' && dm ? 'm-' + dm : x.i, 21)), x.l, badges[x.k] ? h('span', { class: 'badge' }, badges[x.k]) : null)))
   );
   if (scroll) window.scrollTo(0, scroll);
   if (keep){ const el = document.getElementById(keep.id); if (el){ el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} } }
@@ -1642,7 +1657,7 @@ function viewToday(){
   const toRate = state.orders.filter(o => o.status === 'fertig' && !myRating(o) && dayDiff(localDay(o.finished_at || o.created_at)) >= -7).slice(0, 4);
   const link = (txt, fn) => h('button', { class: 'link', onclick: fn }, txt, icon('chev-right', 16));
   return h('div', {}, pushBanner(),
-    h('div', { class: 'hello' }, h('div', { class: 'big' }, greet + ', ' + nameOf(mine) + '!'),
+    h('div', { class: 'hello' }, (() => { const d = activeDeco(); return d ? garland(d) : null; })(), h('div', { class: 'big' }, greet + ', ' + nameOf(mine) + '!'),
       h('div', { class: 'meta' }, new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })),
       (() => { const d = activeDeco(); return d && d.greet ? h('div', { class: 'season' }, d.greet) : null; })()),
     h('div', { class: 'card' }, cardHead('utensils', 'Heute auf dem Tisch', link('Woche', () => { state.essenView = 'woche'; setTab('essen'); })),
@@ -2023,7 +2038,7 @@ const TOUR = [
   { sel: 'nav button:nth-child(3)', t: 'Vorrat', d: 'Barcode scannen, Ablaufdaten im Blick, aufgeteilt nach euch, Kaninchen und Katzen. Leeres landet unter „Nachkaufen“.' },
   { sel: 'nav button:nth-child(4)', t: 'Aufgaben', d: 'Gemeinsame To-dos. Tipp: nach rechts wischen = erledigt, nach links = löschen.' },
   { sel: 'nav button:nth-child(5)', t: 'Zuhause', d: 'Mailo, Judy, Klaus & Emmy mit Fütterungs-Check, euer Haushaltsbuch und Verträge mit Kündigungsfristen.' },
-  { sel: '.meBtn', t: 'Einstellungen', d: 'Push-Nachrichten aktivieren, Farben, Deko-Themes, Geburtstage und mehr. Viel Spaß! 💕' }
+  { sel: '.meBtn', t: 'Einstellungen', d: 'Push-Nachrichten aktivieren, Farben, Geburtstage und mehr. Viel Spaß! 💕' }
 ];
 function startTour(){
   let i = 0;
@@ -2910,8 +2925,8 @@ const HELP = [
   ['heart', 'Aussehen & Einstellungen', [
     ['Profil', 'Name, Profilbild, Geburtstag und euer Jahrestag (für Deko und Glückwünsche).'],
     ['iPhone', 'Die App lässt sich nicht mehr versehentlich reinzoomen oder hin und her schieben – sie fühlt sich an wie eine echte App.'],
-    ['Farben & Design', 'Einstellungen → Aussehen: Stil „Papier“ oder „Klassisch“, sechs Papierfarben, Akzentfarbe aus der Liste oder frei wählen, Hell/Dunkel/Automatisch und Schriftgröße. Unter „Feinheiten“ gibt es Ecken, Hintergrund und Deko. Stil und Papierfarbe gelten pro Handy, der Rest für dein Profil.'],
-    ['Deko-Themen', 'Kleine Sticker an Knöpfen und Karten und ein blasses Muster. „Automatisch“ passt sich an Feiertage, Jahreszeiten, lustige Tage und eure Geburtstage an. Jeder hat sein eigenes Thema.'],
+    ['Farben & Design', 'Einstellungen → Aussehen: Stil „Papier“ oder „Klassisch“, sechs Papierfarben, Akzentfarbe aus der Liste oder frei wählen, Hell/Dunkel/Automatisch und Schriftgröße. Unter „Feinheiten“ gibt es Ecken und Hintergrund. Stil und Papierfarbe gelten pro Handy, der Rest für dein Profil.'],
+    ['Deko', 'Auf der Heute-Seite hängt eine kleine Girlande mit Motiven passend zum Tag: Jahreszeiten, Feiertage, lustige Tage, Geburtstage und euer Jahrestag. Das läuft ganz von allein.'],
     ['Anpassen', 'Kategorien & Lagerorte, Wunsch-Vorlagen, Aufteilung im Haushaltsbuch und ab wann „bald ablaufend“ gilt – gilt für euch beide.'],
     ['Dieses Handy', 'Vibration, Töne beim Abhaken & Feiern und relative Datumsanzeige („in 3 Tagen“) – nur für dieses Handy.']]],
   ['download', 'Daten & App', [
@@ -3790,14 +3805,14 @@ function receiptReview(r){
   const payer = chipSelect(state.profiles.map(p => ({ v: p.id, l: [avatar(p.id, 18), p.name] })), me());
   const split = h('input', { type: 'checkbox', class: 'switch', checked: true });
   const bookIt = h('input', { type: 'checkbox', class: 'switch', checked: true, onchange: () => { expBox.style.display = bookIt.checked ? '' : 'none'; } });
-  const box = h('div', { class: 'bonlist' }), sumEl = h('div', { class: 'note', style: 'margin:10px 0' });
+  const box = h('div', { class: 'bonlist' }), sumEl = h('div', { class: 'note bonsum', style: 'margin:10px 0' });
   const live = () => rows.filter(x => x.keep);
   function drawSum(){
     const s = r2(live().reduce((a, x) => a + x.price, 0)), t = parseNum(total.value), diff = r2(t - s);
     const dup = state.expenses.some(e => e.kind !== 'settle' && String(e.day) === day.value && Math.abs(Number(e.amount) - t) < 0.005);
     const noSum = r.total == null && !totTouched;
-    if (noSum){ sumEl.className = 'note warnbox'; sumEl.replaceChildren(icon('alert', 17), h('span', {}, 'Die Summe konnte ich auf dem Bon nicht lesen. Die Artikel ergeben ' + EUR.format(s) + ' – bitte mit dem Bon vergleichen.')); return; }
-    sumEl.className = 'note' + (Math.abs(diff) < 0.01 && !dup ? '' : ' warnbox');
+    if (noSum){ sumEl.className = 'note bonsum warnbox'; sumEl.replaceChildren(icon('alert', 17), h('span', {}, 'Die Summe konnte ich auf dem Bon nicht lesen. Die Artikel ergeben ' + EUR.format(s) + ' – bitte mit dem Bon vergleichen.')); return; }
+    sumEl.className = 'note bonsum' + (Math.abs(diff) < 0.01 && !dup ? '' : ' warnbox');
     sumEl.replaceChildren(icon(Math.abs(diff) < 0.01 && !dup ? 'check-circle' : 'alert', 17), h('span', {}, Math.abs(diff) < 0.01 ? 'Artikel und Summe stimmen überein: ' + EUR.format(s)
       : 'Artikel ergeben ' + EUR.format(s) + ', auf dem Bon stehen ' + EUR.format(t || 0) + '. Schau kurz drüber, ob etwas falsch gelesen wurde.', dup ? h('b', {}, ' Achtung: Eine Ausgabe mit diesem Betrag gibt es an dem Tag schon.') : null));
   }
@@ -3880,6 +3895,10 @@ async function saveReceipt(rows, o){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  ['1.5.2', 'Deko neu gemacht', [
+    'Keine Emoji-Sticker mehr an Knöpfen und Karten: Stattdessen hängt auf der Heute-Seite eine feine Girlande in euren Farben',
+    'Läuft automatisch und kennt jetzt über 30 Anlässe, neu z. B. Nikolaus, Muttertag, Martinstag und der Kaninchentag',
+    'Behoben: verrutschte Knöpfe in Einstellungen → Daten & App']],
   ['1.5.1', 'Aufgeräumt & neue Erfolge', [
     'Erfolge neu gemischt: doppelte sind raus, dafür gibt es z. B. Nachteule, Putzteufel, Power-Tag, Bon-Jäger:in, Sparfüchse und Hand in Hand',
     '8 geheime Erfolge zum Entdecken – ihr seht nur einen kleinen Hinweis',
@@ -5574,23 +5593,6 @@ function settingsSheet(){
   const bg = chipSelect(BGS.map(([v, l]) => ({ v, l })), p.bg || 'plain', v => saveP({ bg: v }));
   const font = chipSelect(FONTS.map(([v, l]) => ({ v, l })), p.font || 'normal', v => saveP({ font: v }));
   const shape = chipSelect(SHAPES.map(([v, l]) => ({ v, l })), p.shape || 'normal', v => saveP({ shape: v }));
-  const decoGrid = h('div', { class: 'tgrid' });
-  const decoExtra = h('div', {});
-  const dOpts = Object.assign({}, p.deco_opts || {});
-  const drawDeco = () => {
-    const cur = p.deco || 'auto';
-    decoGrid.replaceChildren(...[{ k: 'auto', n: 'Automatisch', e: '✨' }, { k: 'none', n: 'Keine Deko', e: '⚪' }].concat(DECO_STYLES).map(x =>
-      h('button', { type: 'button', class: 'tcard' + (cur === x.k ? ' on' : ''), onclick: () => { saveP({ deco: x.k }); drawDeco(); } }, h('span', { class: 'te' }, x.e), h('span', {}, x.n))));
-    const st = DECO_STYLES.find(x => x.k === cur);
-    const ad = activeDeco();
-    decoExtra.replaceChildren(
-      h('div', { class: 'meta', style: 'margin-top:6px' }, cur === 'auto' ? (ad ? 'Gerade aktiv: ' + (ad.greet || { fruehling: 'Frühling 🌸', sommer: 'Sommer ☀️', herbst: 'Herbst 🍂', winter: 'Winter ❄️' }[ad.k] || ad.e) : 'Heute ist kein besonderer Anlass.')
-        : cur === 'none' ? 'Keine Verzierungen.' : 'An euren Tagen (Geburtstag, Jahrestag) wird trotzdem gefeiert.'),
-      ...(st ? [h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { saveP({ accent: st.col }, 'Farbe übernommen'); drawAcc(); } }, h('span', { class: 'av', style: 'width:14px;height:14px;background:' + st.col }), 'Passende Farbe übernehmen')] : []),
-      ...(cur === 'auto' ? [h('div', { class: 'swlist' }, OCC_CATS.map(([k, l]) => h('label', { class: 'swrow' }, h('span', { class: 'grow' }, l),
-        h('input', { type: 'checkbox', class: 'switch', checked: dOpts[k] !== false ? true : null, onchange: e => { dOpts[k] = e.target.checked; saveP({ deco_opts: Object.assign({}, dOpts) }); drawDeco(); } }))))] : []));
-  };
-  drawDeco();
   const anniv = h('input', { type: 'date', value: anniversaryDate() || '', onchange: e => saveP({ anniversary: e.target.value || null }, 'Jahrestag gespeichert') });
   const themes = h('div', { class: 'themes' });
   const drawThemes = () => themes.replaceChildren(...THEMES.map(t => {
@@ -5617,7 +5619,7 @@ function settingsSheet(){
   const pushBox = h('div', { class: 'note', style: 'margin:0' }, 'Prüfe …');
   const drawPush = async () => { const st = await pushStatus(); state.pushState = st; pushBox.replaceChildren(...pushInfo(st, drawPush)); };
   drawPush();
-  const GI = { 'Push-Nachrichten': ['bell', 'Was wann gemeldet wird, Ruhezeit'], Profil: ['user', 'Foto, Name, Geburtstag, deine Farbe'], Aussehen: ['sparkles', 'Stil, Farben, Schrift und Deko'], Datenbank: ['alert', 'Update nötig'],
+  const GI = { 'Push-Nachrichten': ['bell', 'Was wann gemeldet wird, Ruhezeit'], Profil: ['user', 'Foto, Name, Geburtstag, deine Farbe'], Aussehen: ['sparkles', 'Stil, Farben und Schrift'], Datenbank: ['alert', 'Update nötig'],
     Anpassen: ['tag', 'Kategorien, Vorlagen, Aufteilung'], 'Dieses Handy': ['phone', 'Vibration, Töne, Datum'], 'Daten & App': ['download', 'Papierkorb, Backup, Tabelle, Updates'] };
   const group = (title, ...kids) => { const [gi, sub] = GI[title];
     return h('details', { class: 'sgroup', open: title === 'Datenbank' ? true : null, ontoggle: e => { if (e.target.open && e.target === e.currentTarget) e.target.parentElement.querySelectorAll('details.sgroup[open]').forEach(d => { if (d !== e.target) d.open = false; }); } },
@@ -5659,9 +5661,8 @@ function settingsSheet(){
       field('Akzentfarbe', accents),
       field('Hell oder dunkel', mode),
       field('Schriftgröße', font),
-      h('details', { class: 'more' }, h('summary', {}, 'Feinheiten: Ecken, Hintergrund, Deko', icon('chev-right', 16, 'chev')),
-        field('Ecken', shape), field('Hintergrund', bg),
-        field('Deko-Thema', h('div', { class: 'meta', style: 'margin:-2px 0 8px' }, 'Kleine Sticker und ein ganz blasses Muster, ohne Bewegung.'), decoGrid, decoExtra))),
+      h('details', { class: 'more' }, h('summary', {}, 'Feinheiten: Ecken und Hintergrund', icon('chev-right', 16, 'chev')),
+        field('Ecken', shape), field('Hintergrund', bg))),
     dbMissing().length ? group('Datenbank', dbNote()) : null,
     group('Anpassen',
       h('button', { class: 'btn ghost block', style: 'background:var(--card)', onclick: () => { close(); setTimeout(() => catsManager(), 200); } }, icon('tag', 18), 'Kategorien & Lagerorte'),

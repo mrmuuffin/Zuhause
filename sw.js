@@ -1,5 +1,5 @@
 // Unser Zuhause – Service Worker: Push + Offline
-const CACHE = 'wz-v11';
+const CACHE = 'wz-v12';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-p192.png', './badge.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 
@@ -29,6 +29,8 @@ self.addEventListener('fetch', e => {
       const cached = async () => check ? null : (await caches.match(req, { ignoreSearch: true })) || (nav ? await caches.match('./') : null);
       try {
         if (!nav) return await net;
+        // App sofort aus dem Speicher zeigen, die neue Fassung wird im Hintergrund geholt (die App prüft version.json)
+        if (req.cache !== 'reload' && req.cache !== 'no-cache'){ const c0 = await caches.match('./'); if (c0) return c0; }
         const first = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 1500))]);
         return first || (await caches.match('./')) || await net;
       } catch (err) { return (await cached()) || Response.error(); }
